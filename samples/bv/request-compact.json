@@ -1,0 +1,486 @@
+{
+  "schemaVersion": "1.1.0",
+  "requestId": "example-bv-bay42",
+  "sessionId": "example-session",
+  "target": "BV",
+  "outputOptions": {
+    "mode": "compact"
+  },
+  "units": {
+    "mass": "kg",
+    "dimension": "mm",
+    "position": "m",
+    "stiffness": "kN/mm",
+    "force": "kN",
+    "pressure": "kN/m2",
+    "angle": "deg"
+  },
+  "vessel": {
+    "vesselId": "EXAMPLE-VESSEL",
+    "lpp": 320.0,
+    "loa": 335.0,
+    "breadth": 43.2,
+    "depth": 24.6,
+    "ruleLength": 314.0,
+    "distanceAetoAp": 6.0,
+    "speed": 22.0,
+    "cb": 0.66,
+    "cwl": 0.82,
+    "designDraft": 13.0,
+    "scantlingDraft": 14.5,
+    "hasBilgeKeels": true,
+    "bilgeKeelArea": 80.0
+  },
+  "loading": {
+    "draft": 13.0,
+    "gm": 2.2,
+    "lcg": 158.0,
+    "tcg": 0.0,
+    "vcg": 18.0
+  },
+  "hatchNumber": "H10",
+  "equipment": {
+    "lashingRods": {
+      "ROD25": {
+        "diameter": 25.0,
+        "elasticModulus": 140000.0,
+        "swl": 230.0
+      }
+    },
+    "twistlocks": {
+      "BL": {
+        "type": "baseLock",
+        "height": 30.0,
+        "gapLateral": 4.0,
+        "gapVertical": 12.0,
+        "horizontalSwl": 210.0,
+        "verticalSwl": 250.0
+      },
+      "SAT": {
+        "type": "twistlock",
+        "height": 30.0,
+        "gapLateral": 4.0,
+        "gapVertical": 12.0,
+        "horizontalSwl": 210.0,
+        "verticalSwl": 250.0
+      }
+    }
+  },
+  "bays": [
+    {
+      "bayNo": "42",
+      "longarFlag": 3,
+      "lcg": {
+        "onDeck": 236.4,
+        "inHold": 236.4
+      },
+      "deckRows": [
+        "16",
+        "14",
+        "12",
+        "10",
+        "08",
+        "06",
+        "04",
+        "02",
+        "00",
+        "01",
+        "03",
+        "05",
+        "07",
+        "09",
+        "11",
+        "13",
+        "15"
+      ],
+      "holdRows": [
+        "14",
+        "12",
+        "10",
+        "08",
+        "06",
+        "04",
+        "02",
+        "00",
+        "01",
+        "03",
+        "05",
+        "07",
+        "09",
+        "11",
+        "13"
+      ]
+    }
+  ],
+  "stacksOnDeck": [
+    {
+      "bayNo": "42",
+      "rowNo": "16",
+      "tcg": 20.32,
+      "bottomZ": 27.0,
+      "slots": [
+        {
+          "tierNo": "82",
+          "cells": [
+            {
+              "cellPos": "421682",
+              "longarFlag": 3,
+              "weight": 26000.0,
+              "height": 2896.0,
+              "length": 12192.0,
+              "width": 2438.0,
+              "isoSizeType": "45G1",
+              "doorSide": "aft",
+              "cgRatio": 0.5,
+              "twistlocks": [
+                {
+                  "id": "BL",
+                  "corner": "FPB"
+                },
+                {
+                  "id": "BL",
+                  "corner": "FSB"
+                },
+                {
+                  "id": "BL",
+                  "corner": "APB"
+                },
+                {
+                  "id": "BL",
+                  "corner": "ASB"
+                }
+              ],
+              "lashings": [],
+              "windExposure": {
+                "fore": {
+                  "force": 0.0,
+                  "percent": 0.0
+                },
+                "aft": {
+                  "force": 0.0,
+                  "percent": 0.0
+                },
+                "port": {
+                  "force": 0.0,
+                  "percent": 100.0
+                },
+                "starboard": {
+                  "force": 0.0,
+                  "percent": 0.0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "tierNo": "84",
+          "cells": [
+            {
+              "cellPos": "421684",
+              "longarFlag": 3,
+              "weight": 22000.0,
+              "height": 2896.0,
+              "length": 12192.0,
+              "width": 2438.0,
+              "isoSizeType": "45G1",
+              "doorSide": "aft",
+              "cgRatio": 0.5,
+              "twistlocks": [
+                {
+                  "id": "SAT",
+                  "corner": "FPB"
+                },
+                {
+                  "id": "SAT",
+                  "corner": "FSB"
+                },
+                {
+                  "id": "SAT",
+                  "corner": "APB"
+                },
+                {
+                  "id": "SAT",
+                  "corner": "ASB"
+                }
+              ],
+              "lashings": [
+                {
+                  "rodId": "ROD25",
+                  "corner": "FPB",
+                  "dx": 0.0,
+                  "dy": 2200.0,
+                  "dz": -2900.0,
+                  "style": "external"
+                },
+                {
+                  "rodId": "ROD25",
+                  "corner": "FSB",
+                  "dx": 0.0,
+                  "dy": -2200.0,
+                  "dz": -2900.0,
+                  "style": "external"
+                },
+                {
+                  "rodId": "ROD25",
+                  "corner": "APB",
+                  "dx": 0.0,
+                  "dy": 2200.0,
+                  "dz": -2900.0,
+                  "style": "external"
+                },
+                {
+                  "rodId": "ROD25",
+                  "corner": "ASB",
+                  "dx": 0.0,
+                  "dy": -2200.0,
+                  "dz": -2900.0,
+                  "style": "external"
+                }
+              ],
+              "windExposure": {
+                "fore": {
+                  "force": 0.0,
+                  "percent": 0.0
+                },
+                "aft": {
+                  "force": 0.0,
+                  "percent": 0.0
+                },
+                "port": {
+                  "force": 0.0,
+                  "percent": 100.0
+                },
+                "starboard": {
+                  "force": 0.0,
+                  "percent": 0.0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "tierNo": "86",
+          "cells": [
+            {
+              "cellPos": "421686",
+              "longarFlag": 3,
+              "weight": 18000.0,
+              "height": 2896.0,
+              "length": 12192.0,
+              "width": 2438.0,
+              "isoSizeType": "45G1",
+              "doorSide": "aft",
+              "cgRatio": 0.5,
+              "twistlocks": [
+                {
+                  "id": "SAT",
+                  "corner": "FPB"
+                },
+                {
+                  "id": "SAT",
+                  "corner": "FSB"
+                },
+                {
+                  "id": "SAT",
+                  "corner": "APB"
+                },
+                {
+                  "id": "SAT",
+                  "corner": "ASB"
+                }
+              ],
+              "lashings": [],
+              "windExposure": {
+                "fore": {
+                  "force": 0.0,
+                  "percent": 0.0
+                },
+                "aft": {
+                  "force": 0.0,
+                  "percent": 0.0
+                },
+                "port": {
+                  "force": 0.0,
+                  "percent": 100.0
+                },
+                "starboard": {
+                  "force": 0.0,
+                  "percent": 100.0
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bayNo": "42",
+      "rowNo": "14",
+      "tcg": 17.78,
+      "bottomZ": 27.0,
+      "slots": [
+        {
+          "tierNo": "82",
+          "cells": [
+            {
+              "cellPos": "421482",
+              "longarFlag": 3,
+              "weight": 26000.0,
+              "height": 2896.0,
+              "length": 12192.0,
+              "width": 2438.0,
+              "isoSizeType": "45G1",
+              "doorSide": "aft",
+              "cgRatio": 0.5,
+              "twistlocks": [
+                {
+                  "id": "BL",
+                  "corner": "FPB"
+                },
+                {
+                  "id": "BL",
+                  "corner": "FSB"
+                },
+                {
+                  "id": "BL",
+                  "corner": "APB"
+                },
+                {
+                  "id": "BL",
+                  "corner": "ASB"
+                }
+              ],
+              "lashings": [],
+              "windExposure": {
+                "fore": {
+                  "force": 0.0,
+                  "percent": 0.0
+                },
+                "aft": {
+                  "force": 0.0,
+                  "percent": 0.0
+                },
+                "port": {
+                  "force": 0.0,
+                  "percent": 0.0
+                },
+                "starboard": {
+                  "force": 0.0,
+                  "percent": 100.0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "tierNo": "84",
+          "cells": [
+            {
+              "cellPos": "421484",
+              "longarFlag": 3,
+              "weight": 22000.0,
+              "height": 2896.0,
+              "length": 12192.0,
+              "width": 2438.0,
+              "isoSizeType": "45G1",
+              "doorSide": "aft",
+              "cgRatio": 0.5,
+              "twistlocks": [
+                {
+                  "id": "SAT",
+                  "corner": "FPB"
+                },
+                {
+                  "id": "SAT",
+                  "corner": "FSB"
+                },
+                {
+                  "id": "SAT",
+                  "corner": "APB"
+                },
+                {
+                  "id": "SAT",
+                  "corner": "ASB"
+                }
+              ],
+              "lashings": [
+                {
+                  "rodId": "ROD25",
+                  "corner": "FPB",
+                  "dx": 0.0,
+                  "dy": 2200.0,
+                  "dz": -2900.0,
+                  "style": "external"
+                },
+                {
+                  "rodId": "ROD25",
+                  "corner": "FSB",
+                  "dx": 0.0,
+                  "dy": -2200.0,
+                  "dz": -2900.0,
+                  "style": "external"
+                },
+                {
+                  "rodId": "ROD25",
+                  "corner": "APB",
+                  "dx": 0.0,
+                  "dy": 2200.0,
+                  "dz": -2900.0,
+                  "style": "external"
+                },
+                {
+                  "rodId": "ROD25",
+                  "corner": "ASB",
+                  "dx": 0.0,
+                  "dy": -2200.0,
+                  "dz": -2900.0,
+                  "style": "external"
+                }
+              ],
+              "windExposure": {
+                "fore": {
+                  "force": 0.0,
+                  "percent": 0.0
+                },
+                "aft": {
+                  "force": 0.0,
+                  "percent": 0.0
+                },
+                "port": {
+                  "force": 0.0,
+                  "percent": 0.0
+                },
+                "starboard": {
+                  "force": 0.0,
+                  "percent": 100.0
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "stacksInHold": [],
+  "calculation": {
+    "solver": {
+      "provider": "Neutrix",
+      "method": "bv",
+      "modelVersion": "2026.12"
+    },
+    "acceleration": {
+      "provider": "BV",
+      "method": "bv-nr467-2026-07",
+      "ruleEdition": "BV-NR467-2026-07"
+    }
+  },
+  "classOptions": {
+    "ruleEdition": "BV-NR467-2026-07",
+    "permissibleForces": {
+      "container": {}
+    },
+    "bv": {
+      "lashingEnvironment": "unrestricted"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "errors": [
+    {
+      "code": "BAY_ROW_LAYOUT_REQUIRED",
+      "message": "bays[0].deckRows (bay 42) is required with wind: the calculation shields a row only by the row beside it and applies the windward-row terms by row position, so every on-deck row position of the bay, port to starboard, empty rows included, is needed",
+      "path": "$.bays[0].deckRows",
+      "severity": "error"
+    }
+  ],
+  "operationOutcome": {
+    "exitClass": "invalidInput",
+    "exitCode": 3,
+    "operation": "calculate",
+    "phase": "validation",
+    "status": "failed"
+  },
+  "schemaVersion": "1.1.0",
+  "status": "failed",
+  "warnings": [
+    {
+      "code": "DNVGL_LASHING_FORCE_NOT_ATTRIBUTED",
+      "message": "the calculation reports lashing force per container end (lower1/lower2/upper1/upper2), not per input rod; simple compares a lower/upper end envelope with the rods' SWL where every rod declared at that end and position has the same SWL, keeps it non-comparable where they differ, and names no rod either way",
+      "path": "$.stacksOnDeck[0].slots[1].cells[0].lashings",
+      "severity": "warning"
+    }
+  ]
+}

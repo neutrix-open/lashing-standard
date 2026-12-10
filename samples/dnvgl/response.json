@@ -1,0 +1,2838 @@
+{
+  "schemaVersion": "1.1.0",
+  "requestId": "example-dnvgl-bay42",
+  "sessionId": "example-session",
+  "status": "success",
+  "target": "DNVGL",
+  "ruleEdition": "DNVGL-RULES-2013",
+  "outputMode": "both",
+  "elapsedMs": 48,
+  "warnings": [
+    {
+      "severity": "warning",
+      "code": "DNVGL_LASHING_FORCE_NOT_ATTRIBUTED",
+      "path": "$.stacksOnDeck[0].slots[1].cells[0].lashings",
+      "message": "the calculation reports lashing force per container end (lower1/lower2/upper1/upper2), not per input rod; simple compares a lower/upper end envelope with the rods' SWL where every rod declared at that end and position has the same SWL, keeps it non-comparable where they differ, and names no rod either way"
+    },
+    {
+      "severity": "warning",
+      "code": "DNVGL_LC2_NOT_AVAILABLE",
+      "path": null,
+      "message": "the calculation has no LC2 (longitudinal/vertical) result; LC2 checks such as rackingLongitudinal (RFl) are not evaluated"
+    }
+  ],
+  "errors": [],
+  "operationOutcome": {
+    "operation": "calculate",
+    "status": "completed",
+    "phase": "completed",
+    "exitCode": 0,
+    "exitClass": "completed"
+  },
+  "provenance": {
+    "standard": "neutrix-lashing-io",
+    "standardVersion": "1.1.0",
+    "solverProvider": "Neutrix",
+    "solverMethod": "dnvgl",
+    "solverModelVersion": "2026.12",
+    "solverCommit": null,
+    "accelerationProvider": "DNVGL",
+    "accelerationMethod": "dnvgl-rules-2013",
+    "accelerationRuleEdition": "DNVGL-RULES-2013",
+    "accelerationOutputBasis": "rulesResultantForces",
+    "windInputMode": "dnvglAutomatic",
+    "windDirectionScope": "transverseOnly",
+    "windIncidence": [
+      "port",
+      "starboard"
+    ],
+    "windLoadCombinationScope": "LC1",
+    "dnvglRoute": {
+      "inputId": "unrestricted",
+      "resolvedId": "unrestricted",
+      "displayName": "Unrestricted service",
+      "serviceBasis": "unrestricted",
+      "transverseAccelerationReductionFactor": 1.0,
+      "rulesReference": "DNV-RU-SHIP Pt.6 Ch.4 Sec.10 [2.3.1], [2.4.1]-[2.4.3], Table 4 (July 2025)"
+    },
+    "schemaCompatibility": {
+      "inputVersion": "1.1.0",
+      "supportedMajor": 1,
+      "canonicalOutputVersion": "1.1.0",
+      "mode": "exact"
+    }
+  },
+  "loadCombinationCoverage": [
+    {
+      "loadCaseId": "LC1-DNVGL-PORTWIND",
+      "status": "evaluated"
+    },
+    {
+      "loadCaseId": "LC1-DNVGL-STBDWIND",
+      "status": "evaluated"
+    },
+    {
+      "loadCaseId": "LC2",
+      "status": "unavailable",
+      "reasonCode": "LC2_NOT_EVALUATED"
+    }
+  ],
+  "simple": {
+    "schemaVersion": "1.1.0",
+    "rule": "DNVGL",
+    "ruleEdition": "DNVGL-RULES-2013",
+    "vesselId": "EXAMPLE-VESSEL",
+    "hatchNumber": "H10",
+    "allowables": {
+      "container": {
+        "rackingTransverse": 150.0,
+        "cornerPostCompression": 848.0,
+        "cornerPostTension": 250.0
+      },
+      "lashingRods": [
+        {
+          "id": "ROD25",
+          "swl": 230.0
+        }
+      ],
+      "twistlocks": [
+        {
+          "id": "BL",
+          "type": "baseLock",
+          "horizontalSwl": 210.0,
+          "verticalSwl": 250.0
+        },
+        {
+          "id": "SAT",
+          "type": "twistlock",
+          "horizontalSwl": 210.0,
+          "verticalSwl": 250.0
+        }
+      ]
+    },
+    "stacks": [
+      {
+        "bayNo": "42",
+        "rowNo": "16",
+        "isOnDeck": true,
+        "containers": [
+          {
+            "cellPos": "421682",
+            "tierNo": "82",
+            "fore": {
+              "end": "wall",
+              "loadCases": [
+                {
+                  "loadCaseId": "LC1-DNVGL-PORTWIND",
+                  "condition": "transverse",
+                  "selector": "foreEnd",
+                  "wind": "portWind",
+                  "face": "fore",
+                  "statusCode": 0,
+                  "statusDescription": "calculated",
+                  "resultType": "dnvgl",
+                  "requiresReview": false,
+                  "checks": [
+                    {
+                      "item": "rackingTransverse",
+                      "location": "fore",
+                      "value": 69.88832,
+                      "sense": "magnitude",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 150.0,
+                      "percent": 46.59,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, RFt",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "vector": {
+                        "y": -69.88832
+                      },
+                      "vectorSource": "calculation"
+                    },
+                    {
+                      "item": "cornerPostCompression",
+                      "location": "fore",
+                      "value": 275.645698,
+                      "sense": "compression",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 848.0,
+                      "percent": 32.51,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, CPL",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 275.645698
+                    },
+                    {
+                      "item": "cornerPostTension",
+                      "location": "fore",
+                      "position": "bottom",
+                      "value": 0.001431,
+                      "sense": "tension",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 250.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, lower-corner LF",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": -0.001431
+                    }
+                  ]
+                },
+                {
+                  "loadCaseId": "LC1-DNVGL-STBDWIND",
+                  "condition": "transverse",
+                  "selector": "foreEnd",
+                  "wind": "starboardWind",
+                  "face": "fore",
+                  "statusCode": 0,
+                  "statusDescription": "calculated",
+                  "resultType": "dnvgl",
+                  "requiresReview": false,
+                  "checks": [
+                    {
+                      "item": "rackingTransverse",
+                      "location": "fore",
+                      "value": 60.300517,
+                      "sense": "magnitude",
+                      "transverseDirection": "toPort",
+                      "allowable": 150.0,
+                      "percent": 40.2,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, RFt",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "vector": {
+                        "y": 60.300517
+                      },
+                      "vectorSource": "calculation"
+                    },
+                    {
+                      "item": "cornerPostCompression",
+                      "location": "fore",
+                      "value": 249.003092,
+                      "sense": "compression",
+                      "transverseDirection": "toPort",
+                      "allowable": 848.0,
+                      "percent": 29.36,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, CPL",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 249.003092
+                    },
+                    {
+                      "item": "cornerPostTension",
+                      "location": "fore",
+                      "position": "bottom",
+                      "value": 0.0,
+                      "sense": "tension",
+                      "transverseDirection": "toPort",
+                      "allowable": 250.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, lower-corner LF",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 2.810573
+                    }
+                  ]
+                }
+              ]
+            },
+            "aft": {
+              "end": "door",
+              "loadCases": [
+                {
+                  "loadCaseId": "LC1-DNVGL-PORTWIND",
+                  "condition": "transverse",
+                  "selector": "aftEnd",
+                  "wind": "portWind",
+                  "face": "aft",
+                  "statusCode": 0,
+                  "statusDescription": "calculated",
+                  "resultType": "dnvgl",
+                  "requiresReview": false,
+                  "checks": [
+                    {
+                      "item": "rackingTransverse",
+                      "location": "aft",
+                      "value": 44.032493,
+                      "sense": "magnitude",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 150.0,
+                      "percent": 29.35,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, RFt",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "vector": {
+                        "y": -44.032493
+                      },
+                      "vectorSource": "calculation"
+                    },
+                    {
+                      "item": "cornerPostCompression",
+                      "location": "aft",
+                      "value": 201.28749,
+                      "sense": "compression",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 848.0,
+                      "percent": 23.74,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, CPL",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 201.28749
+                    },
+                    {
+                      "item": "cornerPostTension",
+                      "location": "aft",
+                      "position": "bottom",
+                      "value": 0.0,
+                      "sense": "tension",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 250.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, lower-corner LF",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 179.307294
+                    }
+                  ]
+                },
+                {
+                  "loadCaseId": "LC1-DNVGL-STBDWIND",
+                  "condition": "transverse",
+                  "selector": "aftEnd",
+                  "wind": "starboardWind",
+                  "face": "aft",
+                  "statusCode": 0,
+                  "statusDescription": "calculated",
+                  "resultType": "dnvgl",
+                  "requiresReview": false,
+                  "checks": [
+                    {
+                      "item": "rackingTransverse",
+                      "location": "aft",
+                      "value": 33.988736,
+                      "sense": "magnitude",
+                      "transverseDirection": "toPort",
+                      "allowable": 150.0,
+                      "percent": 22.66,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, RFt",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "vector": {
+                        "y": 33.988736
+                      },
+                      "vectorSource": "calculation"
+                    },
+                    {
+                      "item": "cornerPostCompression",
+                      "location": "aft",
+                      "value": 179.213245,
+                      "sense": "compression",
+                      "transverseDirection": "toPort",
+                      "allowable": 848.0,
+                      "percent": 21.13,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, CPL",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 179.213245
+                    },
+                    {
+                      "item": "cornerPostTension",
+                      "location": "aft",
+                      "position": "bottom",
+                      "value": 0.0,
+                      "sense": "tension",
+                      "transverseDirection": "toPort",
+                      "allowable": 250.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, lower-corner LF",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 177.312223
+                    }
+                  ]
+                }
+              ]
+            },
+            "port": null,
+            "starboard": null,
+            "other": null
+          },
+          {
+            "cellPos": "421684",
+            "tierNo": "84",
+            "fore": {
+              "end": "wall",
+              "loadCases": [
+                {
+                  "loadCaseId": "LC1-DNVGL-PORTWIND",
+                  "condition": "transverse",
+                  "selector": "foreEnd",
+                  "wind": "portWind",
+                  "face": "fore",
+                  "statusCode": 0,
+                  "statusDescription": "calculated",
+                  "resultType": "dnvgl",
+                  "requiresReview": false,
+                  "checks": [
+                    {
+                      "item": "rackingTransverse",
+                      "location": "fore",
+                      "value": 74.882023,
+                      "sense": "magnitude",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 150.0,
+                      "percent": 49.92,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, RFt",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "vector": {
+                        "y": -74.882023
+                      },
+                      "vectorSource": "calculation"
+                    },
+                    {
+                      "item": "cornerPostCompression",
+                      "location": "fore",
+                      "value": 75.671618,
+                      "sense": "compression",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 848.0,
+                      "percent": 8.92,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, CPL",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 75.671618
+                    },
+                    {
+                      "item": "cornerPostTension",
+                      "location": "fore",
+                      "position": "bottom",
+                      "value": 0.0,
+                      "sense": "tension",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 250.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, lower-corner LF",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 38.247334
+                    },
+                    {
+                      "item": "lashingTensionEndEnvelope",
+                      "location": "fore",
+                      "position": "lower",
+                      "sourceChannel": "lower1",
+                      "rodIdentity": "endEnvelope",
+                      "rodDeclared": true,
+                      "value": 116.263747,
+                      "sense": "tension",
+                      "transverseDirection": "toStarboard",
+                      "rodSwlUniform": true,
+                      "declaredRodCount": 2,
+                      "equipmentId": "ROD25",
+                      "allowable": 230.0,
+                      "percent": 50.55,
+                      "status": "pass",
+                      "allowableBasis": null,
+                      "allowableReference": "$.equipment.lashingRods.ROD25.swl",
+                      "forceEvidenceStatus": "notComparable",
+                      "forceEvidenceReference": "container end result selector=2 channel=lower1; screened against the one SWL of the 2 rod(s) declared at this end and position, which ever rod the channel is",
+                      "approvalEligible": false,
+                      "approvalStatus": "notEvaluated",
+                      "approvalReasonCode": "FORCE_EVIDENCE_NOT_COMPARABLE",
+                      "unit": "kN",
+                      "vectorReasonCode": "END_ENVELOPE_SIDE_NOT_REPORTED"
+                    }
+                  ]
+                },
+                {
+                  "loadCaseId": "LC1-DNVGL-STBDWIND",
+                  "condition": "transverse",
+                  "selector": "foreEnd",
+                  "wind": "starboardWind",
+                  "face": "fore",
+                  "statusCode": 0,
+                  "statusDescription": "calculated",
+                  "resultType": "dnvgl",
+                  "requiresReview": false,
+                  "checks": [
+                    {
+                      "item": "rackingTransverse",
+                      "location": "fore",
+                      "value": 59.823427,
+                      "sense": "magnitude",
+                      "transverseDirection": "toPort",
+                      "allowable": 150.0,
+                      "percent": 39.88,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, RFt",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "vector": {
+                        "y": 59.823427
+                      },
+                      "vectorSource": "calculation"
+                    },
+                    {
+                      "item": "cornerPostCompression",
+                      "location": "fore",
+                      "value": 74.574378,
+                      "sense": "compression",
+                      "transverseDirection": "toPort",
+                      "allowable": 848.0,
+                      "percent": 8.79,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, CPL",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 74.574378
+                    },
+                    {
+                      "item": "cornerPostTension",
+                      "location": "fore",
+                      "position": "bottom",
+                      "value": 0.0,
+                      "sense": "tension",
+                      "transverseDirection": "toPort",
+                      "allowable": 250.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, lower-corner LF",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 27.582813
+                    },
+                    {
+                      "item": "lashingTensionEndEnvelope",
+                      "location": "fore",
+                      "position": "lower",
+                      "sourceChannel": "lower1",
+                      "rodIdentity": "endEnvelope",
+                      "rodDeclared": true,
+                      "value": 69.438699,
+                      "sense": "tension",
+                      "transverseDirection": "toPort",
+                      "rodSwlUniform": true,
+                      "declaredRodCount": 2,
+                      "equipmentId": "ROD25",
+                      "allowable": 230.0,
+                      "percent": 30.19,
+                      "status": "pass",
+                      "allowableBasis": null,
+                      "allowableReference": "$.equipment.lashingRods.ROD25.swl",
+                      "forceEvidenceStatus": "notComparable",
+                      "forceEvidenceReference": "container end result selector=2 channel=lower1; screened against the one SWL of the 2 rod(s) declared at this end and position, which ever rod the channel is",
+                      "approvalEligible": false,
+                      "approvalStatus": "notEvaluated",
+                      "approvalReasonCode": "FORCE_EVIDENCE_NOT_COMPARABLE",
+                      "unit": "kN",
+                      "vectorReasonCode": "END_ENVELOPE_SIDE_NOT_REPORTED"
+                    }
+                  ]
+                }
+              ]
+            },
+            "aft": {
+              "end": "door",
+              "loadCases": [
+                {
+                  "loadCaseId": "LC1-DNVGL-PORTWIND",
+                  "condition": "transverse",
+                  "selector": "aftEnd",
+                  "wind": "portWind",
+                  "face": "aft",
+                  "statusCode": 0,
+                  "statusDescription": "calculated",
+                  "resultType": "dnvgl",
+                  "requiresReview": false,
+                  "checks": [
+                    {
+                      "item": "rackingTransverse",
+                      "location": "aft",
+                      "value": 74.882023,
+                      "sense": "magnitude",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 150.0,
+                      "percent": 49.92,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, RFt",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "vector": {
+                        "y": -74.882023
+                      },
+                      "vectorSource": "calculation"
+                    },
+                    {
+                      "item": "cornerPostCompression",
+                      "location": "aft",
+                      "value": 84.896842,
+                      "sense": "compression",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 848.0,
+                      "percent": 10.01,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, CPL",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 84.896842
+                    },
+                    {
+                      "item": "cornerPostTension",
+                      "location": "aft",
+                      "position": "bottom",
+                      "value": 0.0,
+                      "sense": "tension",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 250.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, lower-corner LF",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 146.729605
+                    },
+                    {
+                      "item": "lashingTensionEndEnvelope",
+                      "location": "aft",
+                      "position": "lower",
+                      "sourceChannel": "lower1",
+                      "rodIdentity": "endEnvelope",
+                      "rodDeclared": true,
+                      "value": 159.044034,
+                      "sense": "tension",
+                      "transverseDirection": "toStarboard",
+                      "rodSwlUniform": true,
+                      "declaredRodCount": 2,
+                      "equipmentId": "ROD25",
+                      "allowable": 230.0,
+                      "percent": 69.15,
+                      "status": "pass",
+                      "allowableBasis": null,
+                      "allowableReference": "$.equipment.lashingRods.ROD25.swl",
+                      "forceEvidenceStatus": "notComparable",
+                      "forceEvidenceReference": "container end result selector=1 channel=lower1; screened against the one SWL of the 2 rod(s) declared at this end and position, which ever rod the channel is",
+                      "approvalEligible": false,
+                      "approvalStatus": "notEvaluated",
+                      "approvalReasonCode": "FORCE_EVIDENCE_NOT_COMPARABLE",
+                      "unit": "kN",
+                      "vectorReasonCode": "END_ENVELOPE_SIDE_NOT_REPORTED"
+                    }
+                  ]
+                },
+                {
+                  "loadCaseId": "LC1-DNVGL-STBDWIND",
+                  "condition": "transverse",
+                  "selector": "aftEnd",
+                  "wind": "starboardWind",
+                  "face": "aft",
+                  "statusCode": 0,
+                  "statusDescription": "calculated",
+                  "resultType": "dnvgl",
+                  "requiresReview": false,
+                  "checks": [
+                    {
+                      "item": "rackingTransverse",
+                      "location": "aft",
+                      "value": 59.823427,
+                      "sense": "magnitude",
+                      "transverseDirection": "toPort",
+                      "allowable": 150.0,
+                      "percent": 39.88,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, RFt",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "vector": {
+                        "y": 59.823427
+                      },
+                      "vectorSource": "calculation"
+                    },
+                    {
+                      "item": "cornerPostCompression",
+                      "location": "aft",
+                      "value": 76.47576,
+                      "sense": "compression",
+                      "transverseDirection": "toPort",
+                      "allowable": 848.0,
+                      "percent": 9.02,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, CPL",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 76.47576
+                    },
+                    {
+                      "item": "cornerPostTension",
+                      "location": "aft",
+                      "position": "bottom",
+                      "value": 0.0,
+                      "sense": "tension",
+                      "transverseDirection": "toPort",
+                      "allowable": 250.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, lower-corner LF",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 132.092021
+                    },
+                    {
+                      "item": "lashingTensionEndEnvelope",
+                      "location": "aft",
+                      "position": "lower",
+                      "sourceChannel": "lower1",
+                      "rodIdentity": "endEnvelope",
+                      "rodDeclared": true,
+                      "value": 112.973394,
+                      "sense": "tension",
+                      "transverseDirection": "toPort",
+                      "rodSwlUniform": true,
+                      "declaredRodCount": 2,
+                      "equipmentId": "ROD25",
+                      "allowable": 230.0,
+                      "percent": 49.12,
+                      "status": "pass",
+                      "allowableBasis": null,
+                      "allowableReference": "$.equipment.lashingRods.ROD25.swl",
+                      "forceEvidenceStatus": "notComparable",
+                      "forceEvidenceReference": "container end result selector=1 channel=lower1; screened against the one SWL of the 2 rod(s) declared at this end and position, which ever rod the channel is",
+                      "approvalEligible": false,
+                      "approvalStatus": "notEvaluated",
+                      "approvalReasonCode": "FORCE_EVIDENCE_NOT_COMPARABLE",
+                      "unit": "kN",
+                      "vectorReasonCode": "END_ENVELOPE_SIDE_NOT_REPORTED"
+                    }
+                  ]
+                }
+              ]
+            },
+            "port": null,
+            "starboard": null,
+            "other": null
+          },
+          {
+            "cellPos": "421686",
+            "tierNo": "86",
+            "fore": {
+              "end": "wall",
+              "loadCases": [
+                {
+                  "loadCaseId": "LC1-DNVGL-PORTWIND",
+                  "condition": "transverse",
+                  "selector": "foreEnd",
+                  "wind": "portWind",
+                  "face": "fore",
+                  "statusCode": 0,
+                  "statusDescription": "calculated",
+                  "resultType": "dnvgl",
+                  "requiresReview": false,
+                  "checks": [
+                    {
+                      "item": "rackingTransverse",
+                      "location": "fore",
+                      "value": 23.562632,
+                      "sense": "magnitude",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 150.0,
+                      "percent": 15.71,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, RFt",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "vector": {
+                        "y": -23.562632
+                      },
+                      "vectorSource": "calculation"
+                    },
+                    {
+                      "item": "cornerPostCompression",
+                      "location": "fore",
+                      "value": 0.0,
+                      "sense": "compression",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 848.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, CPL",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 0.0
+                    },
+                    {
+                      "item": "cornerPostTension",
+                      "location": "fore",
+                      "position": "bottom",
+                      "value": 0.0,
+                      "sense": "tension",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 250.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, lower-corner LF",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 23.89552
+                    }
+                  ]
+                },
+                {
+                  "loadCaseId": "LC1-DNVGL-STBDWIND",
+                  "condition": "transverse",
+                  "selector": "foreEnd",
+                  "wind": "starboardWind",
+                  "face": "fore",
+                  "statusCode": 0,
+                  "statusDescription": "calculated",
+                  "resultType": "dnvgl",
+                  "requiresReview": false,
+                  "checks": [
+                    {
+                      "item": "rackingTransverse",
+                      "location": "fore",
+                      "value": 19.901077,
+                      "sense": "magnitude",
+                      "transverseDirection": "toPort",
+                      "allowable": 150.0,
+                      "percent": 13.27,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, RFt",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "vector": {
+                        "y": 19.901077
+                      },
+                      "vectorSource": "calculation"
+                    },
+                    {
+                      "item": "cornerPostCompression",
+                      "location": "fore",
+                      "value": 0.0,
+                      "sense": "compression",
+                      "transverseDirection": "toPort",
+                      "allowable": 848.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, CPL",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 0.0
+                    },
+                    {
+                      "item": "cornerPostTension",
+                      "location": "fore",
+                      "position": "bottom",
+                      "value": 0.0,
+                      "sense": "tension",
+                      "transverseDirection": "toPort",
+                      "allowable": 250.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, lower-corner LF",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 24.99324
+                    }
+                  ]
+                }
+              ]
+            },
+            "aft": {
+              "end": "door",
+              "loadCases": [
+                {
+                  "loadCaseId": "LC1-DNVGL-PORTWIND",
+                  "condition": "transverse",
+                  "selector": "aftEnd",
+                  "wind": "portWind",
+                  "face": "aft",
+                  "statusCode": 0,
+                  "statusDescription": "calculated",
+                  "resultType": "dnvgl",
+                  "requiresReview": false,
+                  "checks": [
+                    {
+                      "item": "rackingTransverse",
+                      "location": "aft",
+                      "value": 23.562632,
+                      "sense": "magnitude",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 150.0,
+                      "percent": 15.71,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, RFt",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "vector": {
+                        "y": -23.562632
+                      },
+                      "vectorSource": "calculation"
+                    },
+                    {
+                      "item": "cornerPostCompression",
+                      "location": "aft",
+                      "value": 0.0,
+                      "sense": "compression",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 848.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, CPL",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 0.0
+                    },
+                    {
+                      "item": "cornerPostTension",
+                      "location": "aft",
+                      "position": "bottom",
+                      "value": 0.0,
+                      "sense": "tension",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 250.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, lower-corner LF",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 14.671762
+                    }
+                  ]
+                },
+                {
+                  "loadCaseId": "LC1-DNVGL-STBDWIND",
+                  "condition": "transverse",
+                  "selector": "aftEnd",
+                  "wind": "starboardWind",
+                  "face": "aft",
+                  "statusCode": 0,
+                  "statusDescription": "calculated",
+                  "resultType": "dnvgl",
+                  "requiresReview": false,
+                  "checks": [
+                    {
+                      "item": "rackingTransverse",
+                      "location": "aft",
+                      "value": 19.901077,
+                      "sense": "magnitude",
+                      "transverseDirection": "toPort",
+                      "allowable": 150.0,
+                      "percent": 13.27,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, RFt",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "vector": {
+                        "y": 19.901077
+                      },
+                      "vectorSource": "calculation"
+                    },
+                    {
+                      "item": "cornerPostCompression",
+                      "location": "aft",
+                      "value": 0.0,
+                      "sense": "compression",
+                      "transverseDirection": "toPort",
+                      "allowable": 848.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, CPL",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 0.0
+                    },
+                    {
+                      "item": "cornerPostTension",
+                      "location": "aft",
+                      "position": "bottom",
+                      "value": 0.0,
+                      "sense": "tension",
+                      "transverseDirection": "toPort",
+                      "allowable": 250.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, lower-corner LF",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 23.093674
+                    }
+                  ]
+                }
+              ]
+            },
+            "port": null,
+            "starboard": null,
+            "other": null
+          }
+        ]
+      },
+      {
+        "bayNo": "42",
+        "rowNo": "14",
+        "isOnDeck": true,
+        "containers": [
+          {
+            "cellPos": "421482",
+            "tierNo": "82",
+            "fore": {
+              "end": "wall",
+              "loadCases": [
+                {
+                  "loadCaseId": "LC1-DNVGL-PORTWIND",
+                  "condition": "transverse",
+                  "selector": "foreEnd",
+                  "wind": "portWind",
+                  "face": "fore",
+                  "statusCode": 0,
+                  "statusDescription": "calculated",
+                  "resultType": "dnvgl",
+                  "requiresReview": false,
+                  "checks": [
+                    {
+                      "item": "rackingTransverse",
+                      "location": "fore",
+                      "value": 44.271723,
+                      "sense": "magnitude",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 150.0,
+                      "percent": 29.51,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, RFt",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "vector": {
+                        "y": -44.271723
+                      },
+                      "vectorSource": "calculation"
+                    },
+                    {
+                      "item": "cornerPostCompression",
+                      "location": "fore",
+                      "value": 95.89219,
+                      "sense": "compression",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 848.0,
+                      "percent": 11.31,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, CPL",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 95.89219
+                    },
+                    {
+                      "item": "cornerPostTension",
+                      "location": "fore",
+                      "position": "bottom",
+                      "value": 0.0,
+                      "sense": "tension",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 250.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, lower-corner LF",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 49.84327
+                    }
+                  ]
+                },
+                {
+                  "loadCaseId": "LC1-DNVGL-STBDWIND",
+                  "condition": "transverse",
+                  "selector": "foreEnd",
+                  "wind": "starboardWind",
+                  "face": "fore",
+                  "statusCode": 0,
+                  "statusDescription": "calculated",
+                  "resultType": "dnvgl",
+                  "requiresReview": false,
+                  "checks": [
+                    {
+                      "item": "rackingTransverse",
+                      "location": "fore",
+                      "value": 59.612336,
+                      "sense": "magnitude",
+                      "transverseDirection": "toPort",
+                      "allowable": 150.0,
+                      "percent": 39.74,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, RFt",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "vector": {
+                        "y": 59.612336
+                      },
+                      "vectorSource": "calculation"
+                    },
+                    {
+                      "item": "cornerPostCompression",
+                      "location": "fore",
+                      "value": 110.769204,
+                      "sense": "compression",
+                      "transverseDirection": "toPort",
+                      "allowable": 848.0,
+                      "percent": 13.06,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, CPL",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 110.769204
+                    },
+                    {
+                      "item": "cornerPostTension",
+                      "location": "fore",
+                      "position": "bottom",
+                      "value": 0.0,
+                      "sense": "tension",
+                      "transverseDirection": "toPort",
+                      "allowable": 250.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, lower-corner LF",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 22.9196
+                    }
+                  ]
+                }
+              ]
+            },
+            "aft": {
+              "end": "door",
+              "loadCases": [
+                {
+                  "loadCaseId": "LC1-DNVGL-PORTWIND",
+                  "condition": "transverse",
+                  "selector": "aftEnd",
+                  "wind": "portWind",
+                  "face": "aft",
+                  "statusCode": 0,
+                  "statusDescription": "calculated",
+                  "resultType": "dnvgl",
+                  "requiresReview": false,
+                  "checks": [
+                    {
+                      "item": "rackingTransverse",
+                      "location": "aft",
+                      "value": 24.425576,
+                      "sense": "magnitude",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 150.0,
+                      "percent": 16.28,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, RFt",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "vector": {
+                        "y": -24.425576
+                      },
+                      "vectorSource": "calculation"
+                    },
+                    {
+                      "item": "cornerPostCompression",
+                      "location": "aft",
+                      "value": 77.852838,
+                      "sense": "compression",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 848.0,
+                      "percent": 9.18,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, CPL",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 77.852838
+                    },
+                    {
+                      "item": "cornerPostTension",
+                      "location": "aft",
+                      "position": "bottom",
+                      "value": 0.0,
+                      "sense": "tension",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 250.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, lower-corner LF",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 149.663084
+                    }
+                  ]
+                },
+                {
+                  "loadCaseId": "LC1-DNVGL-STBDWIND",
+                  "condition": "transverse",
+                  "selector": "aftEnd",
+                  "wind": "starboardWind",
+                  "face": "aft",
+                  "statusCode": 0,
+                  "statusDescription": "calculated",
+                  "resultType": "dnvgl",
+                  "requiresReview": false,
+                  "checks": [
+                    {
+                      "item": "rackingTransverse",
+                      "location": "aft",
+                      "value": 32.985927,
+                      "sense": "magnitude",
+                      "transverseDirection": "toPort",
+                      "allowable": 150.0,
+                      "percent": 21.99,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, RFt",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "vector": {
+                        "y": 32.985927
+                      },
+                      "vectorSource": "calculation"
+                    },
+                    {
+                      "item": "cornerPostCompression",
+                      "location": "aft",
+                      "value": 84.566689,
+                      "sense": "compression",
+                      "transverseDirection": "toPort",
+                      "allowable": 848.0,
+                      "percent": 9.97,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, CPL",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 84.566689
+                    },
+                    {
+                      "item": "cornerPostTension",
+                      "location": "aft",
+                      "position": "bottom",
+                      "value": 0.0,
+                      "sense": "tension",
+                      "transverseDirection": "toPort",
+                      "allowable": 250.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, lower-corner LF",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 158.82146
+                    }
+                  ]
+                }
+              ]
+            },
+            "port": null,
+            "starboard": null,
+            "other": null
+          },
+          {
+            "cellPos": "421484",
+            "tierNo": "84",
+            "fore": {
+              "end": "wall",
+              "loadCases": [
+                {
+                  "loadCaseId": "LC1-DNVGL-PORTWIND",
+                  "condition": "transverse",
+                  "selector": "foreEnd",
+                  "wind": "portWind",
+                  "face": "fore",
+                  "statusCode": 0,
+                  "statusDescription": "calculated",
+                  "resultType": "dnvgl",
+                  "requiresReview": false,
+                  "checks": [
+                    {
+                      "item": "rackingTransverse",
+                      "location": "fore",
+                      "value": 20.202152,
+                      "sense": "magnitude",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 150.0,
+                      "percent": 13.47,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, RFt",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "vector": {
+                        "y": -20.202152
+                      },
+                      "vectorSource": "calculation"
+                    },
+                    {
+                      "item": "cornerPostCompression",
+                      "location": "fore",
+                      "value": 0.0,
+                      "sense": "compression",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 848.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, CPL",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 0.0
+                    },
+                    {
+                      "item": "cornerPostTension",
+                      "location": "fore",
+                      "position": "bottom",
+                      "value": 0.0,
+                      "sense": "tension",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 250.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, lower-corner LF",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 50.263429
+                    },
+                    {
+                      "item": "lashingTensionEndEnvelope",
+                      "location": "fore",
+                      "position": "lower",
+                      "sourceChannel": "lower1",
+                      "rodIdentity": "endEnvelope",
+                      "rodDeclared": true,
+                      "value": 30.702554,
+                      "sense": "tension",
+                      "transverseDirection": "toStarboard",
+                      "rodSwlUniform": true,
+                      "declaredRodCount": 2,
+                      "equipmentId": "ROD25",
+                      "allowable": 230.0,
+                      "percent": 13.35,
+                      "status": "pass",
+                      "allowableBasis": null,
+                      "allowableReference": "$.equipment.lashingRods.ROD25.swl",
+                      "forceEvidenceStatus": "notComparable",
+                      "forceEvidenceReference": "container end result selector=2 channel=lower1; screened against the one SWL of the 2 rod(s) declared at this end and position, which ever rod the channel is",
+                      "approvalEligible": false,
+                      "approvalStatus": "notEvaluated",
+                      "approvalReasonCode": "FORCE_EVIDENCE_NOT_COMPARABLE",
+                      "unit": "kN",
+                      "vectorReasonCode": "END_ENVELOPE_SIDE_NOT_REPORTED"
+                    }
+                  ]
+                },
+                {
+                  "loadCaseId": "LC1-DNVGL-STBDWIND",
+                  "condition": "transverse",
+                  "selector": "foreEnd",
+                  "wind": "starboardWind",
+                  "face": "fore",
+                  "statusCode": 0,
+                  "statusDescription": "calculated",
+                  "resultType": "dnvgl",
+                  "requiresReview": false,
+                  "checks": [
+                    {
+                      "item": "rackingTransverse",
+                      "location": "fore",
+                      "value": 28.585662,
+                      "sense": "magnitude",
+                      "transverseDirection": "toPort",
+                      "allowable": 150.0,
+                      "percent": 19.06,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, RFt",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "vector": {
+                        "y": 28.585662
+                      },
+                      "vectorSource": "calculation"
+                    },
+                    {
+                      "item": "cornerPostCompression",
+                      "location": "fore",
+                      "value": 0.0,
+                      "sense": "compression",
+                      "transverseDirection": "toPort",
+                      "allowable": 848.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, CPL",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 0.0
+                    },
+                    {
+                      "item": "cornerPostTension",
+                      "location": "fore",
+                      "position": "bottom",
+                      "value": 0.0,
+                      "sense": "tension",
+                      "transverseDirection": "toPort",
+                      "allowable": 250.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, lower-corner LF",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 48.317175
+                    },
+                    {
+                      "item": "lashingTensionEndEnvelope",
+                      "location": "fore",
+                      "position": "lower",
+                      "sourceChannel": "lower1",
+                      "rodIdentity": "endEnvelope",
+                      "rodDeclared": true,
+                      "value": 46.933756,
+                      "sense": "tension",
+                      "transverseDirection": "toPort",
+                      "rodSwlUniform": true,
+                      "declaredRodCount": 2,
+                      "equipmentId": "ROD25",
+                      "allowable": 230.0,
+                      "percent": 20.41,
+                      "status": "pass",
+                      "allowableBasis": null,
+                      "allowableReference": "$.equipment.lashingRods.ROD25.swl",
+                      "forceEvidenceStatus": "notComparable",
+                      "forceEvidenceReference": "container end result selector=2 channel=lower1; screened against the one SWL of the 2 rod(s) declared at this end and position, which ever rod the channel is",
+                      "approvalEligible": false,
+                      "approvalStatus": "notEvaluated",
+                      "approvalReasonCode": "FORCE_EVIDENCE_NOT_COMPARABLE",
+                      "unit": "kN",
+                      "vectorReasonCode": "END_ENVELOPE_SIDE_NOT_REPORTED"
+                    }
+                  ]
+                }
+              ]
+            },
+            "aft": {
+              "end": "door",
+              "loadCases": [
+                {
+                  "loadCaseId": "LC1-DNVGL-PORTWIND",
+                  "condition": "transverse",
+                  "selector": "aftEnd",
+                  "wind": "portWind",
+                  "face": "aft",
+                  "statusCode": 0,
+                  "statusDescription": "calculated",
+                  "resultType": "dnvgl",
+                  "requiresReview": false,
+                  "checks": [
+                    {
+                      "item": "rackingTransverse",
+                      "location": "aft",
+                      "value": 20.202152,
+                      "sense": "magnitude",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 150.0,
+                      "percent": 13.47,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, RFt",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "vector": {
+                        "y": -20.202152
+                      },
+                      "vectorSource": "calculation"
+                    },
+                    {
+                      "item": "cornerPostCompression",
+                      "location": "aft",
+                      "value": 0.0,
+                      "sense": "compression",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 848.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, CPL",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 0.0
+                    },
+                    {
+                      "item": "cornerPostTension",
+                      "location": "aft",
+                      "position": "bottom",
+                      "value": 0.0,
+                      "sense": "tension",
+                      "transverseDirection": "toStarboard",
+                      "allowable": 250.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, lower-corner LF",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 94.472731
+                    },
+                    {
+                      "item": "lashingTensionEndEnvelope",
+                      "location": "aft",
+                      "position": "lower",
+                      "sourceChannel": "lower1",
+                      "rodIdentity": "endEnvelope",
+                      "rodDeclared": true,
+                      "value": 63.539401,
+                      "sense": "tension",
+                      "transverseDirection": "toStarboard",
+                      "rodSwlUniform": true,
+                      "declaredRodCount": 2,
+                      "equipmentId": "ROD25",
+                      "allowable": 230.0,
+                      "percent": 27.63,
+                      "status": "pass",
+                      "allowableBasis": null,
+                      "allowableReference": "$.equipment.lashingRods.ROD25.swl",
+                      "forceEvidenceStatus": "notComparable",
+                      "forceEvidenceReference": "container end result selector=1 channel=lower1; screened against the one SWL of the 2 rod(s) declared at this end and position, which ever rod the channel is",
+                      "approvalEligible": false,
+                      "approvalStatus": "notEvaluated",
+                      "approvalReasonCode": "FORCE_EVIDENCE_NOT_COMPARABLE",
+                      "unit": "kN",
+                      "vectorReasonCode": "END_ENVELOPE_SIDE_NOT_REPORTED"
+                    }
+                  ]
+                },
+                {
+                  "loadCaseId": "LC1-DNVGL-STBDWIND",
+                  "condition": "transverse",
+                  "selector": "aftEnd",
+                  "wind": "starboardWind",
+                  "face": "aft",
+                  "statusCode": 0,
+                  "statusDescription": "calculated",
+                  "resultType": "dnvgl",
+                  "requiresReview": false,
+                  "checks": [
+                    {
+                      "item": "rackingTransverse",
+                      "location": "aft",
+                      "value": 28.585662,
+                      "sense": "magnitude",
+                      "transverseDirection": "toPort",
+                      "allowable": 150.0,
+                      "percent": 19.06,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, RFt",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "vector": {
+                        "y": 28.585662
+                      },
+                      "vectorSource": "calculation"
+                    },
+                    {
+                      "item": "cornerPostCompression",
+                      "location": "aft",
+                      "value": 0.0,
+                      "sense": "compression",
+                      "transverseDirection": "toPort",
+                      "allowable": 848.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, CPL",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 0.0
+                    },
+                    {
+                      "item": "cornerPostTension",
+                      "location": "aft",
+                      "position": "bottom",
+                      "value": 0.0,
+                      "sense": "tension",
+                      "transverseDirection": "toPort",
+                      "allowable": 250.0,
+                      "percent": 0.0,
+                      "status": "pass",
+                      "allowableBasis": "rulesStrengthLimit",
+                      "allowableReference": "DNV-CG-0060 (August 2021), Sec.3 [2], Table 1, lower-corner LF",
+                      "acceptanceRuleEdition": "DNV-CG-0060-2021-08",
+                      "unit": "kN",
+                      "axialForce": 109.62878
+                    },
+                    {
+                      "item": "lashingTensionEndEnvelope",
+                      "location": "aft",
+                      "position": "lower",
+                      "sourceChannel": "lower1",
+                      "rodIdentity": "endEnvelope",
+                      "rodDeclared": true,
+                      "value": 90.989025,
+                      "sense": "tension",
+                      "transverseDirection": "toPort",
+                      "rodSwlUniform": true,
+                      "declaredRodCount": 2,
+                      "equipmentId": "ROD25",
+                      "allowable": 230.0,
+                      "percent": 39.56,
+                      "status": "pass",
+                      "allowableBasis": null,
+                      "allowableReference": "$.equipment.lashingRods.ROD25.swl",
+                      "forceEvidenceStatus": "notComparable",
+                      "forceEvidenceReference": "container end result selector=1 channel=lower1; screened against the one SWL of the 2 rod(s) declared at this end and position, which ever rod the channel is",
+                      "approvalEligible": false,
+                      "approvalStatus": "notEvaluated",
+                      "approvalReasonCode": "FORCE_EVIDENCE_NOT_COMPARABLE",
+                      "unit": "kN",
+                      "vectorReasonCode": "END_ENVELOPE_SIDE_NOT_REPORTED"
+                    }
+                  ]
+                }
+              ]
+            },
+            "port": null,
+            "starboard": null,
+            "other": null
+          }
+        ]
+      }
+    ]
+  },
+  "detail": {
+    "shipMotion": {
+      "basis": "DNVGL-RULES-2013",
+      "gravity": 9.81,
+      "rollAngleDeg": 21.112399,
+      "rollPeriodSec": 20.769948,
+      "k": 1.104062,
+      "bq": 0.67
+    },
+    "stacks": [
+      {
+        "bayNo": "42",
+        "rowNo": "16",
+        "isOnDeck": true,
+        "position": {
+          "xFromApM": 236.4,
+          "bottomZ": 27.0,
+          "tcgM": 20.32
+        },
+        "twistlockHeightMm": 30.0,
+        "verticalClearanceMm": 12.0,
+        "acceleration": {
+          "basis": "DNVGL-RULES-2013",
+          "units": "m/s2",
+          "source": "container acceleration result",
+          "tiers": [
+            {
+              "tierNo": "82",
+              "tierIndex": 0,
+              "cellPos": "421682",
+              "zCg": 28.448,
+              "factorG": 0.439576
+            },
+            {
+              "tierNo": "84",
+              "tierIndex": 1,
+              "cellPos": "421684",
+              "zCg": 31.374,
+              "factorG": 0.448829
+            },
+            {
+              "tierNo": "86",
+              "tierIndex": 2,
+              "cellPos": "421686",
+              "zCg": 34.3,
+              "factorG": 0.458082
+            }
+          ]
+        },
+        "containers": [
+          {
+            "cellPos": "421682",
+            "tierNo": "82",
+            "tierIndex": 0,
+            "geometry": {
+              "x": 236.4,
+              "y": 20.32,
+              "zBottom": 27.0,
+              "zTop": 29.896,
+              "zCg": 28.448,
+              "length": 12192.0,
+              "width": 2438.0,
+              "height": 2896.0,
+              "weight": 26000.0,
+              "cgRatio": 0.5,
+              "lengthFt": 40.0,
+              "heightFt": 9.5,
+              "doorSide": "aft"
+            },
+            "loadCases": [
+              {
+                "loadCaseId": "LC1-DNVGL-PORTWIND",
+                "condition": "transverse",
+                "wind": "portWind",
+                "transverseDirection": "toStarboard",
+                "face": "aft",
+                "selector": "aftEnd",
+                "statusCode": 0,
+                "resultType": "dnvgl",
+                "results": {
+                  "transverseRacking": 44.032493,
+                  "rackingSigned": 44.032493,
+                  "rackingVector": {
+                    "y": -44.032493
+                  },
+                  "cornerPostLoad": 201.28749,
+                  "loadsAtBottom": 312.463549,
+                  "lifting": -179.307294,
+                  "liftingTension": 0.0,
+                  "lashing": {
+                    "lower": {
+                      "lower1": 0.0,
+                      "lower2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "upper": {
+                      "upper1": 0.0,
+                      "upper2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "attribution": "endEnvelope"
+                  },
+                  "connecting": 0.0,
+                  "unit": "kN"
+                },
+                "windLoad": {
+                  "designForceKn": 67.058824,
+                  "exposedAreaM2": 35.303155,
+                  "exposedCenterHeightRatio": 0.5
+                }
+              },
+              {
+                "loadCaseId": "LC1-DNVGL-STBDWIND",
+                "condition": "transverse",
+                "wind": "starboardWind",
+                "transverseDirection": "toPort",
+                "face": "aft",
+                "selector": "aftEnd",
+                "statusCode": 0,
+                "resultType": "dnvgl",
+                "results": {
+                  "transverseRacking": 33.988736,
+                  "rackingSigned": 33.988736,
+                  "rackingVector": {
+                    "y": 33.988736
+                  },
+                  "cornerPostLoad": 179.213245,
+                  "loadsAtBottom": 277.757695,
+                  "lifting": -177.312223,
+                  "liftingTension": 0.0,
+                  "lashing": {
+                    "lower": {
+                      "lower1": 0.0,
+                      "lower2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "upper": {
+                      "upper1": 0.0,
+                      "upper2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "attribution": "endEnvelope"
+                  },
+                  "connecting": 0.0,
+                  "unit": "kN"
+                },
+                "windLoad": {
+                  "designForceKn": 0.0,
+                  "exposedAreaM2": 0.0,
+                  "exposedCenterHeightRatio": 0.0
+                }
+              },
+              {
+                "loadCaseId": "LC1-DNVGL-PORTWIND",
+                "condition": "transverse",
+                "wind": "portWind",
+                "transverseDirection": "toStarboard",
+                "face": "fore",
+                "selector": "foreEnd",
+                "statusCode": 0,
+                "resultType": "dnvgl",
+                "results": {
+                  "transverseRacking": 69.88832,
+                  "rackingSigned": 69.88832,
+                  "rackingVector": {
+                    "y": -69.88832
+                  },
+                  "cornerPostLoad": 275.645698,
+                  "loadsAtBottom": 457.73023,
+                  "lifting": 0.001431,
+                  "liftingTension": 0.001431,
+                  "lashing": {
+                    "lower": {
+                      "lower1": 0.0,
+                      "lower2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "upper": {
+                      "upper1": 0.0,
+                      "upper2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "attribution": "endEnvelope"
+                  },
+                  "connecting": 0.0,
+                  "unit": "kN"
+                },
+                "windLoad": {
+                  "designForceKn": 67.058824,
+                  "exposedAreaM2": 35.303155,
+                  "exposedCenterHeightRatio": 0.5
+                }
+              },
+              {
+                "loadCaseId": "LC1-DNVGL-STBDWIND",
+                "condition": "transverse",
+                "wind": "starboardWind",
+                "transverseDirection": "toPort",
+                "face": "fore",
+                "selector": "foreEnd",
+                "statusCode": 0,
+                "resultType": "dnvgl",
+                "results": {
+                  "transverseRacking": 60.300517,
+                  "rackingSigned": 60.300517,
+                  "rackingVector": {
+                    "y": 60.300517
+                  },
+                  "cornerPostLoad": 249.003092,
+                  "loadsAtBottom": 417.612883,
+                  "lifting": -2.810573,
+                  "liftingTension": 0.0,
+                  "lashing": {
+                    "lower": {
+                      "lower1": 0.0,
+                      "lower2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "upper": {
+                      "upper1": 0.0,
+                      "upper2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "attribution": "endEnvelope"
+                  },
+                  "connecting": 0.0,
+                  "unit": "kN"
+                },
+                "windLoad": {
+                  "designForceKn": 0.0,
+                  "exposedAreaM2": 0.0,
+                  "exposedCenterHeightRatio": 0.0
+                }
+              }
+            ]
+          },
+          {
+            "cellPos": "421684",
+            "tierNo": "84",
+            "tierIndex": 1,
+            "geometry": {
+              "x": 236.4,
+              "y": 20.32,
+              "zBottom": 29.926,
+              "zTop": 32.822,
+              "zCg": 31.374,
+              "length": 12192.0,
+              "width": 2438.0,
+              "height": 2896.0,
+              "weight": 22000.0,
+              "cgRatio": 0.5,
+              "lengthFt": 40.0,
+              "heightFt": 9.5,
+              "doorSide": "aft"
+            },
+            "lashings": [
+              {
+                "inputIndex": 0,
+                "equipmentId": "ROD25",
+                "corner": "FPB",
+                "position": "lower",
+                "angleDeg": 37.184706,
+                "lengthMm": 3640.054945,
+                "xDistMm": 0.0,
+                "diameterMm": 25.0,
+                "elasticModulusNmm2": 140000.0,
+                "geometrySource": "vector",
+                "transverseDeformationMm": 0.0,
+                "transverseDeformationBasis": "declared"
+              },
+              {
+                "inputIndex": 1,
+                "equipmentId": "ROD25",
+                "corner": "FSB",
+                "position": "lower",
+                "angleDeg": -37.184706,
+                "lengthMm": 3640.054945,
+                "xDistMm": 0.0,
+                "diameterMm": 25.0,
+                "elasticModulusNmm2": 140000.0,
+                "geometrySource": "vector",
+                "transverseDeformationMm": 0.0,
+                "transverseDeformationBasis": "declared"
+              },
+              {
+                "inputIndex": 2,
+                "equipmentId": "ROD25",
+                "corner": "APB",
+                "position": "lower",
+                "angleDeg": 37.184706,
+                "lengthMm": 3640.054945,
+                "xDistMm": 0.0,
+                "diameterMm": 25.0,
+                "elasticModulusNmm2": 140000.0,
+                "geometrySource": "vector",
+                "transverseDeformationMm": 0.0,
+                "transverseDeformationBasis": "declared"
+              },
+              {
+                "inputIndex": 3,
+                "equipmentId": "ROD25",
+                "corner": "ASB",
+                "position": "lower",
+                "angleDeg": -37.184706,
+                "lengthMm": 3640.054945,
+                "xDistMm": 0.0,
+                "diameterMm": 25.0,
+                "elasticModulusNmm2": 140000.0,
+                "geometrySource": "vector",
+                "transverseDeformationMm": 0.0,
+                "transverseDeformationBasis": "declared"
+              }
+            ],
+            "loadCases": [
+              {
+                "loadCaseId": "LC1-DNVGL-PORTWIND",
+                "condition": "transverse",
+                "wind": "portWind",
+                "transverseDirection": "toStarboard",
+                "face": "aft",
+                "selector": "aftEnd",
+                "statusCode": 0,
+                "resultType": "dnvgl",
+                "results": {
+                  "transverseRacking": 74.882023,
+                  "rackingSigned": 74.882023,
+                  "rackingVector": {
+                    "y": -74.882023
+                  },
+                  "cornerPostLoad": 84.896842,
+                  "loadsAtBottom": 201.28749,
+                  "lifting": -146.729605,
+                  "liftingTension": 0.0,
+                  "lashing": {
+                    "lower": {
+                      "lower1": 159.044034,
+                      "lower2": 0.0,
+                      "envelope": 159.044034,
+                      "rodsDeclared": 2
+                    },
+                    "upper": {
+                      "upper1": 0.0,
+                      "upper2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "attribution": "endEnvelope"
+                  },
+                  "connecting": 0.0,
+                  "unit": "kN"
+                },
+                "windLoad": {
+                  "designForceKn": 33.529412,
+                  "exposedAreaM2": 35.303155,
+                  "exposedCenterHeightRatio": 0.5
+                }
+              },
+              {
+                "loadCaseId": "LC1-DNVGL-STBDWIND",
+                "condition": "transverse",
+                "wind": "starboardWind",
+                "transverseDirection": "toPort",
+                "face": "aft",
+                "selector": "aftEnd",
+                "statusCode": 0,
+                "resultType": "dnvgl",
+                "results": {
+                  "transverseRacking": 59.823427,
+                  "rackingSigned": 59.823427,
+                  "rackingVector": {
+                    "y": 59.823427
+                  },
+                  "cornerPostLoad": 76.47576,
+                  "loadsAtBottom": 179.213245,
+                  "lifting": -132.092021,
+                  "liftingTension": 0.0,
+                  "lashing": {
+                    "lower": {
+                      "lower1": 112.973394,
+                      "lower2": 0.0,
+                      "envelope": 112.973394,
+                      "rodsDeclared": 2
+                    },
+                    "upper": {
+                      "upper1": 0.0,
+                      "upper2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "attribution": "endEnvelope"
+                  },
+                  "connecting": 0.0,
+                  "unit": "kN"
+                },
+                "windLoad": {
+                  "designForceKn": 0.0,
+                  "exposedAreaM2": 0.0,
+                  "exposedCenterHeightRatio": 0.0
+                }
+              },
+              {
+                "loadCaseId": "LC1-DNVGL-PORTWIND",
+                "condition": "transverse",
+                "wind": "portWind",
+                "transverseDirection": "toStarboard",
+                "face": "fore",
+                "selector": "foreEnd",
+                "statusCode": 0,
+                "resultType": "dnvgl",
+                "results": {
+                  "transverseRacking": 74.882023,
+                  "rackingSigned": 74.882023,
+                  "rackingVector": {
+                    "y": -74.882023
+                  },
+                  "cornerPostLoad": 75.671618,
+                  "loadsAtBottom": 275.645698,
+                  "lifting": -38.247334,
+                  "liftingTension": 0.0,
+                  "lashing": {
+                    "lower": {
+                      "lower1": 116.263747,
+                      "lower2": 0.0,
+                      "envelope": 116.263747,
+                      "rodsDeclared": 2
+                    },
+                    "upper": {
+                      "upper1": 0.0,
+                      "upper2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "attribution": "endEnvelope"
+                  },
+                  "connecting": 0.0,
+                  "unit": "kN"
+                },
+                "windLoad": {
+                  "designForceKn": 33.529412,
+                  "exposedAreaM2": 35.303155,
+                  "exposedCenterHeightRatio": 0.5
+                }
+              },
+              {
+                "loadCaseId": "LC1-DNVGL-STBDWIND",
+                "condition": "transverse",
+                "wind": "starboardWind",
+                "transverseDirection": "toPort",
+                "face": "fore",
+                "selector": "foreEnd",
+                "statusCode": 0,
+                "resultType": "dnvgl",
+                "results": {
+                  "transverseRacking": 59.823427,
+                  "rackingSigned": 59.823427,
+                  "rackingVector": {
+                    "y": 59.823427
+                  },
+                  "cornerPostLoad": 74.574378,
+                  "loadsAtBottom": 249.003092,
+                  "lifting": -27.582813,
+                  "liftingTension": 0.0,
+                  "lashing": {
+                    "lower": {
+                      "lower1": 69.438699,
+                      "lower2": 0.0,
+                      "envelope": 69.438699,
+                      "rodsDeclared": 2
+                    },
+                    "upper": {
+                      "upper1": 0.0,
+                      "upper2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "attribution": "endEnvelope"
+                  },
+                  "connecting": 0.0,
+                  "unit": "kN"
+                },
+                "windLoad": {
+                  "designForceKn": 0.0,
+                  "exposedAreaM2": 0.0,
+                  "exposedCenterHeightRatio": 0.0
+                }
+              }
+            ]
+          },
+          {
+            "cellPos": "421686",
+            "tierNo": "86",
+            "tierIndex": 2,
+            "geometry": {
+              "x": 236.4,
+              "y": 20.32,
+              "zBottom": 32.852,
+              "zTop": 35.748,
+              "zCg": 34.3,
+              "length": 12192.0,
+              "width": 2438.0,
+              "height": 2896.0,
+              "weight": 18000.0,
+              "cgRatio": 0.5,
+              "lengthFt": 40.0,
+              "heightFt": 9.5,
+              "doorSide": "aft"
+            },
+            "loadCases": [
+              {
+                "loadCaseId": "LC1-DNVGL-PORTWIND",
+                "condition": "transverse",
+                "wind": "portWind",
+                "transverseDirection": "toStarboard",
+                "face": "aft",
+                "selector": "aftEnd",
+                "statusCode": 0,
+                "resultType": "dnvgl",
+                "results": {
+                  "transverseRacking": 23.562632,
+                  "rackingSigned": 23.562632,
+                  "rackingVector": {
+                    "y": -23.562632
+                  },
+                  "cornerPostLoad": 0.0,
+                  "loadsAtBottom": 84.896842,
+                  "lifting": -14.671762,
+                  "liftingTension": 0.0,
+                  "lashing": {
+                    "lower": {
+                      "lower1": 0.0,
+                      "lower2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "upper": {
+                      "upper1": 0.0,
+                      "upper2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "attribution": "endEnvelope"
+                  },
+                  "connecting": 0.0,
+                  "unit": "kN"
+                },
+                "windLoad": {
+                  "designForceKn": 33.529412,
+                  "exposedAreaM2": 35.303155,
+                  "exposedCenterHeightRatio": 0.5
+                }
+              },
+              {
+                "loadCaseId": "LC1-DNVGL-STBDWIND",
+                "condition": "transverse",
+                "wind": "starboardWind",
+                "transverseDirection": "toPort",
+                "face": "aft",
+                "selector": "aftEnd",
+                "statusCode": 0,
+                "resultType": "dnvgl",
+                "results": {
+                  "transverseRacking": 19.901077,
+                  "rackingSigned": 19.901077,
+                  "rackingVector": {
+                    "y": 19.901077
+                  },
+                  "cornerPostLoad": 0.0,
+                  "loadsAtBottom": 76.47576,
+                  "lifting": -23.093674,
+                  "liftingTension": 0.0,
+                  "lashing": {
+                    "lower": {
+                      "lower1": 0.0,
+                      "lower2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "upper": {
+                      "upper1": 0.0,
+                      "upper2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "attribution": "endEnvelope"
+                  },
+                  "connecting": 0.0,
+                  "unit": "kN"
+                },
+                "windLoad": {
+                  "designForceKn": 33.529412,
+                  "exposedAreaM2": 35.303155,
+                  "exposedCenterHeightRatio": 0.5
+                }
+              },
+              {
+                "loadCaseId": "LC1-DNVGL-PORTWIND",
+                "condition": "transverse",
+                "wind": "portWind",
+                "transverseDirection": "toStarboard",
+                "face": "fore",
+                "selector": "foreEnd",
+                "statusCode": 0,
+                "resultType": "dnvgl",
+                "results": {
+                  "transverseRacking": 23.562632,
+                  "rackingSigned": 23.562632,
+                  "rackingVector": {
+                    "y": -23.562632
+                  },
+                  "cornerPostLoad": 0.0,
+                  "loadsAtBottom": 75.671618,
+                  "lifting": -23.89552,
+                  "liftingTension": 0.0,
+                  "lashing": {
+                    "lower": {
+                      "lower1": 0.0,
+                      "lower2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "upper": {
+                      "upper1": 0.0,
+                      "upper2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "attribution": "endEnvelope"
+                  },
+                  "connecting": 0.0,
+                  "unit": "kN"
+                },
+                "windLoad": {
+                  "designForceKn": 33.529412,
+                  "exposedAreaM2": 35.303155,
+                  "exposedCenterHeightRatio": 0.5
+                }
+              },
+              {
+                "loadCaseId": "LC1-DNVGL-STBDWIND",
+                "condition": "transverse",
+                "wind": "starboardWind",
+                "transverseDirection": "toPort",
+                "face": "fore",
+                "selector": "foreEnd",
+                "statusCode": 0,
+                "resultType": "dnvgl",
+                "results": {
+                  "transverseRacking": 19.901077,
+                  "rackingSigned": 19.901077,
+                  "rackingVector": {
+                    "y": 19.901077
+                  },
+                  "cornerPostLoad": 0.0,
+                  "loadsAtBottom": 74.574378,
+                  "lifting": -24.99324,
+                  "liftingTension": 0.0,
+                  "lashing": {
+                    "lower": {
+                      "lower1": 0.0,
+                      "lower2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "upper": {
+                      "upper1": 0.0,
+                      "upper2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "attribution": "endEnvelope"
+                  },
+                  "connecting": 0.0,
+                  "unit": "kN"
+                },
+                "windLoad": {
+                  "designForceKn": 33.529412,
+                  "exposedAreaM2": 35.303155,
+                  "exposedCenterHeightRatio": 0.5
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "bayNo": "42",
+        "rowNo": "14",
+        "isOnDeck": true,
+        "position": {
+          "xFromApM": 236.4,
+          "bottomZ": 27.0,
+          "tcgM": 17.78
+        },
+        "twistlockHeightMm": 30.0,
+        "verticalClearanceMm": 12.0,
+        "acceleration": {
+          "basis": "DNVGL-RULES-2013",
+          "units": "m/s2",
+          "source": "container acceleration result",
+          "tiers": [
+            {
+              "tierNo": "82",
+              "tierIndex": 0,
+              "cellPos": "421482",
+              "zCg": 28.448,
+              "factorG": 0.439576
+            },
+            {
+              "tierNo": "84",
+              "tierIndex": 1,
+              "cellPos": "421484",
+              "zCg": 31.374,
+              "factorG": 0.448829
+            }
+          ]
+        },
+        "containers": [
+          {
+            "cellPos": "421482",
+            "tierNo": "82",
+            "tierIndex": 0,
+            "geometry": {
+              "x": 236.4,
+              "y": 17.78,
+              "zBottom": 27.0,
+              "zTop": 29.896,
+              "zCg": 28.448,
+              "length": 12192.0,
+              "width": 2438.0,
+              "height": 2896.0,
+              "weight": 26000.0,
+              "cgRatio": 0.5,
+              "lengthFt": 40.0,
+              "heightFt": 9.5,
+              "doorSide": "aft"
+            },
+            "loadCases": [
+              {
+                "loadCaseId": "LC1-DNVGL-PORTWIND",
+                "condition": "transverse",
+                "wind": "portWind",
+                "transverseDirection": "toStarboard",
+                "face": "aft",
+                "selector": "aftEnd",
+                "statusCode": 0,
+                "resultType": "dnvgl",
+                "results": {
+                  "transverseRacking": 24.425576,
+                  "rackingSigned": 24.425576,
+                  "rackingVector": {
+                    "y": -24.425576
+                  },
+                  "cornerPostLoad": 77.852838,
+                  "loadsAtBottom": 166.462584,
+                  "lifting": -149.663084,
+                  "liftingTension": 0.0,
+                  "lashing": {
+                    "lower": {
+                      "lower1": 0.0,
+                      "lower2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "upper": {
+                      "upper1": 0.0,
+                      "upper2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "attribution": "endEnvelope"
+                  },
+                  "connecting": 0.0,
+                  "unit": "kN"
+                },
+                "windLoad": {
+                  "designForceKn": 0.0,
+                  "exposedAreaM2": 0.0,
+                  "exposedCenterHeightRatio": 0.0
+                }
+              },
+              {
+                "loadCaseId": "LC1-DNVGL-STBDWIND",
+                "condition": "transverse",
+                "wind": "starboardWind",
+                "transverseDirection": "toPort",
+                "face": "aft",
+                "selector": "aftEnd",
+                "statusCode": 0,
+                "resultType": "dnvgl",
+                "results": {
+                  "transverseRacking": 32.985927,
+                  "rackingSigned": 32.985927,
+                  "rackingVector": {
+                    "y": 32.985927
+                  },
+                  "cornerPostLoad": 84.566689,
+                  "loadsAtBottom": 179.171007,
+                  "lifting": -158.82146,
+                  "liftingTension": 0.0,
+                  "lashing": {
+                    "lower": {
+                      "lower1": 0.0,
+                      "lower2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "upper": {
+                      "upper1": 0.0,
+                      "upper2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "attribution": "endEnvelope"
+                  },
+                  "connecting": 0.0,
+                  "unit": "kN"
+                },
+                "windLoad": {
+                  "designForceKn": 67.058824,
+                  "exposedAreaM2": 35.303155,
+                  "exposedCenterHeightRatio": 0.5
+                }
+              },
+              {
+                "loadCaseId": "LC1-DNVGL-PORTWIND",
+                "condition": "transverse",
+                "wind": "portWind",
+                "transverseDirection": "toStarboard",
+                "face": "fore",
+                "selector": "foreEnd",
+                "statusCode": 0,
+                "resultType": "dnvgl",
+                "results": {
+                  "transverseRacking": 44.271723,
+                  "rackingSigned": 44.271723,
+                  "rackingVector": {
+                    "y": -44.271723
+                  },
+                  "cornerPostLoad": 95.89219,
+                  "loadsAtBottom": 240.141093,
+                  "lifting": -49.84327,
+                  "liftingTension": 0.0,
+                  "lashing": {
+                    "lower": {
+                      "lower1": 0.0,
+                      "lower2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "upper": {
+                      "upper1": 0.0,
+                      "upper2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "attribution": "endEnvelope"
+                  },
+                  "connecting": 0.0,
+                  "unit": "kN"
+                },
+                "windLoad": {
+                  "designForceKn": 0.0,
+                  "exposedAreaM2": 0.0,
+                  "exposedCenterHeightRatio": 0.0
+                }
+              },
+              {
+                "loadCaseId": "LC1-DNVGL-STBDWIND",
+                "condition": "transverse",
+                "wind": "starboardWind",
+                "transverseDirection": "toPort",
+                "face": "fore",
+                "selector": "foreEnd",
+                "statusCode": 0,
+                "resultType": "dnvgl",
+                "results": {
+                  "transverseRacking": 59.612336,
+                  "rackingSigned": 59.612336,
+                  "rackingVector": {
+                    "y": 59.612336
+                  },
+                  "cornerPostLoad": 110.769204,
+                  "loadsAtBottom": 279.997112,
+                  "lifting": -22.9196,
+                  "liftingTension": 0.0,
+                  "lashing": {
+                    "lower": {
+                      "lower1": 0.0,
+                      "lower2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "upper": {
+                      "upper1": 0.0,
+                      "upper2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "attribution": "endEnvelope"
+                  },
+                  "connecting": 0.0,
+                  "unit": "kN"
+                },
+                "windLoad": {
+                  "designForceKn": 67.058824,
+                  "exposedAreaM2": 35.303155,
+                  "exposedCenterHeightRatio": 0.5
+                }
+              }
+            ]
+          },
+          {
+            "cellPos": "421484",
+            "tierNo": "84",
+            "tierIndex": 1,
+            "geometry": {
+              "x": 236.4,
+              "y": 17.78,
+              "zBottom": 29.926,
+              "zTop": 32.822,
+              "zCg": 31.374,
+              "length": 12192.0,
+              "width": 2438.0,
+              "height": 2896.0,
+              "weight": 22000.0,
+              "cgRatio": 0.5,
+              "lengthFt": 40.0,
+              "heightFt": 9.5,
+              "doorSide": "aft"
+            },
+            "lashings": [
+              {
+                "inputIndex": 0,
+                "equipmentId": "ROD25",
+                "corner": "FPB",
+                "position": "lower",
+                "angleDeg": 37.184706,
+                "lengthMm": 3640.054945,
+                "xDistMm": 0.0,
+                "diameterMm": 25.0,
+                "elasticModulusNmm2": 140000.0,
+                "geometrySource": "vector",
+                "transverseDeformationMm": 0.0,
+                "transverseDeformationBasis": "declared"
+              },
+              {
+                "inputIndex": 1,
+                "equipmentId": "ROD25",
+                "corner": "FSB",
+                "position": "lower",
+                "angleDeg": -37.184706,
+                "lengthMm": 3640.054945,
+                "xDistMm": 0.0,
+                "diameterMm": 25.0,
+                "elasticModulusNmm2": 140000.0,
+                "geometrySource": "vector",
+                "transverseDeformationMm": 0.0,
+                "transverseDeformationBasis": "declared"
+              },
+              {
+                "inputIndex": 2,
+                "equipmentId": "ROD25",
+                "corner": "APB",
+                "position": "lower",
+                "angleDeg": 37.184706,
+                "lengthMm": 3640.054945,
+                "xDistMm": 0.0,
+                "diameterMm": 25.0,
+                "elasticModulusNmm2": 140000.0,
+                "geometrySource": "vector",
+                "transverseDeformationMm": 0.0,
+                "transverseDeformationBasis": "declared"
+              },
+              {
+                "inputIndex": 3,
+                "equipmentId": "ROD25",
+                "corner": "ASB",
+                "position": "lower",
+                "angleDeg": -37.184706,
+                "lengthMm": 3640.054945,
+                "xDistMm": 0.0,
+                "diameterMm": 25.0,
+                "elasticModulusNmm2": 140000.0,
+                "geometrySource": "vector",
+                "transverseDeformationMm": 0.0,
+                "transverseDeformationBasis": "declared"
+              }
+            ],
+            "loadCases": [
+              {
+                "loadCaseId": "LC1-DNVGL-PORTWIND",
+                "condition": "transverse",
+                "wind": "portWind",
+                "transverseDirection": "toStarboard",
+                "face": "aft",
+                "selector": "aftEnd",
+                "statusCode": 0,
+                "resultType": "dnvgl",
+                "results": {
+                  "transverseRacking": 20.202152,
+                  "rackingSigned": 20.202152,
+                  "rackingVector": {
+                    "y": -20.202152
+                  },
+                  "cornerPostLoad": 0.0,
+                  "loadsAtBottom": 77.852838,
+                  "lifting": -94.472731,
+                  "liftingTension": 0.0,
+                  "lashing": {
+                    "lower": {
+                      "lower1": 63.539401,
+                      "lower2": 0.0,
+                      "envelope": 63.539401,
+                      "rodsDeclared": 2
+                    },
+                    "upper": {
+                      "upper1": 0.0,
+                      "upper2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "attribution": "endEnvelope"
+                  },
+                  "connecting": 0.0,
+                  "unit": "kN"
+                },
+                "windLoad": {
+                  "designForceKn": 0.0,
+                  "exposedAreaM2": 0.0,
+                  "exposedCenterHeightRatio": 0.0
+                }
+              },
+              {
+                "loadCaseId": "LC1-DNVGL-STBDWIND",
+                "condition": "transverse",
+                "wind": "starboardWind",
+                "transverseDirection": "toPort",
+                "face": "aft",
+                "selector": "aftEnd",
+                "statusCode": 0,
+                "resultType": "dnvgl",
+                "results": {
+                  "transverseRacking": 28.585662,
+                  "rackingSigned": 28.585662,
+                  "rackingVector": {
+                    "y": 28.585662
+                  },
+                  "cornerPostLoad": 0.0,
+                  "loadsAtBottom": 84.566689,
+                  "lifting": -109.62878,
+                  "liftingTension": 0.0,
+                  "lashing": {
+                    "lower": {
+                      "lower1": 90.989025,
+                      "lower2": 0.0,
+                      "envelope": 90.989025,
+                      "rodsDeclared": 2
+                    },
+                    "upper": {
+                      "upper1": 0.0,
+                      "upper2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "attribution": "endEnvelope"
+                  },
+                  "connecting": 0.0,
+                  "unit": "kN"
+                },
+                "windLoad": {
+                  "designForceKn": 33.529412,
+                  "exposedAreaM2": 35.303155,
+                  "exposedCenterHeightRatio": 0.5
+                }
+              },
+              {
+                "loadCaseId": "LC1-DNVGL-PORTWIND",
+                "condition": "transverse",
+                "wind": "portWind",
+                "transverseDirection": "toStarboard",
+                "face": "fore",
+                "selector": "foreEnd",
+                "statusCode": 0,
+                "resultType": "dnvgl",
+                "results": {
+                  "transverseRacking": 20.202152,
+                  "rackingSigned": 20.202152,
+                  "rackingVector": {
+                    "y": -20.202152
+                  },
+                  "cornerPostLoad": 0.0,
+                  "loadsAtBottom": 95.89219,
+                  "lifting": -50.263429,
+                  "liftingTension": 0.0,
+                  "lashing": {
+                    "lower": {
+                      "lower1": 30.702554,
+                      "lower2": 0.0,
+                      "envelope": 30.702554,
+                      "rodsDeclared": 2
+                    },
+                    "upper": {
+                      "upper1": 0.0,
+                      "upper2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "attribution": "endEnvelope"
+                  },
+                  "connecting": 0.0,
+                  "unit": "kN"
+                },
+                "windLoad": {
+                  "designForceKn": 0.0,
+                  "exposedAreaM2": 0.0,
+                  "exposedCenterHeightRatio": 0.0
+                }
+              },
+              {
+                "loadCaseId": "LC1-DNVGL-STBDWIND",
+                "condition": "transverse",
+                "wind": "starboardWind",
+                "transverseDirection": "toPort",
+                "face": "fore",
+                "selector": "foreEnd",
+                "statusCode": 0,
+                "resultType": "dnvgl",
+                "results": {
+                  "transverseRacking": 28.585662,
+                  "rackingSigned": 28.585662,
+                  "rackingVector": {
+                    "y": 28.585662
+                  },
+                  "cornerPostLoad": 0.0,
+                  "loadsAtBottom": 110.769204,
+                  "lifting": -48.317175,
+                  "liftingTension": 0.0,
+                  "lashing": {
+                    "lower": {
+                      "lower1": 46.933756,
+                      "lower2": 0.0,
+                      "envelope": 46.933756,
+                      "rodsDeclared": 2
+                    },
+                    "upper": {
+                      "upper1": 0.0,
+                      "upper2": 0.0,
+                      "envelope": 0.0,
+                      "rodsDeclared": 0
+                    },
+                    "attribution": "endEnvelope"
+                  },
+                  "connecting": 0.0,
+                  "unit": "kN"
+                },
+                "windLoad": {
+                  "designForceKn": 33.529412,
+                  "exposedAreaM2": 35.303155,
+                  "exposedCenterHeightRatio": 0.5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

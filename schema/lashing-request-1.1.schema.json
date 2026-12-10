@@ -1,0 +1,2167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/neutrix-open/lashing-standard/schema/lashing-request-1.1.schema.json",
+  "title": "Lashing request 1.1.0",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "requestId",
+    "target",
+    "calculation",
+    "units",
+    "vessel",
+    "loading",
+    "equipment",
+    "bays",
+    "stacksOnDeck",
+    "stacksInHold",
+    "classOptions"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.1.0",
+      "description": "Version of this format. Always \"1.1.0\"."
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Caller-chosen identifier of this request. Returned unchanged in the response."
+    },
+    "sessionId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional caller-chosen identifier that groups several requests. Returned unchanged in the response."
+    },
+    "target": {
+      "$ref": "#/$defs/ruleTarget",
+      "description": "Classification society whose rules are applied: ABS, BV or DNVGL."
+    },
+    "outputOptions": {
+      "$ref": "#/$defs/outputOptions",
+      "description": "What the response contains. Optional."
+    },
+    "calculation": {
+      "$ref": "#/$defs/calculation",
+      "description": "Which calculation and which acceleration model to use, and which load cases to evaluate."
+    },
+    "units": {
+      "$ref": "#/$defs/units",
+      "description": "Declaration of the units used in the request. The values are fixed; the block makes them explicit."
+    },
+    "vessel": {
+      "$ref": "#/$defs/vessel",
+      "description": "Principal particulars of the vessel. They do not change between loading conditions."
+    },
+    "loading": {
+      "$ref": "#/$defs/loading",
+      "description": "The loading condition: draught, GM and centre of gravity."
+    },
+    "hatchNumber": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional hatch or report group label. Returned in the result."
+    },
+    "equipment": {
+      "$ref": "#/$defs/equipment",
+      "description": "Securing equipment and container property sets, each under a caller-chosen id. Cells refer to these ids."
+    },
+    "bays": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/bay"
+      },
+      "description": "Every bay used by a stack: its longitudinal position and its row layout."
+    },
+    "stacksOnDeck": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stack"
+      },
+      "description": "Container stacks on deck. May be empty."
+    },
+    "stacksInHold": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stack"
+      },
+      "description": "Container stacks in the hold. May be empty."
+    },
+    "classOptions": {
+      "$ref": "#/$defs/classOptions",
+      "description": "Rule edition, permissible forces and class-specific settings."
+    },
+    "extensions": {
+      "$ref": "#/$defs/extensions",
+      "description": "Open object for implementation-specific data. The standard does not define its content and nothing in the standard depends on it."
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "ruleTarget": {
+      "enum": [
+        "ABS",
+        "BV",
+        "DNVGL"
+      ],
+      "description": "Classification society: ABS, BV or DNVGL."
+    },
+    "outputOptions": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "simple",
+            "detail",
+            "both",
+            "compact"
+          ],
+          "description": "simple: the result for each check. detail: the calculation detail (accelerations, forces per container). both: simple and detail. compact: the simple result with each check reduced to its identity fields and numbers. Class support differs; see the class pages."
+        }
+      },
+      "additionalProperties": true
+    },
+    "calculation": {
+      "type": "object",
+      "required": [
+        "solver",
+        "acceleration"
+      ],
+      "properties": {
+        "loadCaseIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Optional list of load case ids to evaluate. Omitted: every load case the selected calculation supports. The ids are class-specific; see the class pages."
+        },
+        "solver": {
+          "type": "object",
+          "required": [
+            "provider",
+            "method",
+            "modelVersion"
+          ],
+          "properties": {
+            "provider": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Who provides the calculation."
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Name of the calculation, as registered by the provider."
+            },
+            "modelVersion": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Version of the calculation model."
+            }
+          },
+          "additionalProperties": true,
+          "description": "The calculation that is to answer the request, as named by its implementer."
+        },
+        "acceleration": {
+          "type": "object",
+          "required": [
+            "provider",
+            "method",
+            "ruleEdition"
+          ],
+          "properties": {
+            "provider": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Owner of the rules, normally the same as target."
+            },
+            "method": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Acceleration model, for example dnvgl-rules-2013. See the class pages."
+            },
+            "ruleEdition": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Rule edition used for the accelerations."
+            }
+          },
+          "additionalProperties": true,
+          "description": "The acceleration model: the rules from which the ship accelerations are taken."
+        }
+      },
+      "additionalProperties": true
+    },
+    "units": {
+      "type": "object",
+      "required": [
+        "mass",
+        "dimension",
+        "position",
+        "stiffness",
+        "force",
+        "pressure",
+        "angle"
+      ],
+      "properties": {
+        "mass": {
+          "const": "kg",
+          "description": "Container and stack mass: kg."
+        },
+        "dimension": {
+          "const": "mm",
+          "description": "Container, twistlock and rod dimensions, and lashing vectors (dx, dy, dz, totalLength): mm."
+        },
+        "position": {
+          "const": "m",
+          "description": "Positions in the ship (x, y, z, lcg, tcg, bottomZ): m."
+        },
+        "stiffness": {
+          "const": "kN/mm",
+          "description": "Stiffness: kN/mm."
+        },
+        "force": {
+          "const": "kN",
+          "description": "Forces and safe working loads: kN."
+        },
+        "pressure": {
+          "const": "kN/m2",
+          "description": "Wind pressure: kN/m2."
+        },
+        "angle": {
+          "const": "deg",
+          "description": "Angles: degrees."
+        },
+        "acceleration": {
+          "const": "m/s2",
+          "description": "Accelerations: m/s2."
+        },
+        "displacement": {
+          "const": "mm",
+          "description": "Displacements in results: mm."
+        }
+      },
+      "additionalProperties": true,
+      "description": "The units of this format. Every value is fixed."
+    },
+    "vessel": {
+      "type": "object",
+      "required": [
+        "vesselId",
+        "lpp",
+        "breadth",
+        "depth"
+      ],
+      "properties": {
+        "vesselId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier of the vessel, for example its IMO number or a fleet code."
+        },
+        "lpp": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Length between perpendiculars, m."
+        },
+        "loa": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "Length overall, m."
+        },
+        "ruleLength": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "Rule length, m. When omitted, a class that needs it derives it from lpp."
+        },
+        "distanceAetoAp": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Distance from the aft end to the aft perpendicular, m."
+        },
+        "breadth": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Moulded breadth, m."
+        },
+        "depth": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Moulded depth, m."
+        },
+        "speed": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Service speed, knots."
+        },
+        "cb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "description": "Block coefficient as given in the approved container securing arrangements plan. It is not recalculated from the loading condition."
+        },
+        "cbProvenance": {
+          "$ref": "#/$defs/csaPlanParameterProvenance",
+          "description": "Where the block coefficient comes from."
+        },
+        "cwl": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "description": "Waterplane area coefficient."
+        },
+        "displacement": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Displacement, t."
+        },
+        "draftSummer": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Summer load line draught, m."
+        },
+        "draftMax": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Maximum draught, m."
+        },
+        "designDraft": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Design draught, m."
+        },
+        "maximumTiersOnDeck": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "Largest number of container tiers that the vessel's securing plan places on the weather deck at about half its length. A constant of the vessel."
+        },
+        "scantlingDraft": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Scantling draught, m."
+        },
+        "lcg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Longitudinal centre of gravity, m forward of the aft perpendicular."
+        },
+        "lcf": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Longitudinal centre of flotation, m forward of the aft perpendicular."
+        },
+        "tcg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Transverse centre of gravity, m from the centreline, port positive."
+        },
+        "vcg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Vertical centre of gravity, m above the baseline."
+        },
+        "hasBilgeKeels": {
+          "type": "boolean",
+          "description": "true: the vessel has bilge keels. false: it has none. Omitted: not declared; a class that needs it rejects the request."
+        },
+        "bilgeKeelArea": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Total projected area of the port and starboard bilge keels together, m2."
+        },
+        "bilgeKeelHeight": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Breadth of the bilge keel plate, measured normal to the hull, m."
+        },
+        "antiRollingTankFactor": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Correction factor for an anti-rolling tank, between 0 and 1."
+        },
+        "rollCenter": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Height of the roll centre above the baseline, m. When omitted, a class that needs it estimates it."
+        },
+        "pitchCenter": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Longitudinal position of the pitch centre, m forward of the aft perpendicular. When omitted, a class that needs it estimates it."
+        },
+        "dnvgl": {
+          "$ref": "#/$defs/vesselDnvglOptions",
+          "description": "DNVGL-specific vessel values."
+        }
+      },
+      "additionalProperties": true
+    },
+    "vesselDnvglOptions": {
+      "type": "object",
+      "properties": {
+        "bilgeKeelArea": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "DNVGL: total projected area of both bilge keels, m2. Required by DNVGL when hasBilgeKeels is true. When vessel.bilgeKeelArea is also given, both must be equal."
+        }
+      },
+      "additionalProperties": true
+    },
+    "csaPlanParameterProvenance": {
+      "type": "object",
+      "required": [
+        "basis",
+        "reference"
+      ],
+      "properties": {
+        "basis": {
+          "const": "approvedContainerSecuringArrangementsPlan",
+          "description": "Always approvedContainerSecuringArrangementsPlan."
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The plan or the test-condition record the value is taken from."
+        },
+        "classCode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "edition": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "issuer": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "documentSha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9A-Fa-f]{64}$"
+        },
+        "applicabilityStatement": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "description": "Reference to the approved container securing arrangements plan from which a value is taken."
+    },
+    "loading": {
+      "type": "object",
+      "required": [
+        "draft",
+        "gm"
+      ],
+      "properties": {
+        "draft": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Mean draught of the loading condition, m."
+        },
+        "gm": {
+          "type": "number",
+          "description": "Corrected metacentric height of the loading condition, m."
+        },
+        "lcg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Longitudinal centre of gravity of the loading condition, m forward of the aft perpendicular."
+        },
+        "tcg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Transverse centre of gravity of the loading condition, m from the centreline, port positive."
+        },
+        "vcg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Vertical centre of gravity of the loading condition, m above the baseline."
+        }
+      },
+      "additionalProperties": true
+    },
+    "equipment": {
+      "type": "object",
+      "required": [
+        "lashingRods",
+        "twistlocks"
+      ],
+      "properties": {
+        "lashingRods": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/rodSpec"
+          },
+          "description": "Lashing rods, each under a caller-chosen id."
+        },
+        "twistlocks": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/twistlockSpec"
+          },
+          "description": "Twistlocks, base locks and midlocks, each under a caller-chosen id."
+        },
+        "containerPropertyProfiles": {
+          "type": "object",
+          "propertyNames": {
+            "minLength": 1
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/containerPropertyProfile"
+          },
+          "description": "Optional reusable container property sets, each under a caller-chosen id. A cell selects one with propertyProfileId."
+        }
+      },
+      "additionalProperties": true
+    },
+    "rodSpec": {
+      "type": "object",
+      "required": [
+        "diameter",
+        "elasticModulus",
+        "swl"
+      ],
+      "properties": {
+        "diameter": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Nominal rod diameter, mm."
+        },
+        "elasticModulus": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Overall modulus of the rod including the tensioning device and the eyes, N/mm2 (for example 140000)."
+        },
+        "sectionArea": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "Cross-section area, mm2. When given, it replaces the area derived from the diameter."
+        },
+        "axialRigidity": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "Axial rigidity EA, kN. When given, it replaces the value derived from modulus and area."
+        },
+        "swl": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Safe working load, kN."
+        },
+        "swlProvenance": {
+          "$ref": "#/$defs/swlProvenance",
+          "description": "Basis and source of the safe working load."
+        },
+        "propertyProvenance": {
+          "$ref": "#/$defs/propertyProvenance",
+          "description": "Source of diameter, modulus, area and rigidity."
+        }
+      },
+      "additionalProperties": true,
+      "description": "A lashing rod type."
+    },
+    "twistlockSpec": {
+      "type": "object",
+      "required": [
+        "type",
+        "height",
+        "gapLateral",
+        "horizontalSwl",
+        "verticalSwl"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "baseLock",
+            "twistlock",
+            "midlock"
+          ],
+          "description": "baseLock, twistlock or midlock."
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Fitting height, mm."
+        },
+        "gapLateral": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Horizontal play, mm."
+        },
+        "gapVertical": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Vertical play, mm."
+        },
+        "horizontalSwl": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Horizontal (shear) safe working load, kN."
+        },
+        "verticalSwl": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Vertical (tension, lifting) safe working load, kN."
+        },
+        "verticalCompressionSwl": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Vertical compression safe working load of the device, kN. When given, the vertical compression at a bottom placement is also checked against it."
+        },
+        "swlProvenance": {
+          "$ref": "#/$defs/swlProvenance",
+          "description": "Basis and source of both safe working loads."
+        },
+        "strengthCertification": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "verticalBreakingLoad": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "horizontalBreakingLoad": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "verticalProofLoad": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "horizontalProofLoad": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "provenance": {
+              "$ref": "#/$defs/propertyProvenance"
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "verticalBreakingLoad"
+              ]
+            },
+            {
+              "required": [
+                "horizontalBreakingLoad"
+              ]
+            },
+            {
+              "required": [
+                "verticalProofLoad"
+              ]
+            },
+            {
+              "required": [
+                "horizontalProofLoad"
+              ]
+            }
+          ],
+          "additionalProperties": false,
+          "description": "Certified breaking and proof loads, kN. Information only; never used in place of a safe working load."
+        },
+        "stiffness": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "longitudinalShear",
+            "transverseShear",
+            "verticalCompression",
+            "provenance"
+          ],
+          "properties": {
+            "longitudinalShear": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "transverseShear": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "verticalCompression": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "provenance": {
+              "$ref": "#/$defs/propertyProvenance"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Contact stiffness of the fitting, kN/mm, with its source."
+        }
+      },
+      "additionalProperties": true,
+      "description": "A twistlock, base lock or midlock type."
+    },
+    "swlProvenance": {
+      "type": "object",
+      "required": [
+        "basis",
+        "reference"
+      ],
+      "properties": {
+        "basis": {
+          "enum": [
+            "certifiedProductSwl",
+            "typicalTable2Swl"
+          ],
+          "description": "certifiedProductSwl: from the product certificate. typicalTable2Swl: a typical value from the rules, for screening only."
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The certificate, or the rules table item, the value comes from."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Basis of a safe working load."
+    },
+    "propertyProvenance": {
+      "type": "object",
+      "required": [
+        "sourceType",
+        "reference"
+      ],
+      "properties": {
+        "sourceType": {
+          "enum": [
+            "rules",
+            "manufacturer",
+            "test",
+            "adapterDefault",
+            "approximation"
+          ],
+          "description": "rules, manufacturer, test, adapterDefault (a default of the implementation) or approximation."
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The document the values come from."
+        },
+        "classCode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "edition": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "evidenceBasis": {
+          "enum": [
+            "rulesProvision",
+            "manufacturerDeclaration",
+            "fullScaleTest",
+            null
+          ]
+        },
+        "issuer": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "documentSha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9A-Fa-f]{64}$"
+        },
+        "applicabilityStatement": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "uncertaintyBasis": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "description": "Source of a set of property values."
+    },
+    "containerPropertyProfile": {
+      "type": "object",
+      "required": [
+        "version",
+        "applicability"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+          "description": "Version of this property set (MAJOR.MINOR.PATCH), independent of the format version."
+        },
+        "applicability": {
+          "$ref": "#/$defs/containerPropertyApplicability",
+          "description": "The containers this set may be used for. Every constraint given must match the cell."
+        },
+        "rackingStiffness": {
+          "$ref": "#/$defs/rackingStiffness",
+          "description": "Racking stiffness of containers using this set."
+        },
+        "permissibleForces": {
+          "$ref": "#/$defs/containerAllowables",
+          "description": "The container's own permissible forces. Each field replaces the same field of classOptions.permissibleForces.container for cells using this set."
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "rackingStiffness"
+          ]
+        },
+        {
+          "required": [
+            "permissibleForces"
+          ]
+        }
+      ],
+      "additionalProperties": false,
+      "description": "A reusable set of container properties: where it applies, and its racking stiffness and/or permissible forces."
+    },
+    "containerPropertyApplicability": {
+      "type": "object",
+      "properties": {
+        "isoSizeTypes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "length": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "width": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "doorSides": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "fore",
+              "aft",
+              "unknown"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "rackingStiffness": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "provenance": {
+          "$ref": "#/$defs/propertyProvenance"
+        },
+        "transverse": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "longitudinal": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "fore": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "aft": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "port": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "starboard": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "description": "Racking stiffness, kN/mm. A face value (fore, aft, port, starboard) takes precedence over the direction value (transverse, longitudinal). Omitted or null: the class default."
+    },
+    "bay": {
+      "type": "object",
+      "required": [
+        "bayNo",
+        "longarFlag",
+        "lcg"
+      ],
+      "properties": {
+        "bayNo": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Bay number as used in the stowage plan."
+        },
+        "longarFlag": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "description": "Longitudinal position in the bay: 1 fore 20 ft position, 2 aft 20 ft position, 0 or 3 the whole 40 ft slot."
+        },
+        "lcg": {
+          "type": "object",
+          "required": [
+            "onDeck",
+            "inHold"
+          ],
+          "properties": {
+            "onDeck": {
+              "type": "number",
+              "description": "For stacks on deck."
+            },
+            "inHold": {
+              "type": "number",
+              "description": "For stacks in the hold."
+            }
+          },
+          "additionalProperties": false,
+          "description": "Longitudinal centre of the bay, m forward of the aft perpendicular."
+        },
+        "deckRows": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Every on-deck row position of the bay, occupied or empty, from port to starboard."
+        },
+        "holdRows": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Every in-hold row position of the bay, occupied or empty, from port to starboard."
+        }
+      },
+      "additionalProperties": true,
+      "description": "A bay: its longitudinal position and its row layout."
+    },
+    "stack": {
+      "type": "object",
+      "required": [
+        "bayNo",
+        "rowNo",
+        "tcg",
+        "bottomZ",
+        "slots"
+      ],
+      "properties": {
+        "bayNo": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Bay of the stack; must be listed in bays."
+        },
+        "rowNo": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Row of the stack."
+        },
+        "tcg": {
+          "type": "number",
+          "description": "Transverse position of the stack centre, m from the centreline, port positive."
+        },
+        "bottomZ": {
+          "type": "number",
+          "description": "Height of the support plane, m above the baseline: the plane directly under the base locks."
+        },
+        "cellGuides": {
+          "type": "object",
+          "required": [
+            "coverage"
+          ],
+          "properties": {
+            "coverage": {
+              "enum": [
+                "toTopZ",
+                "fullHeight",
+                "unknown"
+              ],
+              "description": "toTopZ: guides up to topZ. fullHeight: guides over every loaded tier. unknown: guides present, height not known."
+            },
+            "topZ": {
+              "type": "number",
+              "description": "Top of the guides, m above the baseline. Required with toTopZ, absent otherwise."
+            }
+          },
+          "if": {
+            "properties": {
+              "coverage": {
+                "const": "toTopZ"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "topZ"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "topZ"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "description": "On-deck cell guides around the stack."
+        },
+        "windScreenBelow": {
+          "type": "object",
+          "required": [
+            "fromZ"
+          ],
+          "properties": {
+            "fromZ": {
+              "type": "number",
+              "description": "Bottom of the screening structure, m above the baseline; below bottomZ."
+            }
+          },
+          "additionalProperties": false,
+          "description": "Closed ship structure under a raised stack that screens neighbouring stacks from transverse wind."
+        },
+        "bayStacks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bayStackWeight"
+          },
+          "description": "The stack's bay positions by longarFlag, with optional mass and support plane."
+        },
+        "slots": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/slot"
+          },
+          "description": "Tiers of the stack, from bottom to top."
+        }
+      },
+      "additionalProperties": true,
+      "description": "A container stack: one row of one bay, with its tiers from bottom to top."
+    },
+    "bayStackWeight": {
+      "type": "object",
+      "required": [
+        "bayNo",
+        "longarFlag"
+      ],
+      "properties": {
+        "bayNo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "longarFlag": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "stackWeight": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Mass of the position, kg. Information only."
+        },
+        "bottomZ": {
+          "type": "number",
+          "description": "Support plane of this position, m above the baseline. Omitted: stack.bottomZ."
+        }
+      },
+      "additionalProperties": false
+    },
+    "slot": {
+      "type": "object",
+      "required": [
+        "tierNo",
+        "cells"
+      ],
+      "properties": {
+        "tierNo": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Tier number as used in the stowage plan."
+        },
+        "cells": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/cell"
+          },
+          "description": "The containers of this tier: one 40 ft (or longer) container, or two 20 ft containers."
+        }
+      },
+      "additionalProperties": true,
+      "description": "One tier of a stack."
+    },
+    "cell": {
+      "type": "object",
+      "required": [
+        "cellPos",
+        "longarFlag",
+        "weight",
+        "height",
+        "length",
+        "width",
+        "windExposure",
+        "twistlocks",
+        "lashings"
+      ],
+      "properties": {
+        "cellPos": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier of the cell, for example its bay-row-tier position."
+        },
+        "longarFlag": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "description": "Longitudinal position: 1 fore 20 ft position, 2 aft 20 ft position, 0 or 3 the whole slot."
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Gross mass of the container, kg. 0 marks a container whose mass is not known; see docs/concepts.md."
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "External height, mm."
+        },
+        "length": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "External length, mm."
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "External width, mm."
+        },
+        "doorSide": {
+          "enum": [
+            "fore",
+            "aft",
+            "unknown",
+            null
+          ],
+          "description": "Side of the door: fore, aft or unknown."
+        },
+        "isoSizeType": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "ISO 6346 size and type code, for example 45G1."
+        },
+        "propertyProfileId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "Id of a set in equipment.containerPropertyProfiles."
+        },
+        "cgRatio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Height of the centre of gravity divided by the container height, 0 to 1. Omitted: the class default."
+        },
+        "windHeightRatio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Height of the wind resultant divided by the container height, 0 to 1. Default 0.5."
+        },
+        "windExposure": {
+          "$ref": "#/$defs/windExposure",
+          "description": "Wind exposure of each face."
+        },
+        "twistlocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/twistlockPlacement"
+          },
+          "description": "Fittings under the container, by bottom corner."
+        },
+        "twistlockId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Id of the fitting under the container, for calculations that do not need fittings by corner."
+        },
+        "rackingStiffness": {
+          "$ref": "#/$defs/rackingStiffness",
+          "description": "Racking stiffness of this container, when it differs from the class default."
+        },
+        "acceptanceContext": {
+          "$ref": "#/$defs/cellAcceptanceContext",
+          "description": "Facts about the container that select a permissible force. Never inferred from the type code."
+        },
+        "lashings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lashingDevice"
+          },
+          "description": "Lashing rods attached to this container."
+        }
+      },
+      "additionalProperties": true,
+      "description": "One container in a tier."
+    },
+    "cellAcceptanceContext": {
+      "type": "object",
+      "properties": {
+        "isoContainerConstruction": {
+          "enum": [
+            "closedBox",
+            "nonClosedBox"
+          ],
+          "description": "closedBox or nonClosedBox."
+        },
+        "dnv": {
+          "type": "object",
+          "properties": {
+            "cornerPostCompressionBasis": {
+              "enum": [
+                "general848",
+                "bothEndsCellGuidedAndLowermostCertified942"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "cornerPostCompressionBasis"
+          ],
+          "description": "DNVGL: basis of the corner post compression limit."
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "isoContainerConstruction"
+          ]
+        },
+        {
+          "required": [
+            "dnv"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "windExposure": {
+      "type": "object",
+      "required": [
+        "fore",
+        "aft",
+        "port",
+        "starboard"
+      ],
+      "properties": {
+        "fore": {
+          "$ref": "#/$defs/windFace"
+        },
+        "aft": {
+          "$ref": "#/$defs/windFace"
+        },
+        "port": {
+          "$ref": "#/$defs/windSideFace"
+        },
+        "starboard": {
+          "$ref": "#/$defs/windSideFace"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Wind on each face of the container. Opposite faces are separate inputs and are never netted."
+    },
+    "windFace": {
+      "type": "object",
+      "required": [
+        "force",
+        "percent"
+      ],
+      "properties": {
+        "force": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Design wind load on the whole face at 100 % exposure, kN. 0 means no load given: a class whose rules prescribe the wind pressure then applies its own pressure to the exposed area."
+        },
+        "percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Exposed part of the face, 0 to 100. 0: no exposure and no wind for every class."
+        },
+        "reductionFactor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Exposure factor from the rules, 0 to 1."
+        },
+        "centerHeightRatio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Height of the wind resultant above the container bottom divided by the container height. Omitted: cell.windHeightRatio, then 0.5."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Wind on an end face."
+    },
+    "windSideFace": {
+      "type": "object",
+      "required": [
+        "force",
+        "percent"
+      ],
+      "properties": {
+        "force": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Design wind load on the whole side at 100 % exposure, kN. 0 means no load given: a class whose rules prescribe the wind pressure then applies its own pressure to the exposed area."
+        },
+        "percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Exposed part of the side, 0 to 100. 0: no exposure and no wind for every class."
+        },
+        "reductionFactor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Exposure factor from the rules, 0 to 1."
+        },
+        "centerHeightRatio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Height of the wind resultant above the container bottom divided by the container height. Omitted: cell.windHeightRatio, then 0.5."
+        },
+        "percentFore": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Exposed part of the fore half of the side, 0 to 100. Sent together with percentAft; percent must then be their mean."
+        },
+        "percentAft": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Exposed part of the aft half of the side, 0 to 100. Sent together with percentFore; percent must then be their mean."
+        }
+      },
+      "dependentRequired": {
+        "percentFore": [
+          "percentAft"
+        ],
+        "percentAft": [
+          "percentFore"
+        ]
+      },
+      "additionalProperties": false,
+      "description": "Wind on a side wall."
+    },
+    "twistlockPlacement": {
+      "type": "object",
+      "required": [
+        "id",
+        "corner"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Id in equipment.twistlocks."
+        },
+        "corner": {
+          "$ref": "#/$defs/cornerBottom",
+          "description": "Bottom corner: FPB, FSB, APB or ASB."
+        }
+      },
+      "additionalProperties": true,
+      "description": "A fitting under one bottom corner of the container."
+    },
+    "lashingDevice": {
+      "type": "object",
+      "required": [
+        "rodId",
+        "corner"
+      ],
+      "properties": {
+        "rodId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Id in equipment.lashingRods."
+        },
+        "corner": {
+          "$ref": "#/$defs/corner",
+          "description": "Container corner the rod is attached to."
+        },
+        "dx": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Longitudinal component of the vector from the corner to the securing point, mm."
+        },
+        "dy": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Transverse component of the vector from the corner to the securing point, mm, port positive."
+        },
+        "dz": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Vertical component of the vector from the corner to the securing point, mm, up positive."
+        },
+        "angle": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Angle of the rod from the vertical in the transverse (Y-Z) projection, 0 to 90 degrees; read only when the vector is not given."
+        },
+        "totalLength": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "Length of the rod between its attachment points, mm."
+        },
+        "pretension": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Pretension, kN."
+        },
+        "style": {
+          "enum": [
+            "cross",
+            "external",
+            "vertical",
+            null
+          ],
+          "description": "Arrangement of the rod: cross (inward), external (outward) or vertical."
+        },
+        "securingPoint": {
+          "$ref": "#/$defs/nullableSecuringPoint",
+          "description": "The securing point on the ship and its support."
+        }
+      },
+      "additionalProperties": true,
+      "description": "A lashing rod from a container corner to a securing point on the ship."
+    },
+    "nullableSecuringPoint": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Position of the securing point, m forward of the aft perpendicular."
+            },
+            "y": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Position of the securing point, m from the centreline, port positive."
+            },
+            "z": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Position of the securing point, m above the baseline."
+            },
+            "stiffness": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Stiffness of the support in series with the rod, kN/mm."
+            },
+            "bridgeTier": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Label of the lashing bridge tier. Not a calculation input."
+            },
+            "effectiveStiffness": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "description": "Multiplier on the rod stiffness for the support."
+            },
+            "pointId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Identifier of the securing point; rods on one point carry one id."
+            },
+            "transverseDeformation": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Deformation of the supporting structure under the design transverse load, mm."
+            },
+            "transverseStiffness": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Effective transverse stiffness at the point, kN/mm."
+            },
+            "longitudinalDeformation": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Deformation of the supporting structure under the design longitudinal load, mm."
+            },
+            "supportElevation": {
+              "type": "number",
+              "description": "Height of the platform holding the point (lashing bridge, hatch cover, deck), m above the baseline."
+            },
+            "bridgeId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The lashing bridge the point belongs to."
+            },
+            "bridgeBaseElevation": {
+              "type": "number",
+              "description": "Height of the base of that lashing bridge, m above the baseline."
+            },
+            "provenance": {
+              "type": "object",
+              "properties": {
+                "transverseDeformation": {
+                  "$ref": "#/$defs/securingPointProvenanceEntry"
+                },
+                "transverseStiffness": {
+                  "$ref": "#/$defs/securingPointProvenanceEntry"
+                },
+                "longitudinalDeformation": {
+                  "$ref": "#/$defs/securingPointProvenanceEntry"
+                },
+                "supportElevation": {
+                  "$ref": "#/$defs/securingPointProvenanceEntry"
+                },
+                "bridgeBaseElevation": {
+                  "$ref": "#/$defs/securingPointProvenanceEntry"
+                }
+              },
+              "additionalProperties": false,
+              "description": "Source of each support value."
+            }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "securingPointProvenanceEntry": {
+      "type": "object",
+      "required": [
+        "reference"
+      ],
+      "properties": {
+        "evidenceBasis": {
+          "enum": [
+            "yardDrawing",
+            "structuralCalculation",
+            "surveyMeasurement",
+            "rulesProvision"
+          ],
+          "description": "yardDrawing, structuralCalculation, surveyMeasurement or rulesProvision. Omitted for an estimate."
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The document the value comes from, or the basis of the estimate."
+        }
+      },
+      "additionalProperties": false
+    },
+    "classOptions": {
+      "type": "object",
+      "required": [
+        "ruleEdition",
+        "permissibleForces"
+      ],
+      "properties": {
+        "ruleEdition": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Rule edition to apply. The values are class-specific; see the class pages."
+        },
+        "permissibleForces": {
+          "$ref": "#/$defs/permissibleForces",
+          "description": "Permissible forces declared by the caller."
+        },
+        "abs": {
+          "$ref": "#/$defs/absOptions",
+          "description": "ABS settings. See docs/classes/abs.md."
+        },
+        "bv": {
+          "$ref": "#/$defs/bvOptions",
+          "description": "BV settings. See docs/classes/bv.md."
+        },
+        "dnvgl": {
+          "$ref": "#/$defs/dnvglOptions",
+          "description": "DNVGL settings. See docs/classes/dnvgl.md."
+        }
+      },
+      "additionalProperties": true
+    },
+    "permissibleForces": {
+      "type": "object",
+      "required": [
+        "container"
+      ],
+      "properties": {
+        "container": {
+          "$ref": "#/$defs/containerAllowables",
+          "description": "Permissible container forces. A field given here replaces the rules value; a field left out keeps the rules value."
+        }
+      },
+      "additionalProperties": true
+    },
+    "containerAllowables": {
+      "type": "object",
+      "properties": {
+        "rackingLongitudinal": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Longitudinal racking, kN."
+        },
+        "rackingTransverse": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Transverse racking, kN."
+        },
+        "cornerPostCompression": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Corner post compression, kN."
+        },
+        "cornerPostTension": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Corner post tension (lifting), kN."
+        },
+        "verticalForceContainerBottom": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Vertical force at the container bottom, kN."
+        },
+        "cornerPostCompressionMixed45": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Corner post compression of a 45 ft container in mixed stowage, kN."
+        },
+        "stackWeight": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Stack mass, kg."
+        }
+      },
+      "additionalProperties": true
+    },
+    "absOptions": {
+      "type": "object",
+      "properties": {
+        "routeId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ABS route."
+        },
+        "routes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/routeOption"
+          },
+          "description": "Routes and whether each is active."
+        },
+        "analysisMode": {
+          "enum": [
+            "AOnly",
+            "A+B",
+            null
+          ],
+          "description": "AOnly: Condition A only. A+B: Conditions A and B."
+        },
+        "windPressure": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Wind pressure, kN/m2. Omitted: the rules value."
+        }
+      },
+      "additionalProperties": true
+    },
+    "routeOption": {
+      "type": "object",
+      "required": [
+        "id",
+        "active"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "active": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "bvOptions": {
+      "type": "object",
+      "properties": {
+        "navigationNotation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "BV navigation notation."
+        },
+        "lashingEnvironment": {
+          "enum": [
+            "unrestricted",
+            "rssa",
+            "waf",
+            null
+          ],
+          "description": "unrestricted, rssa (route-specific) or waf (weather-adjusted)."
+        },
+        "rssaRouteId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Route for lashingEnvironment rssa."
+        },
+        "wafSignificantWaveHeight": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "Significant wave height for lashingEnvironment waf, m."
+        },
+        "wafWindSpeed": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "Wind speed for lashingEnvironment waf."
+        },
+        "windPressure": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Wind pressure, kN/m2. Omitted: the rules value."
+        },
+        "convergenceToleranceHorizontal": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "description": "Fraction of the horizontal twistlock gap at which the contact iteration stops. Omitted or null: 0.10."
+        },
+        "convergenceToleranceVertical": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "description": "Fraction of the vertical twistlock gap at which the contact iteration stops. Omitted or null: 0.05."
+        }
+      },
+      "additionalProperties": true
+    },
+    "dnvglOptions": {
+      "type": "object",
+      "properties": {
+        "routeId": {
+          "enum": [
+            null,
+            "unrestricted",
+            "individual",
+            "asia-europe",
+            "pacific-atlantic",
+            "pacific",
+            "north-sea-mediterranean-short-sea",
+            "north-atlantic",
+            "intra-asia",
+            "north-sea-baltic",
+            "europe-south-america-east-coast",
+            "europe-west-africa",
+            "asia-europe-cape-of-good-hope"
+          ],
+          "description": "DNVGL route. individual requires individualRouteFactor."
+        },
+        "individualRouteFactor": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "description": "Route factor for routeId individual."
+        },
+        "withWind": {
+          "type": "boolean",
+          "description": "Whether transverse wind is evaluated."
+        },
+        "windInputMode": {
+          "enum": [
+            "off",
+            "dnvglAutomatic",
+            "explicitPerContainer",
+            null
+          ],
+          "description": "off: no wind. dnvglAutomatic: wind from the rules and the bay layout. explicitPerContainer: wind from cell.windExposure."
+        },
+        "verticalClearance": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Vertical clearance of the intermediate fittings of the stack, mm."
+        },
+        "twistlockHeight": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Height of the fittings, mm."
+        },
+        "longitudinalAccelerationReference": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/dnvLongitudinalAccelerationReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Optional reference heights for the longitudinal acceleration."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "routeId"
+            ],
+            "properties": {
+              "routeId": {
+                "const": "individual"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "individualRouteFactor"
+            ],
+            "properties": {
+              "individualRouteFactor": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "individualRouteFactor"
+            ],
+            "properties": {
+              "individualRouteFactor": {
+                "type": "number"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "routeId"
+            ],
+            "properties": {
+              "routeId": {
+                "const": "individual"
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": true
+    },
+    "dnvLongitudinalAccelerationReference": {
+      "type": "object",
+      "required": [
+        "lowestTierInHoldZCg",
+        "lowestTierOnDeckZCg"
+      ],
+      "properties": {
+        "lowestTierInHoldZCg": {
+          "type": "number",
+          "description": "Centre of gravity height of the lowest tier in the hold, m above the baseline."
+        },
+        "lowestTierOnDeckZCg": {
+          "type": "number",
+          "description": "Centre of gravity height of the lowest tier on deck, m above the baseline."
+        }
+      },
+      "additionalProperties": false
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Open object for implementation-specific data. The standard does not define its content."
+    },
+    "corner": {
+      "enum": [
+        "FPT",
+        "FPB",
+        "FST",
+        "FSB",
+        "APT",
+        "APB",
+        "AST",
+        "ASB"
+      ],
+      "description": "Container corner: F fore or A aft, P port or S starboard, T top or B bottom."
+    },
+    "cornerBottom": {
+      "enum": [
+        "FPB",
+        "FSB",
+        "APB",
+        "ASB"
+      ],
+      "description": "Bottom container corner: FPB, FSB, APB or ASB."
+    }
+  },
+  "description": "A lashing calculation request: one hatch or bay of container stacks, the vessel and loading condition, the securing equipment, and the classification society whose rules are applied. See docs/request/README.md."
+}

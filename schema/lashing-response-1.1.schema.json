@@ -1,0 +1,2716 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/neutrix-open/lashing-standard/schema/lashing-response-1.1.schema.json",
+  "title": "Lashing response 1.1.0",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "requestId",
+    "status",
+    "target",
+    "ruleEdition",
+    "outputMode",
+    "elapsedMs",
+    "warnings",
+    "errors",
+    "provenance",
+    "operationOutcome"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.1.0",
+      "description": "Version of this format. Always \"1.1.0\"."
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The requestId of the request."
+    },
+    "sessionId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The sessionId of the request."
+    },
+    "status": {
+      "enum": [
+        "success",
+        "partial",
+        "failed"
+      ],
+      "description": "success: every requested result is published. partial: some results are published, others are not (see errors and loadCombinationCoverage). failed: no result is published."
+    },
+    "target": {
+      "$ref": "#/$defs/ruleTarget",
+      "description": "Classification society whose rules were applied."
+    },
+    "ruleEdition": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Rule edition that was applied."
+    },
+    "outputMode": {
+      "enum": [
+        "simple",
+        "detail",
+        "both",
+        "compact"
+      ],
+      "description": "Output mode that was produced."
+    },
+    "elapsedMs": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Time taken, ms."
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      },
+      "description": "Things the caller should know. The result is published."
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      },
+      "description": "Problems that prevented all or part of the result."
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance",
+      "description": "Which calculation and which acceleration model produced the response."
+    },
+    "loadCombinationCoverage": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/loadCombinationCoverageItem"
+      },
+      "description": "For every load case: whether it was evaluated, and why not when it was not."
+    },
+    "simple": {
+      "$ref": "#/$defs/simple",
+      "description": "The result for each check. Present for outputMode simple, both and compact, unless status is failed."
+    },
+    "detail": {
+      "$ref": "#/$defs/nullableDetail",
+      "description": "The calculation detail. Present for outputMode detail and both, unless status is failed."
+    },
+    "operationOutcome": {
+      "$ref": "#/$defs/operationOutcome",
+      "description": "How the operation ended, independent of the engineering result."
+    },
+    "extensions": {
+      "$ref": "#/$defs/extensions",
+      "description": "Open object for implementation-specific data. The standard does not define its content and nothing in the standard depends on it."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "success",
+              "partial"
+            ]
+          },
+          "outputMode": {
+            "enum": [
+              "simple",
+              "both",
+              "compact"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "simple"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "success",
+              "partial"
+            ]
+          },
+          "outputMode": {
+            "enum": [
+              "detail",
+              "both"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "detail"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "failed"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "simple"
+              ]
+            },
+            {
+              "required": [
+                "detail"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "target": {
+              "const": "DNVGL"
+            },
+            "simple": {
+              "properties": {
+                "rule": {
+                  "const": "DNVGL"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "target": {
+              "const": "ABS"
+            },
+            "simple": {
+              "properties": {
+                "rule": {
+                  "const": "ABS"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "target": {
+              "const": "BV"
+            },
+            "simple": {
+              "properties": {
+                "rule": {
+                  "const": "BV"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "if": {
+        "properties": {
+          "outputMode": {
+            "const": "compact"
+          }
+        },
+        "required": [
+          "outputMode"
+        ]
+      },
+      "then": {
+        "properties": {
+          "simple": {
+            "$ref": "#/$defs/compactSimple"
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": true,
+  "$defs": {
+    "ruleTarget": {
+      "enum": [
+        "ABS",
+        "BV",
+        "DNVGL"
+      ],
+      "description": "Classification society: ABS, BV or DNVGL."
+    },
+    "issue": {
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable machine-readable code, in capitals."
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ],
+          "description": "info, warning or error."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Explanation for a person."
+        },
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON path of the request value concerned, for example $.stacksOnDeck[0].slots[1]."
+        }
+      },
+      "additionalProperties": true,
+      "description": "A warning or an error."
+    },
+    "loadCombinationCoverageItem": {
+      "type": "object",
+      "required": [
+        "loadCaseId",
+        "status"
+      ],
+      "properties": {
+        "loadCaseId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Load case id."
+        },
+        "face": {
+          "enum": [
+            "fore",
+            "aft",
+            "port",
+            "starboard",
+            "other"
+          ]
+        },
+        "sourceFace": {
+          "enum": [
+            "fore",
+            "aft",
+            "port",
+            "starboard"
+          ]
+        },
+        "runId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "condition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "direction": {
+          "enum": [
+            "toPort",
+            "toStarboard",
+            "toFore",
+            "toAft"
+          ]
+        },
+        "status": {
+          "enum": [
+            "evaluated",
+            "unavailable",
+            "notEvaluated",
+            "notApplicable"
+          ],
+          "description": "evaluated, unavailable, notEvaluated or notApplicable."
+        },
+        "reasonCode": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Why the load case was not evaluated. Absent when it was evaluated."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "evaluated"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "reasonCode"
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "reasonCode"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "operationOutcome": {
+      "type": "object",
+      "required": [
+        "operation",
+        "status",
+        "phase",
+        "exitCode",
+        "exitClass"
+      ],
+      "properties": {
+        "operation": {
+          "const": "calculate",
+          "description": "Always calculate."
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "partial",
+            "failed",
+            "cancelled"
+          ],
+          "description": "completed, partial, failed or cancelled."
+        },
+        "phase": {
+          "enum": [
+            "completed",
+            "validation",
+            "execution",
+            "cancelled"
+          ],
+          "description": "Phase in which the operation ended: completed, validation (the request was rejected), execution or cancelled."
+        },
+        "exitCode": {
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            5
+          ],
+          "description": "0 completed, 1 executionFailed, 2 operationFailed, 3 invalidInput, 5 cancelled."
+        },
+        "exitClass": {
+          "enum": [
+            "completed",
+            "executionFailed",
+            "operationFailed",
+            "invalidInput",
+            "cancelled"
+          ],
+          "description": "Name of exitCode."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "exitCode": {
+                "const": 0
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exitClass": {
+                "const": "completed"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "exitCode": {
+                "const": 1
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exitClass": {
+                "const": "executionFailed"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "exitCode": {
+                "const": 2
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exitClass": {
+                "const": "operationFailed"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "exitCode": {
+                "const": 3
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exitClass": {
+                "const": "invalidInput"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "exitCode": {
+                "const": 5
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exitClass": {
+                "const": "cancelled"
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "standard",
+        "standardVersion",
+        "solverProvider",
+        "solverMethod",
+        "solverModelVersion",
+        "accelerationProvider",
+        "accelerationMethod"
+      ],
+      "properties": {
+        "standard": {
+          "const": "neutrix-lashing-io",
+          "description": "Always neutrix-lashing-io."
+        },
+        "standardVersion": {
+          "const": "1.1.0",
+          "description": "Version of this format. Always \"1.1.0\"."
+        },
+        "solverProvider": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Who provided the calculation."
+        },
+        "solverMethod": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name of the calculation."
+        },
+        "solverModelVersion": {
+          "type": "string",
+          "description": "Version of the calculation model."
+        },
+        "solverCommit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Source revision of the calculation, when known."
+        },
+        "accelerationProvider": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Owner of the acceleration rules."
+        },
+        "accelerationMethod": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Acceleration model."
+        },
+        "accelerationRuleEdition": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Rule edition of the acceleration model."
+        },
+        "accelerationOutputBasis": {
+          "enum": [
+            "rulesResultantForces",
+            "twelveSignedTotalInstantaneousAccelerations"
+          ],
+          "description": "How accelerations are reported: rulesResultantForces (the rules' combined forces) or twelveSignedTotalInstantaneousAccelerations."
+        },
+        "shipMotionComponentScope": {
+          "enum": [
+            "combinedIntoFqFlFv1Fv2",
+            "LC1-Fq-Fv1-transverse-wind;LC2-Fl-Fv2-no-wind"
+          ]
+        },
+        "angularAccelerationOutput": {
+          "enum": [
+            "notSeparatelyDefinedByDnvContainerSecuringRules"
+          ]
+        },
+        "dnvglRoute": {
+          "$ref": "#/$defs/dnvglRouteSelection",
+          "description": "DNVGL: the route that was applied."
+        },
+        "schemaCompatibility": {
+          "type": "object",
+          "required": [
+            "inputVersion",
+            "supportedMajor",
+            "canonicalOutputVersion",
+            "mode"
+          ],
+          "properties": {
+            "inputVersion": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            },
+            "supportedMajor": {
+              "const": 1
+            },
+            "canonicalOutputVersion": {
+              "const": "1.1.0"
+            },
+            "mode": {
+              "enum": [
+                "exact",
+                "supportedMajorForwardCompatible"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "description": "How the request's schemaVersion was read."
+        },
+        "windInputMode": {
+          "enum": [
+            "off",
+            "dnvglAutomatic",
+            "explicitPerContainer"
+          ],
+          "description": "DNVGL: the wind input mode that was applied."
+        },
+        "windRuleBasis": {
+          "type": "string"
+        },
+        "windGeometryScope": {
+          "type": "string"
+        },
+        "windDirectionScope": {
+          "enum": [
+            "transverseOnly"
+          ]
+        },
+        "windIncidence": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "port",
+              "starboard"
+            ]
+          }
+        },
+        "windLoadCombinationScope": {
+          "enum": [
+            "LC1"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "dnvglRouteSelection": {
+      "type": "object",
+      "required": [
+        "inputId",
+        "resolvedId",
+        "displayName",
+        "serviceBasis",
+        "transverseAccelerationReductionFactor",
+        "rulesReference"
+      ],
+      "properties": {
+        "inputId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resolvedId": {
+          "enum": [
+            "individual",
+            "unrestricted",
+            "asia-europe",
+            "pacific-atlantic",
+            "pacific",
+            "north-sea-mediterranean-short-sea",
+            "north-atlantic",
+            "intra-asia",
+            "north-sea-baltic",
+            "europe-south-america-east-coast",
+            "europe-west-africa",
+            "asia-europe-cape-of-good-hope"
+          ]
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "serviceBasis": {
+          "enum": [
+            "individual",
+            "unrestricted",
+            "routeSpecificRscsPlus"
+          ]
+        },
+        "inputIndividualRouteFactor": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "transverseAccelerationReductionFactor": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "rulesReference": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "simple": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "rule",
+        "ruleEdition",
+        "vesselId",
+        "stacks"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "1.1.0",
+          "description": "Version of this format: \"1.1.0\", as the response's schemaVersion."
+        },
+        "rule": {
+          "$ref": "#/$defs/ruleTarget",
+          "description": "Classification society; equal to target."
+        },
+        "ruleEdition": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Rule edition that was applied."
+        },
+        "vesselId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "vessel.vesselId of the request."
+        },
+        "hatchNumber": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "hatchNumber of the request."
+        },
+        "allowables": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "The permissible forces and safe working loads used."
+        },
+        "stacks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/simpleStack"
+          },
+          "description": "One entry per calculated stack."
+        }
+      },
+      "additionalProperties": true,
+      "description": "The result for each check, in the same layout for every class."
+    },
+    "simpleStack": {
+      "type": "object",
+      "required": [
+        "bayNo",
+        "rowNo",
+        "isOnDeck",
+        "containers"
+      ],
+      "properties": {
+        "bayNo": {
+          "type": "string"
+        },
+        "rowNo": {
+          "type": "string"
+        },
+        "isOnDeck": {
+          "type": "boolean",
+          "description": "true for a stack on deck, false in the hold."
+        },
+        "containers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/simpleContainer"
+          },
+          "description": "One entry per container, from bottom to top."
+        }
+      },
+      "additionalProperties": true
+    },
+    "simpleContainer": {
+      "type": "object",
+      "required": [
+        "cellPos",
+        "tierNo"
+      ],
+      "properties": {
+        "cellPos": {
+          "type": "string"
+        },
+        "tierNo": {
+          "type": "string"
+        },
+        "fore": {
+          "$ref": "#/$defs/nullableFace",
+          "description": "Checks of the fore end."
+        },
+        "aft": {
+          "$ref": "#/$defs/nullableFace",
+          "description": "Checks of the aft end."
+        },
+        "port": {
+          "$ref": "#/$defs/nullableFace",
+          "description": "Checks of the port side."
+        },
+        "starboard": {
+          "$ref": "#/$defs/nullableFace",
+          "description": "Checks of the starboard side."
+        },
+        "other": {
+          "$ref": "#/$defs/nullableFace",
+          "description": "Checks that belong to no single face, for example vertical checks of a stack in cell guides."
+        }
+      },
+      "additionalProperties": true
+    },
+    "nullableFace": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "end",
+            "loadCases"
+          ],
+          "properties": {
+            "end": {
+              "enum": [
+                "door",
+                "wall",
+                "governing",
+                "unknown"
+              ],
+              "description": "Role of the face: door, wall, governing (an envelope of both ends) or unknown."
+            },
+            "loadCases": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/loadCase"
+              }
+            }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "loadCase": {
+      "type": "object",
+      "required": [
+        "loadCaseId",
+        "condition",
+        "face",
+        "requiresReview",
+        "checks"
+      ],
+      "properties": {
+        "loadCaseId": {
+          "type": "string",
+          "description": "Load case id. The ids are class-specific."
+        },
+        "runId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inputDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "sourceFace": {
+          "enum": [
+            "fore",
+            "aft",
+            "port",
+            "starboard"
+          ]
+        },
+        "lcId": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "The calculation's own number for the load case."
+        },
+        "condition": {
+          "type": "string",
+          "description": "The loading direction or condition, for example transverse or longitudinal."
+        },
+        "selector": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The calculation's own selector for the load case."
+        },
+        "column": {
+          "enum": [
+            "fore",
+            "aft",
+            null
+          ],
+          "description": "For a stack calculated column by column: the 20 ft column (fore or aft) this load case was run on."
+        },
+        "wind": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "face": {
+          "enum": [
+            "fore",
+            "aft",
+            "port",
+            "starboard",
+            "other"
+          ],
+          "description": "The face: fore, aft, port, starboard or other. Equal to the enclosing key."
+        },
+        "statusCode": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "The calculation's own status code for the load case."
+        },
+        "statusDescription": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Text for statusCode."
+        },
+        "resultType": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ruleLoadCase": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requiresReview": {
+          "type": "boolean",
+          "description": "true when a person should review this load case."
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/check"
+          },
+          "description": "The checks of this load case."
+        }
+      },
+      "additionalProperties": true,
+      "description": "One load case on one face."
+    },
+    "check": {
+      "type": "object",
+      "required": [
+        "item",
+        "location",
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "item": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What is checked, for example rackingTransverse, lashingTension, twistlockShear or cornerPostCompression."
+        },
+        "location": {
+          "enum": [
+            "fore",
+            "aft",
+            "port",
+            "starboard",
+            "other"
+          ],
+          "description": "Where on the container: fore, aft, port, starboard or other."
+        },
+        "equipmentId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Id of the rod or fitting concerned."
+        },
+        "equipmentType": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lashingEquipmentId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inputIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Zero-based index of the rod in the cell's lashings array."
+        },
+        "rodIdentity": {
+          "enum": [
+            "endEnvelope"
+          ]
+        },
+        "sourceChannel": {
+          "enum": [
+            "lower1",
+            "lower2",
+            "upper1",
+            "upper2"
+          ]
+        },
+        "position": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "lower or upper (rods), bottom or top (fittings and posts)."
+        },
+        "corner": {
+          "enum": [
+            "FPB",
+            "FSB",
+            "APB",
+            "ASB",
+            "FPT",
+            "FST",
+            "APT",
+            "AST",
+            null
+          ],
+          "description": "Container corner concerned."
+        },
+        "interfaceBelowTierIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "angleDeg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 90
+        },
+        "lashingType": {
+          "enum": [
+            "vertical",
+            "long",
+            "short",
+            "horizontal",
+            null
+          ]
+        },
+        "value": {
+          "type": "number",
+          "description": "Calculated force, kN."
+        },
+        "sense": {
+          "enum": [
+            "tension",
+            "compression",
+            "shear",
+            "magnitude",
+            null
+          ],
+          "description": "tension, compression, shear or magnitude."
+        },
+        "transverseDirection": {
+          "$ref": "#/$defs/transverseDirection",
+          "description": "Transverse load direction of the load case: toPort or toStarboard."
+        },
+        "longitudinalDirection": {
+          "$ref": "#/$defs/longitudinalDirection",
+          "description": "Longitudinal load direction of the load case: toFore or toAft."
+        },
+        "allowable": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Permissible value that was used."
+        },
+        "percent": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Utilisation: abs(value) / allowable x 100, unless the item or the class rules define another interaction. For twistlockVertical and cornerPostTension it is the lifting against the limit, so a fitting in compression has 0."
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "review",
+            "notEvaluated",
+            null
+          ],
+          "description": "pass, fail, review or notEvaluated."
+        },
+        "forceEvidenceStatus": {
+          "enum": [
+            "validated",
+            "characterized",
+            "notComparable",
+            null
+          ]
+        },
+        "forceEvidenceReference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "allowableBasis": {
+          "enum": [
+            "rulesStrengthLimit",
+            "containerProfile",
+            "declaredCommonLimit",
+            "certifiedProductSwl",
+            "typicalTable2Swl",
+            null
+          ],
+          "description": "Where the allowable comes from: rulesStrengthLimit, containerProfile, declaredCommonLimit, certifiedProductSwl or typicalTable2Swl."
+        },
+        "allowableReference": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The rules clause, profile or request path of the allowable."
+        },
+        "acceptanceRuleEdition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approvalEligible": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Whether this check may be used for approval."
+        },
+        "approvalStatus": {
+          "enum": [
+            "pass",
+            "fail",
+            "review",
+            "notEvaluated",
+            null
+          ],
+          "description": "Approval result: pass, fail, review or notEvaluated."
+        },
+        "approvalReasonCode": {
+          "enum": [
+            "APPROVAL_PASS",
+            "ALLOWABLE_EXCEEDED",
+            "FORCE_EVIDENCE_NOT_COMPARABLE",
+            "FORCE_EVIDENCE_CHARACTERIZED",
+            "ALLOWABLE_TYPICAL_ONLY",
+            "ALLOWABLE_PROVENANCE_MISSING",
+            "ACCEPTANCE_CONTEXT_MISSING",
+            "APPROVAL_REVIEW_REQUIRED",
+            "APPROVAL_NOT_EVALUATED",
+            null
+          ],
+          "description": "Reason for approvalStatus."
+        },
+        "unit": {
+          "type": "string",
+          "description": "Unit of value and allowable."
+        },
+        "vector": {
+          "$ref": "#/$defs/forceVector",
+          "description": "The force as a vector, kN (+x forward, +y port, +z up). Components that are not part of the force are omitted."
+        },
+        "vectorSource": {
+          "enum": [
+            "calculation",
+            "inputGeometry"
+          ],
+          "description": "calculation: the calculation's own components. inputGeometry: direction from the request, magnitude from value."
+        },
+        "vectorReasonCode": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$",
+          "description": "Why no vector is given."
+        },
+        "axialForce": {
+          "type": "number",
+          "description": "Vertical axial force of a fitting or corner post, kN: compression positive, lifting negative."
+        }
+      },
+      "dependentRequired": {
+        "vectorSource": [
+          "vector"
+        ],
+        "vector": [
+          "vectorSource"
+        ]
+      },
+      "not": {
+        "required": [
+          "vector",
+          "vectorReasonCode"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "item": {
+                "const": "lashingTensionEndEnvelope"
+              }
+            },
+            "required": [
+              "item"
+            ]
+          },
+          "then": {
+            "required": [
+              "position",
+              "sourceChannel",
+              "rodIdentity",
+              "sense",
+              "forceEvidenceStatus",
+              "approvalEligible",
+              "approvalStatus",
+              "approvalReasonCode"
+            ],
+            "properties": {
+              "location": {
+                "enum": [
+                  "aft",
+                  "fore"
+                ]
+              },
+              "position": {
+                "enum": [
+                  "lower",
+                  "upper"
+                ]
+              },
+              "rodIdentity": {
+                "const": "endEnvelope"
+              },
+              "sense": {
+                "const": "tension"
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0
+              },
+              "unit": {
+                "const": "kN"
+              },
+              "forceEvidenceStatus": {
+                "const": "notComparable"
+              },
+              "approvalEligible": {
+                "const": false
+              },
+              "approvalStatus": {
+                "const": "notEvaluated"
+              },
+              "approvalReasonCode": {
+                "const": "FORCE_EVIDENCE_NOT_COMPARABLE"
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "inputIndex"
+                  ]
+                },
+                {
+                  "required": [
+                    "corner"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "item": {
+                "const": "lockingDeviceVerticalTension"
+              }
+            },
+            "required": [
+              "item"
+            ]
+          },
+          "then": {
+            "required": [
+              "position",
+              "corner",
+              "interfaceBelowTierIndex"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "item": {
+                "const": "foundationCornerPostLoad"
+              }
+            },
+            "required": [
+              "item"
+            ]
+          },
+          "then": {
+            "required": [
+              "position",
+              "corner",
+              "interfaceBelowTierIndex"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "item": {
+                "const": "lockingDeviceVerticalSwl"
+              }
+            },
+            "required": [
+              "item"
+            ]
+          },
+          "then": {
+            "required": [
+              "equipmentId",
+              "position",
+              "corner",
+              "interfaceBelowTierIndex"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "item": {
+                "const": "lockingDeviceVerticalCompressionSwl"
+              }
+            },
+            "required": [
+              "item"
+            ]
+          },
+          "then": {
+            "required": [
+              "equipmentId",
+              "position",
+              "corner",
+              "interfaceBelowTierIndex"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": true,
+      "description": "One check: a force compared with its permissible value."
+    },
+    "compactSimple": {
+      "properties": {
+        "stacks": {
+          "type": "array",
+          "items": {
+            "properties": {
+              "containers": {
+                "type": "array",
+                "items": {
+                  "properties": {
+                    "fore": {
+                      "$ref": "#/$defs/compactFace"
+                    },
+                    "aft": {
+                      "$ref": "#/$defs/compactFace"
+                    },
+                    "port": {
+                      "$ref": "#/$defs/compactFace"
+                    },
+                    "starboard": {
+                      "$ref": "#/$defs/compactFace"
+                    },
+                    "other": {
+                      "$ref": "#/$defs/compactFace"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "description": "The simple block in outputMode compact: the same paths, with each load case and check reduced."
+    },
+    "compactFace": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "loadCases": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/compactLoadCase"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "compactLoadCase": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/loadCase"
+        }
+      ],
+      "propertyNames": {
+        "enum": [
+          "loadCaseId",
+          "runId",
+          "inputDigest",
+          "sourceFace",
+          "lcId",
+          "condition",
+          "selector",
+          "column",
+          "face",
+          "statusCode",
+          "requiresReview",
+          "checks"
+        ]
+      },
+      "properties": {
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/compactCheck"
+          }
+        }
+      },
+      "description": "A load case in outputMode compact."
+    },
+    "compactCheck": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/check"
+        },
+        {
+          "if": {
+            "not": {
+              "properties": {
+                "item": {
+                  "const": "lashingTensionEndEnvelope"
+                }
+              },
+              "required": [
+                "item"
+              ]
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "sense"
+              ]
+            }
+          }
+        }
+      ],
+      "propertyNames": {
+        "enum": [
+          "item",
+          "location",
+          "position",
+          "corner",
+          "inputIndex",
+          "equipmentId",
+          "lashingEquipmentId",
+          "interfaceBelowTierIndex",
+          "rodIdentity",
+          "sourceChannel",
+          "transverseDirection",
+          "longitudinalDirection",
+          "value",
+          "unit",
+          "allowable",
+          "percent",
+          "status",
+          "forceEvidenceStatus",
+          "approvalEligible",
+          "approvalStatus",
+          "approvalReasonCode",
+          "sense"
+        ]
+      },
+      "description": "A check in outputMode compact: its identity fields and numbers only."
+    },
+    "nullableDetail": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "shipMotion",
+            "stacks"
+          ],
+          "properties": {
+            "shipMotion": {
+              "$ref": "#/$defs/shipMotion"
+            },
+            "stacks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/detailStack"
+              }
+            },
+            "holdStacks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/absHoldCellGuideStack"
+              }
+            }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "shipMotion": {
+      "type": "object",
+      "required": [
+        "basis",
+        "gravity"
+      ],
+      "properties": {
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "routeId": {
+          "enum": [
+            "unrestricted",
+            "asia-europe",
+            "pacific-atlantic",
+            "pacific",
+            "north-sea-mediterranean-short-sea",
+            "north-atlantic",
+            "intra-asia",
+            "north-sea-baltic",
+            "europe-south-america-east-coast",
+            "europe-west-africa",
+            "asia-europe-cape-of-good-hope",
+            "individual",
+            null
+          ]
+        },
+        "routeDisplayName": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "routeServiceBasis": {
+          "enum": [
+            "unrestricted",
+            "routeSpecificRscsPlus",
+            "individual",
+            null
+          ]
+        },
+        "routeReductionFactor": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "rollAngleDeg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "rollPeriodSec": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "pitchAngleDeg": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "pitchPeriodSec": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "gravity": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "additionalProperties": true,
+      "description": "Ship motion parameters of the acceleration model."
+    },
+    "detailStack": {
+      "type": "object",
+      "required": [
+        "bayNo",
+        "rowNo",
+        "isOnDeck",
+        "acceleration",
+        "containers"
+      ],
+      "properties": {
+        "bayNo": {
+          "type": "string"
+        },
+        "rowNo": {
+          "type": "string"
+        },
+        "isOnDeck": {
+          "type": "boolean"
+        },
+        "acceleration": {
+          "$ref": "#/$defs/stackAcceleration"
+        },
+        "containers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/detailContainer"
+          }
+        }
+      },
+      "additionalProperties": true,
+      "description": "Calculation detail of one stack."
+    },
+    "stackAcceleration": {
+      "type": "object",
+      "required": [
+        "basis",
+        "units",
+        "tiers"
+      ],
+      "properties": {
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "units": {
+          "const": "m/s2"
+        },
+        "angularUnits": {
+          "enum": [
+            "rad/s2",
+            null
+          ]
+        },
+        "referenceX": {
+          "type": "number"
+        },
+        "tiers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tierAcceleration"
+          }
+        }
+      },
+      "additionalProperties": true,
+      "description": "Accelerations used for the stack, per tier."
+    },
+    "tierAcceleration": {
+      "type": "object",
+      "required": [
+        "tierNo",
+        "zCg"
+      ],
+      "properties": {
+        "tierNo": {
+          "type": "string"
+        },
+        "tierIndex": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "zCg": {
+          "type": "number"
+        },
+        "factorG": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "longitudinalFactorG": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "verticalFactorG": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "ax": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "ay": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "az": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "alphaX": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "alphaY": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "alphaZ": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "loadCases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/namedAccelerationState"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "namedAccelerationState": {
+      "type": "object",
+      "required": [
+        "loadCaseId",
+        "motionCase",
+        "ax",
+        "ay",
+        "az"
+      ],
+      "properties": {
+        "loadCaseId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "motionCase": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "ax": {
+          "type": "number"
+        },
+        "ay": {
+          "type": "number"
+        },
+        "az": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true
+    },
+    "detailContainer": {
+      "type": "object",
+      "required": [
+        "cellPos",
+        "tierNo",
+        "tierIndex",
+        "geometry",
+        "loadCases"
+      ],
+      "properties": {
+        "cellPos": {
+          "type": "string"
+        },
+        "tierNo": {
+          "type": "string"
+        },
+        "tierIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "geometry": {
+          "$ref": "#/$defs/containerGeometry"
+        },
+        "loadCases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/detailLoadCase"
+          }
+        }
+      },
+      "additionalProperties": true,
+      "description": "Calculation detail of one container."
+    },
+    "containerGeometry": {
+      "type": "object",
+      "required": [
+        "x",
+        "y",
+        "zBottom",
+        "zTop",
+        "zCg",
+        "length",
+        "width",
+        "height",
+        "weight"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "zBottom": {
+          "type": "number"
+        },
+        "zTop": {
+          "type": "number"
+        },
+        "zCg": {
+          "type": "number"
+        },
+        "length": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cgRatio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": true,
+      "description": "Position (m) and size (mm) of the container as calculated."
+    },
+    "detailLoadCase": {
+      "type": "object",
+      "required": [
+        "loadCaseId",
+        "condition",
+        "face",
+        "results"
+      ],
+      "properties": {
+        "loadCaseId": {
+          "type": "string"
+        },
+        "runId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inputDigest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "sourceFace": {
+          "enum": [
+            "fore",
+            "aft",
+            "port",
+            "starboard"
+          ]
+        },
+        "condition": {
+          "type": "string"
+        },
+        "face": {
+          "type": "string"
+        },
+        "column": {
+          "enum": [
+            "fore",
+            "aft",
+            null
+          ]
+        },
+        "windDirection": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "statusCode": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "statusDescription": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resultType": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "results": {
+          "$ref": "#/$defs/detailResults"
+        },
+        "appliedLoad": {
+          "type": "object",
+          "properties": {
+            "inertia": {
+              "$ref": "#/$defs/forceVector"
+            },
+            "wind": {
+              "$ref": "#/$defs/forceVector"
+            },
+            "greenSea": {
+              "$ref": "#/$defs/forceVector"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Forces applied to the container, kN."
+        }
+      },
+      "additionalProperties": true,
+      "description": "Calculation detail of one load case."
+    },
+    "detailResults": {
+      "type": "object",
+      "properties": {
+        "transverseRacking": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "directionalTransverseRackingByFrame": {
+          "$ref": "#/$defs/directionalTransverseRackingByFrame"
+        },
+        "directionalTransverseRackingBreakdownByFrame": {
+          "$ref": "#/$defs/directionalTransverseRackingBreakdownByFrame"
+        },
+        "directionalSignedVerticalContactForceByCorner": {
+          "$ref": "#/$defs/directionalSignedVerticalContactForceByCorner"
+        },
+        "longitudinalRacking": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "longitudinalContainerForce": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "verticalContainerForceDownward": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "directionalStructuralResults": {
+          "$ref": "#/$defs/lc2DirectionalStructuralResults"
+        },
+        "governingStructuralResult": {
+          "$ref": "#/$defs/lc2EnvelopeResult"
+        },
+        "verticalForceContainerBottom": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "directVerticalContactForceContainerBottom": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "directFittingVerticalTensionContainerBottom": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "directFittingVerticalTensionContainerBottomCorner": {
+          "enum": [
+            "FPB",
+            "FSB",
+            "APB",
+            "ASB",
+            null
+          ]
+        },
+        "foundationSupportCompressionByCorner": {
+          "$ref": "#/$defs/numericLocations"
+        },
+        "foundationSupportCompressionDirectionsByCorner": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/transverseDirection"
+          }
+        },
+        "cornerPostTension": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "twistlockVertical": {
+          "$ref": "#/$defs/numericLocations"
+        },
+        "twistlockShear": {
+          "$ref": "#/$defs/numericLocations"
+        },
+        "cornerPost": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/cornerPostResult"
+          }
+        },
+        "lashing": {
+          "type": "object"
+        },
+        "displacement": {
+          "type": "object"
+        },
+        "governingDirections": {
+          "$ref": "#/$defs/governingDirections"
+        }
+      },
+      "additionalProperties": true,
+      "description": "Forces of the load case, kN."
+    },
+    "lc2DirectionalStructuralResults": {
+      "type": "object",
+      "required": [
+        "toFore",
+        "toAft"
+      ],
+      "properties": {
+        "toFore": {
+          "$ref": "#/$defs/lc2StructuralResult"
+        },
+        "toAft": {
+          "$ref": "#/$defs/lc2StructuralResult"
+        }
+      },
+      "additionalProperties": false
+    },
+    "lc2StructuralResult": {
+      "type": "object",
+      "properties": {
+        "cornerPostCompression": {
+          "type": "number",
+          "minimum": 0
+        },
+        "directVerticalContactForceContainerBottom": {
+          "type": "number"
+        },
+        "directFittingVerticalTensionContainerBottom": {
+          "type": "number",
+          "minimum": 0
+        },
+        "directFittingVerticalTensionContainerBottomCorner": {
+          "enum": [
+            "FPB",
+            "FSB",
+            "APB",
+            "ASB",
+            null
+          ]
+        },
+        "foundationSupportCompressionByCorner": {
+          "$ref": "#/$defs/numericLocations"
+        },
+        "lashingElements": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "lc2EnvelopeResult": {
+      "type": "object",
+      "properties": {
+        "cornerPostCompression": {
+          "type": "number",
+          "minimum": 0
+        },
+        "directVerticalContactForceContainerBottom": {
+          "type": "number"
+        },
+        "directFittingVerticalTensionContainerBottom": {
+          "type": "number",
+          "minimum": 0
+        },
+        "directFittingVerticalTensionContainerBottomCorner": {
+          "enum": [
+            "FPB",
+            "FSB",
+            "APB",
+            "ASB",
+            null
+          ]
+        },
+        "foundationSupportCompressionByCorner": {
+          "$ref": "#/$defs/numericLocations"
+        },
+        "foundationSupportCompressionDirectionsByCorner": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/longitudinalDirection"
+          }
+        },
+        "lashingElements": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "governingDirections": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/longitudinalDirection"
+          }
+        },
+        "envelopeBasis": {
+          "const": "maximum demand across toFore and toAft"
+        }
+      },
+      "additionalProperties": false
+    },
+    "transverseDirection": {
+      "enum": [
+        "toPort",
+        "toStarboard",
+        null
+      ]
+    },
+    "longitudinalDirection": {
+      "enum": [
+        "toFore",
+        "toAft",
+        "toForeAndAft",
+        null
+      ]
+    },
+    "verticalDirection": {
+      "enum": [
+        "up",
+        "down",
+        null
+      ]
+    },
+    "directionalTransverseRackingByFrame": {
+      "type": "object",
+      "required": [
+        "toStarboard",
+        "toPort"
+      ],
+      "properties": {
+        "toStarboard": {
+          "$ref": "#/$defs/signedEndFrameRacking"
+        },
+        "toPort": {
+          "$ref": "#/$defs/signedEndFrameRacking"
+        }
+      },
+      "additionalProperties": false
+    },
+    "signedEndFrameRacking": {
+      "type": "object",
+      "required": [
+        "fore",
+        "aft"
+      ],
+      "properties": {
+        "fore": {
+          "type": "number"
+        },
+        "aft": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "directionalSignedVerticalContactForceByCorner": {
+      "type": "object",
+      "required": [
+        "toStarboard",
+        "toPort"
+      ],
+      "properties": {
+        "toStarboard": {
+          "$ref": "#/$defs/signedBottomFittingContactByCorner"
+        },
+        "toPort": {
+          "$ref": "#/$defs/signedBottomFittingContactByCorner"
+        }
+      },
+      "additionalProperties": false
+    },
+    "signedBottomFittingContactByCorner": {
+      "type": "object",
+      "required": [
+        "FPB",
+        "FSB",
+        "APB",
+        "ASB"
+      ],
+      "properties": {
+        "FPB": {
+          "type": "number"
+        },
+        "FSB": {
+          "type": "number"
+        },
+        "APB": {
+          "type": "number"
+        },
+        "ASB": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "directionalTransverseRackingBreakdownByFrame": {
+      "type": "object",
+      "required": [
+        "toStarboard",
+        "toPort"
+      ],
+      "properties": {
+        "toStarboard": {
+          "$ref": "#/$defs/endFrameRackingBreakdown"
+        },
+        "toPort": {
+          "$ref": "#/$defs/endFrameRackingBreakdown"
+        }
+      },
+      "additionalProperties": false
+    },
+    "endFrameRackingBreakdown": {
+      "type": "object",
+      "required": [
+        "fore",
+        "aft"
+      ],
+      "properties": {
+        "fore": {
+          "$ref": "#/$defs/rackingBreakdown"
+        },
+        "aft": {
+          "$ref": "#/$defs/rackingBreakdown"
+        }
+      },
+      "additionalProperties": false
+    },
+    "rackingBreakdown": {
+      "type": "object",
+      "required": [
+        "rulesLoad",
+        "lashingContribution",
+        "total"
+      ],
+      "properties": {
+        "rulesLoad": {
+          "type": "number"
+        },
+        "lashingContribution": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "governingDirections": {
+      "type": "object",
+      "properties": {
+        "transverseRacking": {
+          "$ref": "#/$defs/transverseDirection"
+        },
+        "longitudinalRacking": {
+          "$ref": "#/$defs/longitudinalDirection"
+        },
+        "verticalContainerForceDownward": {
+          "$ref": "#/$defs/verticalDirection"
+        },
+        "cornerPostCompression": {
+          "$ref": "#/$defs/transverseDirection"
+        },
+        "verticalForceContainerBottom": {
+          "$ref": "#/$defs/transverseDirection"
+        },
+        "directVerticalContactForceContainerBottom": {
+          "$ref": "#/$defs/transverseDirection"
+        },
+        "directFittingVerticalTensionContainerBottom": {
+          "$ref": "#/$defs/transverseDirection"
+        },
+        "cornerPostTension": {
+          "$ref": "#/$defs/transverseDirection"
+        },
+        "lashingLower": {
+          "$ref": "#/$defs/transverseDirection"
+        },
+        "lashingUpper": {
+          "$ref": "#/$defs/transverseDirection"
+        }
+      },
+      "additionalProperties": false
+    },
+    "numericLocations": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "forceVector": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "minProperties": 1,
+      "additionalProperties": false,
+      "description": "A force vector, kN: +x forward, +y port, +z up."
+    },
+    "cornerPostResult": {
+      "type": "object",
+      "required": [
+        "compression",
+        "tension"
+      ],
+      "properties": {
+        "compression": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tension": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "absHoldCellGuideStack": {
+      "type": "object",
+      "required": [
+        "stackIndex",
+        "bayNo",
+        "rowNo",
+        "isOnDeck",
+        "support",
+        "loadCaseId",
+        "reference",
+        "gravity",
+        "containers",
+        "cornerPostCompression"
+      ],
+      "properties": {
+        "stackIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bayNo": {
+          "type": "string"
+        },
+        "rowNo": {
+          "type": "string"
+        },
+        "isOnDeck": {
+          "const": false
+        },
+        "support": {
+          "enum": [
+            "cellGuidesBothEnds",
+            "cellGuides40ftWith20ftPair"
+          ]
+        },
+        "loadCaseId": {
+          "const": "ABS-CB-HOLD-CPC"
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gravity": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "containers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "cellPos",
+              "tierNo",
+              "massT",
+              "xM",
+              "zCgM",
+              "verticalAccelerationG",
+              "cornerPostBottomKn",
+              "cornerPostTopKn"
+            ],
+            "properties": {
+              "cellPos": {
+                "type": "string"
+              },
+              "tierNo": {
+                "type": "string"
+              },
+              "column": {
+                "enum": [
+                  "fore",
+                  "aft",
+                  null
+                ]
+              },
+              "massT": {
+                "type": "number",
+                "minimum": 0
+              },
+              "xM": {
+                "type": "number"
+              },
+              "zCgM": {
+                "type": "number"
+              },
+              "verticalAccelerationG": {
+                "type": "number"
+              },
+              "cornerPostBottomKn": {
+                "type": "number",
+                "minimum": 0
+              },
+              "cornerPostTopKn": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "cornerPostCompression": {
+          "type": "object",
+          "required": [
+            "cellPos",
+            "tierNo",
+            "location",
+            "valueKn",
+            "allowableKn",
+            "utilization",
+            "status"
+          ],
+          "properties": {
+            "cellPos": {
+              "type": "string"
+            },
+            "tierNo": {
+              "type": "string"
+            },
+            "column": {
+              "enum": [
+                "fore",
+                "aft",
+                null
+              ]
+            },
+            "location": {
+              "enum": [
+                "top",
+                "bottom"
+              ]
+            },
+            "valueKn": {
+              "type": "number",
+              "minimum": 0
+            },
+            "allowableKn": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "allowableReference": {
+              "type": "string"
+            },
+            "utilization": {
+              "type": "number",
+              "minimum": 0
+            },
+            "status": {
+              "enum": [
+                "pass",
+                "fail"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "pairStackMass": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "column",
+              "tiers20ft",
+              "toppedBy40ft",
+              "table",
+              "transverseAccelerationAtRollCenterG",
+              "tableRowG",
+              "tableTiers",
+              "massAboveLowestT",
+              "averageMassAboveLowestT",
+              "permissibleAverageMassT",
+              "status"
+            ],
+            "properties": {
+              "column": {
+                "enum": [
+                  "fore",
+                  "aft"
+                ]
+              },
+              "tiers20ft": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "toppedBy40ft": {
+                "type": "boolean"
+              },
+              "table": {
+                "enum": [
+                  "6/7.11.3 Table 2",
+                  "6/7.11.3 Table 3"
+                ]
+              },
+              "transverseAccelerationAtRollCenterG": {
+                "type": "number",
+                "minimum": 0
+              },
+              "tableRowG": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "tableTiers": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "massAboveLowestT": {
+                "type": "number",
+                "minimum": 0
+              },
+              "averageMassAboveLowestT": {
+                "type": "number",
+                "minimum": 0
+              },
+              "permissibleAverageMassT": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "utilization": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "status": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "notEvaluated"
+                ]
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "ABS: an in-hold stack in cell guides, calculated in closed form."
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Open object for implementation-specific data. The standard does not define its content."
+    }
+  },
+  "description": "The answer to a lashing calculation request. See docs/response/README.md."
+}

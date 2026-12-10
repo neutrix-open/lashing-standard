@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/neutrix-open/lashing-standard/schema/lashing-operation-error-1.1.schema.json",
+  "title": "Lashing operation-error 1.1.0",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "status",
+    "errors",
+    "warnings",
+    "operationOutcome"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.1.0",
+      "description": "Version of this format. Always \"1.1.0\"."
+    },
+    "status": {
+      "const": "failed",
+      "description": "Always failed."
+    },
+    "errors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/issue"
+      },
+      "description": "Why no response was produced. At least one."
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/issue"
+      },
+      "description": "Warnings found before the operation ended."
+    },
+    "operationOutcome": {
+      "$ref": "#/$defs/operationOutcome",
+      "description": "How the operation ended."
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "issue": {
+      "type": "object",
+      "required": [
+        "severity",
+        "code",
+        "message"
+      ],
+      "properties": {
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ],
+          "description": "info, warning or error."
+        },
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable machine-readable code, in capitals."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Explanation for a person."
+        },
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON path of the request value concerned, for example $.bays[0].deckRows; null when the issue concerns no single request value."
+        }
+      },
+      "additionalProperties": false,
+      "description": "A warning or an error."
+    },
+    "operationOutcome": {
+      "type": "object",
+      "required": [
+        "operation",
+        "status",
+        "phase",
+        "exitCode",
+        "exitClass"
+      ],
+      "properties": {
+        "operation": {
+          "const": "calculate",
+          "description": "Always calculate."
+        },
+        "status": {
+          "enum": [
+            "failed",
+            "cancelled"
+          ],
+          "description": "failed or cancelled."
+        },
+        "phase": {
+          "enum": [
+            "invocation",
+            "input",
+            "parse",
+            "validation",
+            "output",
+            "cancelled"
+          ],
+          "description": "Phase in which the operation ended: invocation, input or output (the program could not start, read or write), parse (the request is not readable), validation (the request was rejected) or cancelled."
+        },
+        "exitCode": {
+          "enum": [
+            2,
+            3,
+            5
+          ],
+          "description": "2 operationFailed, 3 invalidInput, 5 cancelled."
+        },
+        "exitClass": {
+          "enum": [
+            "operationFailed",
+            "invalidInput",
+            "cancelled"
+          ],
+          "description": "Name of exitCode."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "exitCode": {
+                "const": 2
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "failed"
+              },
+              "phase": {
+                "enum": [
+                  "invocation",
+                  "input",
+                  "output"
+                ]
+              },
+              "exitClass": {
+                "const": "operationFailed"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "exitCode": {
+                "const": 3
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "failed"
+              },
+              "phase": {
+                "enum": [
+                  "parse",
+                  "validation"
+                ]
+              },
+              "exitClass": {
+                "const": "invalidInput"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "exitCode": {
+                "const": 5
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "cancelled"
+              },
+              "phase": {
+                "const": "cancelled"
+              },
+              "exitClass": {
+                "const": "cancelled"
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    }
+  },
+  "description": "What a program writes instead of a response when no response can be produced: the request could not be read or was rejected before the calculation, the input or output failed, or the caller cancelled. See docs/response/operation-error.md."
+}
