@@ -42,7 +42,7 @@ With `AOnly` the longitudinal load cases (Condition B) are not evaluated and the
 - `cgRatio` omitted: 0.45.
 - `rackingStiffness.transverse` and `.longitudinal` replace the rules racking springs of the end frames and side walls. Omitted or null, ABS uses its default springs, with a separate spring for the door end. ABS does not take an explicit zero stiffness: a value of 0 or less is refused (see [Refused values](#refused-values)). The per-face values `fore`, `aft`, `port` and `starboard` are not used.
 
-**Rods.** Every rod needs its vector `dx`, `dy`, `dz`; a rod without it leaves the stack out (`ABS_ROD_VECTOR_REQUIRED`). ABS takes one rod per corner; a second rod on the same corner leaves the stack out (`ABS_ROD_CORNER_DUPLICATE`). A rod's axial stiffness is EA / L. EA is the rod type's `axialRigidity`, else `elasticModulus` × `sectionArea`, else `elasticModulus` × πd²/4 with d the `diameter`. L is the rod's `totalLength`, or the length of its vector when `totalLength` is omitted.
+**Rods.** Every rod needs its vector `dx`, `dy`, `dz`; a rod without it leaves the stack out (`ABS_ROD_VECTOR_REQUIRED`). ABS takes one rod per corner; a second rod on the same corner leaves the stack out (`ABS_ROD_CORNER_DUPLICATE`). A rod's axial stiffness is EA / L. EA is the rod type's `axialRigidity`, else `elasticModulus` × `sectionArea`, else `elasticModulus` × πd²/4 with d the `diameter`. L is the rod length: the length of its vector, which `totalLength`, when given, equals.
 
 **Equipment.** `swlProvenance` is not read, and the checks carry no `approvalEligible`.
 
