@@ -103,6 +103,7 @@ A class whose rules give combined design forces rather than separate acceleratio
 | `results` | object | yes | Forces found (below). |
 | `appliedLoad` | object | no | Forces applied to the container, kN: `inertia`, `wind`, `greenSea`, each `{x, y, z}`. Accepts only these fields. |
 | `column` | string or null | no | For a 20 ft pair calculated column by column: `fore` or `aft`. |
+| `wind` | string or null | no | As in `simple`. |
 | `windDirection` | string or null | no | Wind direction of the load case. |
 | `statusCode`, `statusDescription` | | no | The calculation's own status for the load case, as in `simple`. |
 | `runId`, `inputDigest`, `sourceFace`, `resultType` | | no | As in `simple`. |
@@ -115,7 +116,7 @@ Forces in kN. Which fields appear depends on the class and the load case; the mo
 |---|---|
 | `transverseRacking` | Racking force on the end frame. |
 | `longitudinalRacking` | Racking force on the side wall. |
-| `twistlockShear`, `twistlockVertical` | Fitting forces by corner, for example `{"FPB": 21.5, "FSB": 21.5}`. Vertical: compression positive, lifting negative. |
+| `twistlockShear`, `twistlockVertical` | Fitting forces by corner, for example `{"FPB": 21.5, "FSB": 21.5}`. Vertical: **lifting positive, compression negative** in this map. This is the opposite of the `simple` check `twistlockVertical`, whose `value` and `axialForce` are compression positive. |
 | `cornerPost` | By corner: `{ "compression", "tension" }`, both ≥ 0. |
 | `lashing` | Rod forces, by position. |
 | `displacement` | Displacements by corner, mm. |
@@ -138,18 +139,19 @@ ABS calculates an in-hold stack in cell guides in closed form. Each entry of `ho
 
 ## Example
 
-Part of one load case of the [ABS sample](../../samples/abs/response.json): the fore end of the second-tier container in row 16, loaded towards starboard.
+Part of one load case of the [ABS sample](../../samples/abs/response.json): the fore end of the second-tier container in row 16, loaded towards starboard. Both bottom fittings are in compression, so their `twistlockVertical` is negative.
 
 ```json
 {
   "loadCaseId": "ABS-CA-AVMAX-TOSTBD",
   "condition": "transverse",
   "face": "fore",
+  "wind": "noWind",
   "appliedLoad": { "inertia": { "y": -43.32237, "z": -114.536087 } },
   "results": {
     "transverseRacking": 57.768987,
     "twistlockShear": { "FPB": 23.753591, "FSB": 23.753591 },
-    "twistlockVertical": { "FPB": 55.204115, "FSB": 195.123621 },
+    "twistlockVertical": { "FPB": -55.204115, "FSB": -195.123621 },
     "cornerPost": { "FPB": { "compression": 25.188029, "tension": 0.0 },
                     "FSB": { "compression": 68.523315, "tension": 0.0 } }
   }

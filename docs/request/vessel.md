@@ -14,7 +14,7 @@ The block is common. Each class reads the subset its rules need; a field a class
 | `breadth` | number > 0 | m | yes | | common | Moulded breadth. |
 | `depth` | number > 0 | m | yes | | common | Moulded depth. |
 | `speed` | number ≥ 0 or null | knots | no | | common | Service speed. |
-| `cb` | number in (0, 1] or null | | no | | common | Block coefficient as given in the approved container securing arrangements plan. Not recalculated from the loading condition. |
+| `cb` | number in (0, 1] or null | | no | | common | Block coefficient as given in the approved container securing arrangements plan. Not recalculated from the loading condition. ABS reads [`loading.cb`](loading.md) instead. |
 | `cbProvenance` | object | | no | | common | Where `cb` comes from (below). |
 | `cwl` | number in (0, 1] or null | | no | class default | common | Waterplane area coefficient. |
 | `displacement` | number ≥ 0 or null | t | no | | common | Displacement. |
