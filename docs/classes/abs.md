@@ -31,21 +31,39 @@ With `AOnly` the longitudinal load cases (Condition B) are not evaluated and the
 
 **Vessel and loading.**
 
-- `vessel.hasBilgeKeels` is required. Omitted, the request is rejected; it is never assumed.
-- The roll centre is taken from `loading.vcg`, else `vessel.vcg`, else `vessel.rollCenter`. Without any of them it is estimated as D/4 + d/2 (6/3.5.2) and the warning `ABS_ROLL_CENTRE_ESTIMATED` says so.
+- `vessel.hasBilgeKeels` is required. Omitted, the request is rejected (`ABS_REQUIRED_INPUT_MISSING`); it is never assumed.
+- The roll centre is taken from `vessel.rollCenter`, else `loading.vcg`, else `vessel.vcg`. Without any of them it is estimated as D/4 + d/2 (6/3.5.2) and the warning `ABS_ROLL_CENTRE_ESTIMATED` says so. `detail.shipMotion.rollCenterSource` names the value used.
 - The pitch centre is taken from `vessel.pitchCenter`, else `vessel.lcf`; without either it is estimated at 0.45 L.
 
 **Containers.**
 
 - A container whose `doorSide` is `unknown` or omitted is calculated with its door aft; the warning `DOOR_SIDE_ASSUMED_AFT` gives the number of such containers.
 - `weight: 0` is refused on deck (error at the cell's `weight`); in the hold it is accepted and counts as no mass.
-- `rackingStiffness.transverse` and `.longitudinal`, when positive, replace the rules racking springs of the end frames and side walls. Otherwise ABS uses its default springs, with a separate spring for the door end.
+- `cgRatio` omitted: 0.45.
+- `rackingStiffness.transverse` and `.longitudinal` replace the rules racking springs of the end frames and side walls. Omitted or null, ABS uses its default springs, with a separate spring for the door end. ABS does not take an explicit zero stiffness: a value of 0 or less is refused (see [Refused values](#refused-values)). The per-face values `fore`, `aft`, `port` and `starboard` are not used.
 
-**Rods.** Every rod needs its vector `dx`, `dy`, `dz`; a rod without it leaves the stack out (`ABS_ROD_VECTOR_REQUIRED`). ABS takes one rod per corner; a second rod on the same corner leaves the stack out (`ABS_ROD_CORNER_DUPLICATE`).
+**Rods.** Every rod needs its vector `dx`, `dy`, `dz`; a rod without it leaves the stack out (`ABS_ROD_VECTOR_REQUIRED`). ABS takes one rod per corner; a second rod on the same corner leaves the stack out (`ABS_ROD_CORNER_DUPLICATE`). A rod's axial stiffness is EA / L. EA is the rod type's `axialRigidity`, else `elasticModulus` × `sectionArea`, else `elasticModulus` × πd²/4 with d the `diameter`. L is the rod's `totalLength`, or the length of its vector when `totalLength` is omitted.
 
-**Securing points.** ABS takes the lashing bridge as rigid. Declared `transverseDeformation`, `longitudinalDeformation` and `transverseStiffness` are not used and are reported with `SECURING_POINT_VALUE_NOT_USED_BY_TARGET`.
+**Equipment.** `swlProvenance` is not read, and the checks carry no `approvalEligible`.
 
-**Wind.** The wind exposure is read as the [common rules](../request/stacks.md#wind-exposure) state: with `force: 0` ABS applies its rule wind pressure (or `classOptions.abs.windPressure`) to the exposed area. When no container is exposed the warning `ABS_WIND_EXPOSURE_NONE` says so.
+**Securing points.** A rod's securing point is on a lashing bridge when its `supportElevation` is more than 0.5 m above the stack's `bottomZ`; without `supportElevation`, or at a lower level, it is on the deck.
+
+- The bridge stands above the stack's containers whose tops are at or below that level, at a height of `supportElevation` − `bottomZ` above the stack bottom. A bridge below the top of the stack's first container cannot be represented, and the stack is left out (`ABS_STACK_NOT_CALCULATED`).
+- `stiffness` is the bridge's stiffness in Condition B. Rods on one bridge must declare the same value; otherwise the stack is left out (`ABS_STACK_NOT_CALCULATED`). Omitted or 0, the bridge acts in Condition B as the deck does. Condition A takes the bridge as rigid.
+- `bridgeTier` is a label. A point that declares `bridgeTier` without `supportElevation` is on the deck, and `SECURING_POINT_VALUE_NOT_USED_BY_TARGET` says so.
+- Declared `transverseDeformation`, `longitudinalDeformation` and `transverseStiffness` are not used and are reported with `SECURING_POINT_VALUE_NOT_USED_BY_TARGET`. `effectiveStiffness`, `bridgeBaseElevation`, `bridgeId`, `pointId` and `x`, `y`, `z` are not used either.
+
+**Wind.** Wind acts in two Condition A load cases only, `ABS-CA-AVMIN-PORTWIND` and `ABS-CA-AVMIN-STBDWIND`, on the `port` or `starboard` face of `windExposure`. Condition B load cases carry no wind, so the `fore` and `aft` faces are not used. The wind exposure is read as the [common rules](../request/stacks.md#wind-exposure) state: with `force: 0` ABS applies its rule wind pressure (or `classOptions.abs.windPressure`) to the exposed area. When no container is exposed the warning `ABS_WIND_EXPOSURE_NONE` says so.
+
+### Refused values
+
+ABS refuses the whole request when one of these values is given (error `ABS_INPUT_INVALID` at the value's path; the message names the rule broken):
+
+- `loading.draft` or `loading.gm` of 0 or less;
+- a rod type's `swl`, `diameter` or EA (see Rods above) of 0 or less;
+- a fitting's `height`, `horizontalSwl` or `verticalSwl` of 0 or less;
+- a cell's `rackingStiffness.transverse` or `.longitudinal` of 0 or less;
+- an on-deck cell without `twistlocks`.
 
 **Stacks in the hold.** See [Hold stacks](#hold-stacks).
 
@@ -69,11 +87,13 @@ Condition A loads the end frames: its checks are on the `fore` and `aft` faces a
 
 **Corner post load.** On deck, `cornerPostCompression` of a container is the load its corner post takes from the containers stacked above it; the top container of a stack carries 0. In the hold it is the closed-form `C_B(i)` at the container's bottom, which includes its own mass (see [Hold stacks](#hold-stacks)).
 
-**Load case fields.** `lcId`, `selector` (for example `AVMax`) and `statusCode` are the calculation's own identifiers. Status code 2000 marks the nonlinear result. Status codes 1001, 1003 and 1004 mark linear results (an internal rod, a top rod on the slack side, a twistlock below the top lashing in compression): in those load cases the twistlock clearances are not modelled, and the warning `ABS_LINEAR_RESULT` says so. An undocumented status code gives `ABS_STATUS_UNDOCUMENTED`.
+**Load case fields.** `lcId`, `selector` (`AVMax` or `AVMin`) and `statusCode` are the calculation's own identifiers. Status code 2000 marks the nonlinear result, `resultType: "abs-nonlinear"`. Status codes 1001, 1003 and 1004 mark linear results, `resultType: "abs-linear"` (an internal rod, a top rod on the slack side, a twistlock below the top lashing in compression): in those load cases the twistlock clearances are not modelled, and the warning `ABS_LINEAR_RESULT` says so. An undocumented status code gives `ABS_STATUS_UNDOCUMENTED`. `wind` is `portWind` or `starboardWind` in the two wind load cases and `noWind` in the others.
+
+**Review.** A load case has `requiresReview: true`, with the reason in `statusDescription`, when its status code is undocumented, or when the calculation's twistlock vertical forces under a container differ from what the corner posts, the container's own vertical load and its bottom-corner rods put on them by more than the larger of 10 kN and 2 % of the larger sum (warning `ABS_VERTICAL_BALANCE`). Its checks are reported as the calculation gives them.
 
 **Allowables.** `simple.allowables.container` lists the four rules limits.
 
-**Detail.** For each load case `results` gives `transverseRacking` or `longitudinalRacking`, `twistlockShear` and `twistlockVertical` by corner, `cornerPost` by corner, the rod forces and the displacements, and `appliedLoad` gives the inertia and wind forces. `shipMotion` gives the roll and pitch angles and periods, and where the roll and pitch centres were taken from. `stack.acceleration.tiers` gives, per tier, the Condition A transverse and vertical and the Condition B longitudinal and vertical accelerations as multiples of g.
+**Detail.** For each load case `results` gives `transverseRacking` or `longitudinalRacking`, `twistlockShear` and `twistlockVertical` by corner, `cornerPost` by corner, the rod forces in `lashingElements`, and the displacements (`displacement`, in `displacementUnit`). `appliedLoad` gives the inertia and wind forces, and `acceleration` the load case's horizontal and vertical accelerations (`horizontalG`, `verticalG`). `shipMotion` gives the roll and pitch angles and periods, and where the roll and pitch centres were taken from (`rollCenterSource`, `pitchCenterSource`). `stack.acceleration.tiers` gives, per tier, `conditionA` (`transverseG`, `verticalMaxG`, `verticalMinG`) and `conditionB` (`longitudinalG`, `verticalMaxG`, `verticalMinG`), as multiples of g; `factorG` and `longitudinalFactorG` repeat the Condition A transverse and Condition B longitudinal values.
 
 ## Hold stacks
 
@@ -100,29 +120,58 @@ In `detail`, `holdStacks[]` gives the full record:
 
 ## Output
 
-All four modes: `simple`, `detail`, `both`, `compact`.
+All four modes: `simple`, `detail`, `both`, `compact`. Without `outputOptions.mode` the response is `simple`.
 
 ## Warnings and errors
 
-The main ABS-specific codes. Other codes may occur; treat a code you do not know by the list it is in.
+The codes ABS gives. Other codes may occur; treat a code you do not know by the list it is in.
 
-| Code | Kind | Meaning |
-|---|---|---|
-| `ABS_INPUT_NOT_USED` | warning | A declared value is not used by ABS (for example `permissibleForces`). |
-| `ABS_ROLL_CENTRE_ESTIMATED` | warning | The roll centre was estimated as D/4 + d/2. |
-| `ABS_CONDITION_B_NOT_EVALUATED` | warning | `analysisMode` is `AOnly`. |
-| `ABS_LINEAR_RESULT` | warning | Some Condition A load cases are linear results (status 1001, 1003, 1004). |
-| `ABS_STATUS_UNDOCUMENTED` | warning | A load case returned an undocumented status code. |
-| `ABS_WIND_EXPOSURE_NONE` | warning | No container is exposed to wind. |
-| `ABS_HOLD_CELL_GUIDE_CLOSED_FORM` | warning | Hold stacks were calculated in closed form. |
-| `DOOR_SIDE_ASSUMED_AFT` | warning | Containers without a known door end were calculated with the door aft. |
-| `SECURING_POINT_VALUE_NOT_USED_BY_TARGET` | warning | A declared securing-point value is not used. |
-| `ABS_ROD_VECTOR_REQUIRED` | error, per stack | A rod has no vector. |
-| `ABS_ROD_CORNER_DUPLICATE` | error, per stack | Two rods on one corner. |
-| `ABS_STACK_NOT_CALCULATED` | error, per stack | The stack could not be calculated. |
-| `ABS_HOLD_CELL_GUIDE_LASHING_NOT_SUPPORTED` | error, per stack | A hold cell is lashed. |
-| `ABS_HOLD_CONTAINER_LENGTH_UNSUPPORTED` | error, per stack | A hold container is neither 20 ft nor 40 ft. |
-| `UNSUPPORTED_RULE_EDITION` | error | `classOptions.ruleEdition` is not `ABS-2026-03`. |
+**The request is refused** (no result):
+
+| Code | Meaning |
+|---|---|
+| `INVALID_REQUEST` | A value has a JSON type or form the standard does not allow, or `outputOptions.mode` is not one of the four modes. |
+| `INVALID_SCHEMA_VERSION` | `schemaVersion` is missing or not a version number. |
+| `UNSUPPORTED_SCHEMA_MAJOR_VERSION` | `schemaVersion` is not major version 1. |
+| `ABS_TARGET_UNSUPPORTED` | `target` is not `ABS`. |
+| `ABS_ACCELERATION_METHOD_UNSUPPORTED` | `calculation.acceleration` is not provider `ABS`, method `abs-requirements-2026-03`. |
+| `ABS_RULE_EDITION_UNSUPPORTED` | `calculation.acceleration.ruleEdition` is not `ABS-2026-03`. |
+| `ABS_SOLVER_UNSUPPORTED`, `ABS_SOLVER_BUILD_UNAVAILABLE` | `calculation.solver` names a calculation, or a build of it, that this program does not run. |
+| `REQUIRED` | `classOptions.ruleEdition` is blank. |
+| `UNSUPPORTED_RULE_EDITION` | `classOptions.ruleEdition` is not `ABS-2026-03`. |
+| `ABS_REQUIRED_INPUT_MISSING` | A value ABS needs is missing, for example `vessel`, `vessel.hasBilgeKeels` or a cell's `longarFlag`. |
+| `ABS_INPUT_INVALID` | A value ABS cannot take (see [Refused values](#refused-values)). The message begins with the rule broken, for example `MUST_BE_POSITIVE`. |
+| `ABS_NO_STACKS` | `stacksOnDeck` and `stacksInHold` are both empty. |
+| `ABS_CALCULATION_ERROR` | The calculation failed. |
+
+**A stack is left out** (the other stacks are calculated and the response is `partial`):
+
+| Code | Meaning |
+|---|---|
+| `ABS_ROD_VECTOR_REQUIRED` | A rod has no vector. |
+| `ABS_ROD_CORNER_DUPLICATE` | Two rods on one corner. |
+| `POSITION_SUPPORT_NOT_MODELLED` | A 40 ft container spans a 20 ft position whose `bayStacks` `bottomZ` is above the stack's: ABS calculates a stack on one support plane. |
+| `ABS_STACK_NOT_CALCULATED` | The calculation refused the stack, for example a column that stands on nothing, or a lashing bridge it cannot place (see [Securing points](#how-abs-reads-the-common-fields)). |
+| `ABS_HOLD_CELL_GUIDE_LASHING_NOT_SUPPORTED` | A hold cell is lashed. |
+| `ABS_HOLD_CONTAINER_LENGTH_UNSUPPORTED` | A hold container is neither 20 ft nor 40 ft. |
+| `ABS_HOLD_20FT_OVER_40FT_UNSUPPORTED` | In the hold, a 20 ft container stands on a 40 ft one. |
+| `ABS_HOLD_INPUT_MISSING` | A hold stack has no `tcg` or `bottomZ`, or its bay has no `lcg.inHold`. |
+
+**Warnings:**
+
+| Code | Meaning |
+|---|---|
+| `ABS_INPUT_NOT_USED` | A declared value is not used by ABS (for example `permissibleForces`). |
+| `ABS_INPUT_INVALID` | As a warning: a value outside its usual range, for example `vessel.cb` outside 0.45 to 0.95, or `classOptions.abs.routeId` omitted (route `"0"` used). The message begins with the reason. |
+| `ABS_ROLL_CENTRE_ESTIMATED` | The roll centre was estimated as D/4 + d/2. |
+| `ABS_CONDITION_B_NOT_EVALUATED` | `analysisMode` is `AOnly`. |
+| `ABS_LINEAR_RESULT` | Some Condition A load cases are linear results (status 1001, 1003, 1004). |
+| `ABS_VERTICAL_BALANCE` | Some load cases do not balance vertically (see [Review](#result)); they require review. |
+| `ABS_STATUS_UNDOCUMENTED` | A load case returned an undocumented status code; it requires review. |
+| `ABS_WIND_EXPOSURE_NONE` | No container is exposed to wind. |
+| `ABS_HOLD_CELL_GUIDE_CLOSED_FORM` | Hold stacks were calculated in closed form. |
+| `DOOR_SIDE_ASSUMED_AFT` | Containers without a known door end were calculated with the door aft. |
+| `SECURING_POINT_VALUE_NOT_USED_BY_TARGET` | A declared securing-point value is not used. |
 
 ## Sample
 
