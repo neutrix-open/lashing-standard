@@ -193,9 +193,9 @@ EXTRA_VOCABULARY = {
 REQUEST_OVERRIDES = {
     "/$defs/lashingDevice/properties/style": {"enum": ["cross", "external", "vertical", None]},
     "/$defs/vessel/properties/antiRollingTankFactor": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
-    "/$defs/bay/properties/longarFlag": {"type": "integer", "enum": [0, 1, 2, 3]},
-    "/$defs/bayStackWeight/properties/longarFlag": {"type": "integer", "enum": [0, 1, 2, 3]},
-    "/$defs/cell/properties/longarFlag": {"type": "integer", "enum": [0, 1, 2, 3]},
+    "/$defs/bay/properties/longarFlag": {"type": "integer", "enum": [1, 2, 3]},
+    "/$defs/bayStackWeight/properties/longarFlag": {"type": "integer", "enum": [1, 2, 3]},
+    "/$defs/cell/properties/longarFlag": {"type": "integer", "enum": [1, 2, 3]},
     "/$defs/dnvglOptions/properties/individualRouteFactor": {"type": ["number", "null"], "exclusiveMinimum": 0, "maximum": 1},
     "/$defs/dnvglOptions/allOf/0/then/properties/individualRouteFactor": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
     "/properties/schemaVersion": {"const": VERSION},

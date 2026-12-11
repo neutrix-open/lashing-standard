@@ -7,7 +7,7 @@ The position of each occupied row is given by its stack (`stack.tcg`, `stack.bot
 | Field | Type | Unit | Required | Scope | Meaning |
 |---|---|---|---|---|---|
 | `bayNo` | string | | yes | common | Bay number as in the stowage plan. |
-| `longarFlag` | integer | | yes | common | Longitudinal position: `1` fore 20 ft position, `2` aft 20 ft position, `0` or `3` the whole 40 ft slot. |
+| `longarFlag` | integer | | yes | common | Longitudinal position: `1` fore 20 ft position, `2` aft 20 ft position, `3` the whole 40 ft slot. |
 | `lcg` | object | | yes | common | Longitudinal centre of the bay. Accepts only `onDeck` and `inHold`. |
 | `lcg.onDeck` | number | m | yes | common | For stacks on deck, forward of AP. |
 | `lcg.inHold` | number | m | yes | common | For stacks in the hold, forward of AP. |

@@ -544,6 +544,15 @@
           "type": "number",
           "description": "Corrected metacentric height of the loading condition, m."
         },
+        "cb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1,
+          "description": "Block coefficient of this loading condition, 0 < cb < 1. ABS requires it; vessel.cb is the approved-plan value."
+        },
         "lcg": {
           "type": [
             "number",
@@ -1062,12 +1071,11 @@
         "longarFlag": {
           "type": "integer",
           "enum": [
-            0,
             1,
             2,
             3
           ],
-          "description": "Longitudinal position in the bay: 1 fore 20 ft position, 2 aft 20 ft position, 0 or 3 the whole 40 ft slot."
+          "description": "Longitudinal position in the bay: 1 fore 20 ft position, 2 aft 20 ft position, 3 the whole 40 ft slot."
         },
         "lcg": {
           "type": "object",
@@ -1228,7 +1236,6 @@
         "longarFlag": {
           "type": "integer",
           "enum": [
-            0,
             1,
             2,
             3
@@ -1292,12 +1299,11 @@
         "longarFlag": {
           "type": "integer",
           "enum": [
-            0,
             1,
             2,
             3
           ],
-          "description": "Longitudinal position: 1 fore 20 ft position, 2 aft 20 ft position, 0 or 3 the whole slot."
+          "description": "Longitudinal position: 1 fore 20 ft position, 2 aft 20 ft position, 3 the whole slot."
         },
         "weight": {
           "type": "number",

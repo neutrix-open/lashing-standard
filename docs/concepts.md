@@ -73,7 +73,7 @@ stacksOnDeck[] / stacksInHold[]
 - **Bay** (`bayNo`): as in the stowage plan, for example `"42"`. Each bay is listed once in `bays` with its longitudinal centre for deck and hold stacks.
 - **Row** (`rowNo`): as in the stowage plan, for example `"00"`, `"01"`, `"02"`. A stack is one row of one bay. The bay's `deckRows` and `holdRows` list every row position from port to starboard, occupied or empty, because an empty row next to a stack changes the wind on it.
 - **Tier**: `slots` are ordered from bottom to top. `tierNo` is the stowage-plan label (`"82"`, `"84"`, ...) and is not an index. Results that need an index use `tierIndex`, zero-based from the bottom.
-- **Cell**: one container. `cellPos` is the caller's stable identifier of the cell, for example `"420282"`. `longarFlag` says where the container stands in the bay: `1` fore 20 ft position, `2` aft 20 ft position, `0` or `3` the whole 40 ft slot.
+- **Cell**: one container. `cellPos` is the caller's stable identifier of the cell, for example `"420282"`. `longarFlag` says where the container stands in the bay: `1` fore 20 ft position, `2` aft 20 ft position, `3` the whole 40 ft slot.
 - **Corner**: three letters, fore/aft, port/starboard, top/bottom: `FPT`, `FPB`, `FST`, `FSB`, `APT`, `APB`, `AST`, `ASB`. Twistlocks sit under bottom corners; rods attach to any corner.
 - **Equipment** is described once in `equipment`, under ids you choose (`"ROD25"`, `"SAT"`), and referenced from cells by id.
 
