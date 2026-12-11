@@ -214,21 +214,22 @@
                     "FSB": 48.8749
                   },
                   "twistlockVertical": {
-                    "FPB": 35.718425,
-                    "FSB": 349.970141
+                    "FPB": -35.718425,
+                    "FSB": -349.970141
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -295,21 +296,22 @@
                     "ASB": 30.910178
                   },
                   "twistlockVertical": {
-                    "APB": 126.201193,
-                    "ASB": 306.848913
+                    "APB": -126.201193,
+                    "ASB": -306.848913
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -376,21 +378,22 @@
                     "FSB": 48.8749
                   },
                   "twistlockVertical": {
-                    "FPB": 16.980245,
-                    "FSB": 331.231961
+                    "FPB": -16.980245,
+                    "FSB": -331.231961
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -457,21 +460,22 @@
                     "ASB": 30.910178
                   },
                   "twistlockVertical": {
-                    "APB": 107.463013,
-                    "ASB": 288.110733
+                    "APB": -107.463013,
+                    "ASB": -288.110733
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -542,20 +546,21 @@
                   },
                   "twistlockVertical": {
                     "FPB": 0.0,
-                    "FSB": 388.004956
+                    "FSB": -388.004956
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
-                "wind": {
+                "wind": "portWind",
+                "windDirection": "port",
+                "windLoad": {
                   "applied": true,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 100.0,
                   "forcePerEndKn": 17.146696,
                   "source": "exposurePercent"
-                },
-                "windDirection": "port"
+                }
               },
               {
                 "acceleration": {
@@ -625,21 +630,22 @@
                     "ASB": 42.720267
                   },
                   "twistlockVertical": {
-                    "APB": 84.918348,
-                    "ASB": 347.327095
+                    "APB": -84.918348,
+                    "ASB": -347.327095
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "portWind",
+                "windDirection": "port",
+                "windLoad": {
                   "applied": true,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 100.0,
                   "forcePerEndKn": 17.146696,
                   "source": "exposurePercent"
-                },
-                "windDirection": "port"
+                }
               },
               {
                 "acceleration": {
@@ -706,21 +712,22 @@
                     "FSB": 50.60509
                   },
                   "twistlockVertical": {
-                    "FPB": 366.357246,
+                    "FPB": -366.357246,
                     "FSB": 0.0
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
-                "wind": {
+                "wind": "starboardWind",
+                "windDirection": "starboard",
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "zeroExposure"
-                },
-                "windDirection": "starboard"
+                }
               },
               {
                 "acceleration": {
@@ -787,21 +794,22 @@
                     "ASB": 33.919544
                   },
                   "twistlockVertical": {
-                    "APB": 326.202471,
-                    "ASB": 84.039953
+                    "APB": -326.202471,
+                    "ASB": -84.039953
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "starboardWind",
+                "windDirection": "starboard",
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "zeroExposure"
-                },
-                "windDirection": "starboard"
+                }
               },
               {
                 "acceleration": {
@@ -868,12 +876,13 @@
                     "FPB": 22.105884
                   },
                   "twistlockVertical": {
-                    "APB": 237.170595,
-                    "FPB": 206.92307
+                    "APB": -237.170595,
+                    "FPB": -206.92307
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -941,12 +950,13 @@
                     "FSB": 22.105884
                   },
                   "twistlockVertical": {
-                    "ASB": 237.170595,
-                    "FSB": 206.92307
+                    "ASB": -237.170595,
+                    "FSB": -206.92307
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -1014,12 +1024,13 @@
                     "FPB": 22.105884
                   },
                   "twistlockVertical": {
-                    "APB": 137.453129,
-                    "FPB": 107.205604
+                    "APB": -137.453129,
+                    "FPB": -107.205604
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -1087,12 +1098,13 @@
                     "FSB": 22.105884
                   },
                   "twistlockVertical": {
-                    "ASB": 137.453129,
-                    "FSB": 107.205604
+                    "ASB": -137.453129,
+                    "FSB": -107.205604
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -1160,21 +1172,22 @@
                     "FSB": 48.8749
                   },
                   "twistlockVertical": {
-                    "FPB": 349.970141,
-                    "FSB": 35.718425
+                    "FPB": -349.970141,
+                    "FSB": -35.718425
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -1241,21 +1254,22 @@
                     "ASB": 30.910178
                   },
                   "twistlockVertical": {
-                    "APB": 306.848913,
-                    "ASB": 126.201193
+                    "APB": -306.848913,
+                    "ASB": -126.201193
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -1322,21 +1336,22 @@
                     "FSB": 48.8749
                   },
                   "twistlockVertical": {
-                    "FPB": 331.231961,
-                    "FSB": 16.980245
+                    "FPB": -331.231961,
+                    "FSB": -16.980245
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -1403,21 +1418,22 @@
                     "ASB": 30.910178
                   },
                   "twistlockVertical": {
-                    "APB": 288.110733,
-                    "ASB": 107.463013
+                    "APB": -288.110733,
+                    "ASB": -107.463013
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -1484,12 +1500,13 @@
                     "FPB": 22.105884
                   },
                   "twistlockVertical": {
-                    "APB": 206.92307,
-                    "FPB": 237.170595
+                    "APB": -206.92307,
+                    "FPB": -237.170595
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -1557,12 +1574,13 @@
                     "FSB": 22.105884
                   },
                   "twistlockVertical": {
-                    "ASB": 206.92307,
-                    "FSB": 237.170595
+                    "ASB": -206.92307,
+                    "FSB": -237.170595
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -1630,12 +1648,13 @@
                     "FPB": 22.105884
                   },
                   "twistlockVertical": {
-                    "APB": 107.205604,
-                    "FPB": 137.453129
+                    "APB": -107.205604,
+                    "FPB": -137.453129
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -1703,12 +1722,13 @@
                     "FSB": 22.105884
                   },
                   "twistlockVertical": {
-                    "ASB": 107.205604,
-                    "FSB": 137.453129
+                    "ASB": -107.205604,
+                    "FSB": -137.453129
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               }
             ],
@@ -1820,21 +1840,22 @@
                     "FSB": 23.753591
                   },
                   "twistlockVertical": {
-                    "FPB": 55.204115,
-                    "FSB": 195.123621
+                    "FPB": -55.204115,
+                    "FSB": -195.123621
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -1926,21 +1947,22 @@
                     "ASB": 5.788869
                   },
                   "twistlockVertical": {
-                    "APB": 102.565655,
-                    "ASB": 195.123621
+                    "APB": -102.565655,
+                    "ASB": -195.123621
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -2032,21 +2054,22 @@
                     "FSB": 23.753591
                   },
                   "twistlockVertical": {
-                    "FPB": 43.847642,
-                    "FSB": 183.767148
+                    "FPB": -43.847642,
+                    "FSB": -183.767148
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -2138,21 +2161,22 @@
                     "ASB": 5.788869
                   },
                   "twistlockVertical": {
-                    "APB": 91.209182,
-                    "ASB": 183.767148
+                    "APB": -91.209182,
+                    "ASB": -183.767148
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -2247,21 +2271,22 @@
                     "FSB": 25.885556
                   },
                   "twistlockVertical": {
-                    "FPB": 42.274236,
-                    "FSB": 224.924844
+                    "FPB": -42.274236,
+                    "FSB": -224.924844
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
-                "wind": {
+                "wind": "portWind",
+                "windDirection": "port",
+                "windLoad": {
                   "applied": true,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 100.0,
                   "forcePerEndKn": 17.146696,
                   "source": "exposurePercent"
-                },
-                "windDirection": "port"
+                }
               },
               {
                 "acceleration": {
@@ -2356,21 +2381,22 @@
                     "ASB": 9.025611
                   },
                   "twistlockVertical": {
-                    "APB": 86.723183,
-                    "ASB": 224.924844
+                    "APB": -86.723183,
+                    "ASB": -224.924844
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "portWind",
+                "windDirection": "port",
+                "windLoad": {
                   "applied": true,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 100.0,
                   "forcePerEndKn": 17.146696,
                   "source": "exposurePercent"
-                },
-                "windDirection": "port"
+                }
               },
               {
                 "acceleration": {
@@ -2462,21 +2488,22 @@
                     "FSB": 25.483781
                   },
                   "twistlockVertical": {
-                    "FPB": 214.63542,
-                    "FSB": 31.020422
+                    "FPB": -214.63542,
+                    "FSB": -31.020422
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
-                "wind": {
+                "wind": "starboardWind",
+                "windDirection": "starboard",
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "zeroExposure"
-                },
-                "windDirection": "starboard"
+                }
               },
               {
                 "acceleration": {
@@ -2568,21 +2595,22 @@
                     "ASB": 8.798235
                   },
                   "twistlockVertical": {
-                    "APB": 214.63542,
-                    "ASB": 75.009589
+                    "APB": -214.63542,
+                    "ASB": -75.009589
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "starboardWind",
+                "windDirection": "starboard",
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "zeroExposure"
-                },
-                "windDirection": "starboard"
+                }
               },
               {
                 "acceleration": {
@@ -2674,12 +2702,13 @@
                     "FPB": 13.944089
                   },
                   "twistlockVertical": {
-                    "APB": 141.045843,
-                    "FPB": 128.101832
+                    "APB": -141.045843,
+                    "FPB": -128.101832
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -2772,12 +2801,13 @@
                     "FSB": 13.944089
                   },
                   "twistlockVertical": {
-                    "ASB": 141.045843,
-                    "FSB": 128.101832
+                    "ASB": -141.045843,
+                    "FSB": -128.101832
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -2870,12 +2900,13 @@
                     "FPB": 13.944089
                   },
                   "twistlockVertical": {
-                    "APB": 80.611016,
-                    "FPB": 67.667004
+                    "APB": -80.611016,
+                    "FPB": -67.667004
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -2968,12 +2999,13 @@
                     "FSB": 13.944089
                   },
                   "twistlockVertical": {
-                    "ASB": 80.611016,
-                    "FSB": 67.667004
+                    "ASB": -80.611016,
+                    "FSB": -67.667004
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -3066,21 +3098,22 @@
                     "FSB": 23.753591
                   },
                   "twistlockVertical": {
-                    "FPB": 195.123621,
-                    "FSB": 55.204115
+                    "FPB": -195.123621,
+                    "FSB": -55.204115
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -3172,21 +3205,22 @@
                     "ASB": 5.788869
                   },
                   "twistlockVertical": {
-                    "APB": 195.123621,
-                    "ASB": 102.565655
+                    "APB": -195.123621,
+                    "ASB": -102.565655
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -3278,21 +3312,22 @@
                     "FSB": 23.753591
                   },
                   "twistlockVertical": {
-                    "FPB": 183.767148,
-                    "FSB": 43.847642
+                    "FPB": -183.767148,
+                    "FSB": -43.847642
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -3384,21 +3419,22 @@
                     "ASB": 5.788869
                   },
                   "twistlockVertical": {
-                    "APB": 183.767148,
-                    "ASB": 91.209182
+                    "APB": -183.767148,
+                    "ASB": -91.209182
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -3490,12 +3526,13 @@
                     "FPB": 13.944089
                   },
                   "twistlockVertical": {
-                    "APB": 128.101832,
-                    "FPB": 141.045843
+                    "APB": -128.101832,
+                    "FPB": -141.045843
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -3588,12 +3625,13 @@
                     "FSB": 13.944089
                   },
                   "twistlockVertical": {
-                    "ASB": 128.101832,
-                    "FSB": 141.045843
+                    "ASB": -128.101832,
+                    "FSB": -141.045843
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -3686,12 +3724,13 @@
                     "FPB": 13.944089
                   },
                   "twistlockVertical": {
-                    "APB": 67.667004,
-                    "FPB": 80.611016
+                    "APB": -67.667004,
+                    "FPB": -80.611016
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -3784,12 +3823,13 @@
                     "FSB": 13.944089
                   },
                   "twistlockVertical": {
-                    "ASB": 67.667004,
-                    "FSB": 80.611016
+                    "ASB": -67.667004,
+                    "FSB": -80.611016
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               }
             ],
@@ -3876,21 +3916,22 @@
                     "FSB": 18.053901
                   },
                   "twistlockVertical": {
-                    "FPB": 25.188029,
-                    "FSB": 68.523315
+                    "FPB": -25.188029,
+                    "FSB": -68.523315
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -3957,21 +3998,22 @@
                     "ASB": 18.053901
                   },
                   "twistlockVertical": {
-                    "APB": 25.188029,
-                    "ASB": 68.523315
+                    "APB": -25.188029,
+                    "ASB": -68.523315
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -4038,21 +4080,22 @@
                     "FSB": 18.053901
                   },
                   "twistlockVertical": {
-                    "FPB": 20.077616,
-                    "FSB": 63.412902
+                    "FPB": -20.077616,
+                    "FSB": -63.412902
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -4119,21 +4162,22 @@
                     "ASB": 18.053901
                   },
                   "twistlockVertical": {
-                    "APB": 20.077616,
-                    "ASB": 63.412902
+                    "APB": -20.077616,
+                    "ASB": -63.412902
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -4203,21 +4247,22 @@
                     "FSB": 26.627249
                   },
                   "twistlockVertical": {
-                    "FPB": 9.788192,
-                    "FSB": 73.702326
+                    "FPB": -9.788192,
+                    "FSB": -73.702326
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
-                "wind": {
+                "wind": "portWind",
+                "windDirection": "port",
+                "windLoad": {
                   "applied": true,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 100.0,
                   "forcePerEndKn": 17.146696,
                   "source": "exposurePercent"
-                },
-                "windDirection": "port"
+                }
               },
               {
                 "acceleration": {
@@ -4287,21 +4332,22 @@
                     "ASB": 26.627249
                   },
                   "twistlockVertical": {
-                    "APB": 9.788192,
-                    "ASB": 73.702326
+                    "APB": -9.788192,
+                    "ASB": -73.702326
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "portWind",
+                "windDirection": "port",
+                "windLoad": {
                   "applied": true,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 100.0,
                   "forcePerEndKn": 17.146696,
                   "source": "exposurePercent"
-                },
-                "windDirection": "port"
+                }
               },
               {
                 "acceleration": {
@@ -4371,21 +4417,22 @@
                     "FSB": 26.627249
                   },
                   "twistlockVertical": {
-                    "FPB": 73.702326,
-                    "FSB": 9.788192
+                    "FPB": -73.702326,
+                    "FSB": -9.788192
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
-                "wind": {
+                "wind": "starboardWind",
+                "windDirection": "starboard",
+                "windLoad": {
                   "applied": true,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 100.0,
                   "forcePerEndKn": 17.146696,
                   "source": "exposurePercent"
-                },
-                "windDirection": "starboard"
+                }
               },
               {
                 "acceleration": {
@@ -4455,21 +4502,22 @@
                     "ASB": 26.627249
                   },
                   "twistlockVertical": {
-                    "APB": 73.702326,
-                    "ASB": 9.788192
+                    "APB": -73.702326,
+                    "ASB": -9.788192
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "starboardWind",
+                "windDirection": "starboard",
+                "windLoad": {
                   "applied": true,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 100.0,
                   "forcePerEndKn": 17.146696,
                   "source": "exposurePercent"
-                },
-                "windDirection": "starboard"
+                }
               },
               {
                 "acceleration": {
@@ -4536,12 +4584,13 @@
                     "FPB": 6.511669
                   },
                   "twistlockVertical": {
-                    "APB": 62.120985,
-                    "FPB": 58.995469
+                    "APB": -62.120985,
+                    "FPB": -58.995469
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -4609,12 +4658,13 @@
                     "FSB": 6.511669
                   },
                   "twistlockVertical": {
-                    "ASB": 62.120985,
-                    "FSB": 58.995469
+                    "ASB": -62.120985,
+                    "FSB": -58.995469
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -4682,12 +4732,13 @@
                     "FPB": 6.511669
                   },
                   "twistlockVertical": {
-                    "APB": 34.925312,
-                    "FPB": 31.799797
+                    "APB": -34.925312,
+                    "FPB": -31.799797
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -4755,12 +4806,13 @@
                     "FSB": 6.511669
                   },
                   "twistlockVertical": {
-                    "ASB": 34.925312,
-                    "FSB": 31.799797
+                    "ASB": -34.925312,
+                    "FSB": -31.799797
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -4828,21 +4880,22 @@
                     "FSB": 18.053901
                   },
                   "twistlockVertical": {
-                    "FPB": 68.523315,
-                    "FSB": 25.188029
+                    "FPB": -68.523315,
+                    "FSB": -25.188029
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -4909,21 +4962,22 @@
                     "ASB": 18.053901
                   },
                   "twistlockVertical": {
-                    "APB": 68.523315,
-                    "ASB": 25.188029
+                    "APB": -68.523315,
+                    "ASB": -25.188029
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -4990,21 +5044,22 @@
                     "FSB": 18.053901
                   },
                   "twistlockVertical": {
-                    "FPB": 63.412902,
-                    "FSB": 20.077616
+                    "FPB": -63.412902,
+                    "FSB": -20.077616
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -5071,21 +5126,22 @@
                     "ASB": 18.053901
                   },
                   "twistlockVertical": {
-                    "APB": 63.412902,
-                    "ASB": 20.077616
+                    "APB": -63.412902,
+                    "ASB": -20.077616
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -5152,12 +5208,13 @@
                     "FPB": 6.511669
                   },
                   "twistlockVertical": {
-                    "APB": 58.995469,
-                    "FPB": 62.120985
+                    "APB": -58.995469,
+                    "FPB": -62.120985
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -5225,12 +5282,13 @@
                     "FSB": 6.511669
                   },
                   "twistlockVertical": {
-                    "ASB": 58.995469,
-                    "FSB": 62.120985
+                    "ASB": -58.995469,
+                    "FSB": -62.120985
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -5298,12 +5356,13 @@
                     "FPB": 6.511669
                   },
                   "twistlockVertical": {
-                    "APB": 31.799797,
-                    "FPB": 34.925312
+                    "APB": -31.799797,
+                    "FPB": -34.925312
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -5371,12 +5430,13 @@
                     "FSB": 6.511669
                   },
                   "twistlockVertical": {
-                    "ASB": 31.799797,
-                    "FSB": 34.925312
+                    "ASB": -31.799797,
+                    "FSB": -34.925312
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               }
             ],
@@ -5512,21 +5572,22 @@
                     "FSB": 36.333446
                   },
                   "twistlockVertical": {
-                    "FPB": 68.669986,
-                    "FSB": 207.24145
+                    "FPB": -68.669986,
+                    "FSB": -207.24145
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -5593,21 +5654,22 @@
                     "ASB": 24.573003
                   },
                   "twistlockVertical": {
-                    "APB": 127.90371,
-                    "ASB": 179.012529
+                    "APB": -127.90371,
+                    "ASB": -179.012529
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -5674,21 +5736,22 @@
                     "FSB": 36.333446
                   },
                   "twistlockVertical": {
-                    "FPB": 56.57519,
-                    "FSB": 195.146654
+                    "FPB": -56.57519,
+                    "FSB": -195.146654
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -5755,21 +5818,22 @@
                     "ASB": 24.573003
                   },
                   "twistlockVertical": {
-                    "APB": 115.808914,
-                    "ASB": 166.917733
+                    "APB": -115.808914,
+                    "ASB": -166.917733
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -5836,21 +5900,22 @@
                     "FSB": 36.333446
                   },
                   "twistlockVertical": {
-                    "FPB": 56.57519,
-                    "FSB": 195.146654
+                    "FPB": -56.57519,
+                    "FSB": -195.146654
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "portWind",
+                "windDirection": "port",
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "zeroExposure"
-                },
-                "windDirection": "port"
+                }
               },
               {
                 "acceleration": {
@@ -5917,21 +5982,22 @@
                     "ASB": 24.573003
                   },
                   "twistlockVertical": {
-                    "APB": 115.808914,
-                    "ASB": 166.917733
+                    "APB": -115.808914,
+                    "ASB": -166.917733
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "portWind",
+                "windDirection": "port",
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "zeroExposure"
-                },
-                "windDirection": "port"
+                }
               },
               {
                 "acceleration": {
@@ -6001,21 +6067,22 @@
                     "FSB": 49.553556
                   },
                   "twistlockVertical": {
-                    "FPB": 226.879256,
-                    "FSB": 35.194496
+                    "FPB": -226.879256,
+                    "FSB": -35.194496
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "starboardWind",
+                "windDirection": "starboard",
+                "windLoad": {
                   "applied": true,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 100.0,
                   "forcePerEndKn": 17.146696,
                   "source": "exposurePercent"
-                },
-                "windDirection": "starboard"
+                }
               },
               {
                 "acceleration": {
@@ -6085,21 +6152,22 @@
                     "ASB": 33.373727
                   },
                   "twistlockVertical": {
-                    "APB": 188.042356,
-                    "ASB": 116.687309
+                    "APB": -188.042356,
+                    "ASB": -116.687309
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "starboardWind",
+                "windDirection": "starboard",
+                "windLoad": {
                   "applied": true,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 100.0,
                   "forcePerEndKn": 17.146696,
                   "source": "exposurePercent"
-                },
-                "windDirection": "starboard"
+                }
               },
               {
                 "acceleration": {
@@ -6166,12 +6234,13 @@
                     "FPB": 15.594214
                   },
                   "twistlockVertical": {
-                    "APB": 168.798579,
-                    "FPB": 154.178632
+                    "APB": -168.798579,
+                    "FPB": -154.178632
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -6239,12 +6308,13 @@
                     "FSB": 15.594214
                   },
                   "twistlockVertical": {
-                    "ASB": 168.798579,
-                    "FSB": 154.178632
+                    "ASB": -168.798579,
+                    "FSB": -154.178632
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -6312,12 +6382,13 @@
                     "FPB": 15.594214
                   },
                   "twistlockVertical": {
-                    "APB": 96.276785,
-                    "FPB": 81.656839
+                    "APB": -96.276785,
+                    "FPB": -81.656839
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -6385,12 +6456,13 @@
                     "FSB": 15.594214
                   },
                   "twistlockVertical": {
-                    "ASB": 96.276785,
-                    "FSB": 81.656839
+                    "ASB": -96.276785,
+                    "FSB": -81.656839
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -6458,21 +6530,22 @@
                     "FSB": 36.333446
                   },
                   "twistlockVertical": {
-                    "FPB": 207.24145,
-                    "FSB": 68.669986
+                    "FPB": -207.24145,
+                    "FSB": -68.669986
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -6539,21 +6612,22 @@
                     "ASB": 24.573003
                   },
                   "twistlockVertical": {
-                    "APB": 179.012529,
-                    "ASB": 127.90371
+                    "APB": -179.012529,
+                    "ASB": -127.90371
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -6620,21 +6694,22 @@
                     "FSB": 36.333446
                   },
                   "twistlockVertical": {
-                    "FPB": 195.146654,
-                    "FSB": 56.57519
+                    "FPB": -195.146654,
+                    "FSB": -56.57519
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -6701,21 +6776,22 @@
                     "ASB": 24.573003
                   },
                   "twistlockVertical": {
-                    "APB": 166.917733,
-                    "ASB": 115.808914
+                    "APB": -166.917733,
+                    "ASB": -115.808914
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -6782,12 +6858,13 @@
                     "FPB": 15.594214
                   },
                   "twistlockVertical": {
-                    "APB": 154.178632,
-                    "FPB": 168.798579
+                    "APB": -154.178632,
+                    "FPB": -168.798579
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -6855,12 +6932,13 @@
                     "FSB": 15.594214
                   },
                   "twistlockVertical": {
-                    "ASB": 154.178632,
-                    "FSB": 168.798579
+                    "ASB": -154.178632,
+                    "FSB": -168.798579
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -6928,12 +7006,13 @@
                     "FPB": 15.594214
                   },
                   "twistlockVertical": {
-                    "APB": 81.656839,
-                    "FPB": 96.276785
+                    "APB": -81.656839,
+                    "FPB": -96.276785
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -7001,12 +7080,13 @@
                     "FSB": 15.594214
                   },
                   "twistlockVertical": {
-                    "ASB": 81.656839,
-                    "FSB": 96.276785
+                    "ASB": -81.656839,
+                    "FSB": -96.276785
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               }
             ],
@@ -7118,21 +7198,22 @@
                     "FSB": 11.212137
                   },
                   "twistlockVertical": {
-                    "FPB": 58.467251,
-                    "FSB": 82.913714
+                    "FPB": -58.467251,
+                    "FSB": -82.913714
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -7224,21 +7305,22 @@
                     "ASB": 0.548305
                   },
                   "twistlockVertical": {
-                    "APB": 89.472054,
-                    "ASB": 82.913714
+                    "APB": -89.472054,
+                    "ASB": -82.913714
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -7330,21 +7412,22 @@
                     "FSB": 11.212137
                   },
                   "twistlockVertical": {
-                    "FPB": 52.923803,
-                    "FSB": 77.370266
+                    "FPB": -52.923803,
+                    "FSB": -77.370266
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -7436,21 +7519,22 @@
                     "ASB": 0.548305
                   },
                   "twistlockVertical": {
-                    "APB": 83.928606,
-                    "ASB": 77.370266
+                    "APB": -83.928606,
+                    "ASB": -77.370266
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -7542,21 +7626,22 @@
                     "FSB": 11.212137
                   },
                   "twistlockVertical": {
-                    "FPB": 52.923803,
-                    "FSB": 77.370266
+                    "FPB": -52.923803,
+                    "FSB": -77.370266
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "portWind",
+                "windDirection": "port",
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "zeroExposure"
-                },
-                "windDirection": "port"
+                }
               },
               {
                 "acceleration": {
@@ -7648,21 +7733,22 @@
                     "ASB": 0.548305
                   },
                   "twistlockVertical": {
-                    "APB": 83.928606,
-                    "ASB": 77.370266
+                    "APB": -83.928606,
+                    "ASB": -77.370266
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "portWind",
+                "windDirection": "port",
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "zeroExposure"
-                },
-                "windDirection": "port"
+                }
               },
               {
                 "acceleration": {
@@ -7757,21 +7843,22 @@
                     "FSB": 15.8589
                   },
                   "twistlockVertical": {
-                    "FPB": 87.65969,
-                    "FSB": 52.986287
+                    "FPB": -87.65969,
+                    "FSB": -52.986287
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "starboardWind",
+                "windDirection": "starboard",
+                "windLoad": {
                   "applied": true,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 100.0,
                   "forcePerEndKn": 17.146696,
                   "source": "exposurePercent"
-                },
-                "windDirection": "starboard"
+                }
               },
               {
                 "acceleration": {
@@ -7866,21 +7953,22 @@
                     "ASB": 0.32093
                   },
                   "twistlockVertical": {
-                    "APB": 87.65969,
-                    "ASB": 95.6422
+                    "APB": -87.65969,
+                    "ASB": -95.6422
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "starboardWind",
+                "windDirection": "starboard",
+                "windLoad": {
                   "applied": true,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 100.0,
                   "forcePerEndKn": 17.146696,
                   "source": "exposurePercent"
-                },
-                "windDirection": "starboard"
+                }
               },
               {
                 "acceleration": {
@@ -7972,12 +8060,13 @@
                     "FPB": 7.43242
                   },
                   "twistlockVertical": {
-                    "APB": 75.799343,
-                    "FPB": 72.231879
+                    "APB": -75.799343,
+                    "FPB": -72.231879
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -8070,12 +8159,13 @@
                     "FSB": 7.43242
                   },
                   "twistlockVertical": {
-                    "ASB": 75.799343,
-                    "FSB": 72.231879
+                    "ASB": -75.799343,
+                    "FSB": -72.231879
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -8168,12 +8258,13 @@
                     "FPB": 7.43242
                   },
                   "twistlockVertical": {
-                    "APB": 42.560188,
-                    "FPB": 38.992723
+                    "APB": -42.560188,
+                    "FPB": -38.992723
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -8266,12 +8357,13 @@
                     "FSB": 7.43242
                   },
                   "twistlockVertical": {
-                    "ASB": 42.560188,
-                    "FSB": 38.992723
+                    "ASB": -42.560188,
+                    "FSB": -38.992723
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -8364,21 +8456,22 @@
                     "FSB": 11.212137
                   },
                   "twistlockVertical": {
-                    "FPB": 82.913714,
-                    "FSB": 58.467251
+                    "FPB": -82.913714,
+                    "FSB": -58.467251
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -8470,21 +8563,22 @@
                     "ASB": 0.548305
                   },
                   "twistlockVertical": {
-                    "APB": 82.913714,
-                    "ASB": 89.472054
+                    "APB": -82.913714,
+                    "ASB": -89.472054
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -8576,21 +8670,22 @@
                     "FSB": 11.212137
                   },
                   "twistlockVertical": {
-                    "FPB": 77.370266,
-                    "FSB": 52.923803
+                    "FPB": -77.370266,
+                    "FSB": -52.923803
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -8682,21 +8777,22 @@
                     "ASB": 0.548305
                   },
                   "twistlockVertical": {
-                    "APB": 77.370266,
-                    "ASB": 83.928606
+                    "APB": -77.370266,
+                    "ASB": -83.928606
                   }
                 },
                 "statusCode": 1004,
                 "statusDescription": "Linear results: twistlock below top lashing in compression.",
-                "wind": {
+                "wind": "noWind",
+                "windDirection": null,
+                "windLoad": {
                   "applied": false,
                   "areaM2": 35.308032,
                   "effectivePressureKnM2": 0.9712631754255382,
                   "exposurePercent": 0.0,
                   "forcePerEndKn": 0.0,
                   "source": "noWindLoadCase"
-                },
-                "windDirection": null
+                }
               },
               {
                 "acceleration": {
@@ -8788,12 +8884,13 @@
                     "FPB": 7.43242
                   },
                   "twistlockVertical": {
-                    "APB": 72.231879,
-                    "FPB": 75.799343
+                    "APB": -72.231879,
+                    "FPB": -75.799343
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -8886,12 +8983,13 @@
                     "FSB": 7.43242
                   },
                   "twistlockVertical": {
-                    "ASB": 72.231879,
-                    "FSB": 75.799343
+                    "ASB": -72.231879,
+                    "FSB": -75.799343
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -8984,12 +9082,13 @@
                     "FPB": 7.43242
                   },
                   "twistlockVertical": {
-                    "APB": 38.992723,
-                    "FPB": 42.560188
+                    "APB": -38.992723,
+                    "FPB": -42.560188
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               },
               {
@@ -9082,12 +9181,13 @@
                     "FSB": 7.43242
                   },
                   "twistlockVertical": {
-                    "ASB": 38.992723,
-                    "FSB": 42.560188
+                    "ASB": -38.992723,
+                    "FSB": -42.560188
                   }
                 },
                 "statusCode": 2000,
                 "statusDescription": "Nonlinear results.",
+                "wind": "noWind",
                 "windDirection": null
               }
             ],
