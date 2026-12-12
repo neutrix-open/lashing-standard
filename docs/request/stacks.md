@@ -48,7 +48,7 @@ For a row whose fore and aft 20 ft positions stand on different support planes. 
 | Field | Type | Unit | Required | Meaning |
 |---|---|---|---|---|
 | `bayNo` | string | | yes | Bay of the position. |
-| `longarFlag` | integer | | yes | `1` fore 20 ft position, `2` aft 20 ft position, `0` or `3` the whole slot. |
+| `longarFlag` | integer | | yes | `1` fore 20 ft position, `2` aft 20 ft position, `3` the whole slot. |
 | `stackWeight` | number ≥ 0 | kg | no | Mass of the position. Information only; not a calculation input. |
 | `bottomZ` | number | m | no | Support plane of the position. Omitted: `stack.bottomZ`. |
 
@@ -66,7 +66,7 @@ One container.
 | Field | Type | Unit | Required | Default | Scope | Meaning |
 |---|---|---|---|---|---|---|
 | `cellPos` | string | | yes | | common | Your stable identifier of the cell, for example `"421682"` (bay, row, tier). |
-| `longarFlag` | integer | | yes | | common | `1` fore 20 ft position, `2` aft 20 ft position, `0` or `3` the whole slot. |
+| `longarFlag` | integer | | yes | | common | `1` fore 20 ft position, `2` aft 20 ft position, `3` the whole slot. |
 | `weight` | number ≥ 0 | kg | yes | | common | Gross mass. `0` marks a container whose mass is not known; see [Concepts](../concepts.md#containers-whose-mass-is-not-known). |
 | `height` | number > 0 | mm | yes | | common | External height, for example 2591 or 2896. |
 | `length` | number > 0 | mm | yes | | common | External length, for example 6058 or 12192. |
@@ -127,7 +127,7 @@ A 20 ft pair in a 40 ft slot has its twistlocks at the outer corners (the fore e
 | `dx` | number or null | mm | no | Longitudinal component of the vector from the corner to the securing point. |
 | `dy` | number or null | mm | no | Transverse component, port positive. |
 | `dz` | number or null | mm | no | Vertical component, up positive. |
-| `angle` | number or null | deg | no | Angle of the rod from the vertical in the transverse (Y-Z) projection, 0 to 90: `atan2(abs(dy), abs(dz))`. A magnitude; the side comes from `style`. Read only when the vector is not given. |
+| `angle` | number or null | deg | no | Angle of the rod from the vertical in the transverse (Y-Z) projection, 0 to 90: `atan2(abs(dy), abs(dz))`. A magnitude; the side comes from `style`. Read only when the vector is not given, and only by DNVGL. |
 | `totalLength` | number > 0 or null | mm | no | Length of the rod between its attachment points. |
 | `pretension` | number ≥ 0 or null | kN | no | Pretension. |
 | `style` | string or null | | no | Arrangement: `cross` (inward, across the container), `external` (outward) or `vertical`. |
@@ -136,8 +136,9 @@ A 20 ft pair in a 40 ft slot has its twistlocks at the outer corners (the fore e
 Rules:
 
 - The vector `dx`, `dy`, `dz` is in **millimetres** and runs **from the container corner to the securing point**. `sqrt(dx² + dy² + dz²)` is the rod length in mm and is comparable with `totalLength`.
+- A rod is given by its vector (plan A), whole: `dx`, `dy` and `dz` together. Without a vector, `angle`, `totalLength` and `style` together give it (plan B), with no longitudinal offset of the securing point. Only DNVGL takes plan B; ABS and BV leave a stack with a rod without a vector out (`ABS_ROD_VECTOR_REQUIRED`, `BV_ROD_VECTOR_REQUIRED`).
+- When a vector and a `totalLength` are both given and differ by more than 1 mm, the vector is used: ABS calculates the rod at the vector's length and reports the `totalLength` as not used (`ABS_INPUT_NOT_USED`). (The other classes follow this rule later; DNVGL refuses the difference today.)
 - The geometry given by the vector is the authority; `style` names the arrangement but does not override the vector.
-- Classes that need the vector reject a rod without it.
 
 ## Securing point
 

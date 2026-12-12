@@ -60,6 +60,7 @@
     "accelerationOutputBasis": "rulesResultantForces",
     "accelerationProvider": "ABS",
     "accelerationRuleEdition": "ABS-2026-03",
+    "licenseMode": "official-per-call",
     "schemaCompatibility": {
       "canonicalOutputVersion": "1.1.0",
       "inputVersion": "1.1.0",
