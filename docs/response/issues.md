@@ -8,7 +8,7 @@ The structure is common. The codes are partly common and partly class-specific; 
 |---|---|---|---|
 | `code` | string | yes | Stable machine-readable code in capital letters, for example `VALUE_DEFAULTED`. Programs act on the code. |
 | `message` | string | yes | Explanation for a person. Its wording may change; do not parse it. |
-| `path` | string or null | no | JSON path of the request value concerned, for example `$.stacksOnDeck[0].slots[1].cells[0].weight`; `null` when the issue concerns no single request value. |
+| `path` | string or null | no | JSON path of the request value concerned, for example `$.stacksOnDeck[0].slots[1].cells[0].weight`; `null` when the issue concerns no single request value. In an [operation error](operation-error.md) it is a string, left out when the issue concerns no single request value. |
 | `severity` | string | no | `info`, `warning` or `error`. |
 
 Each issue object accepts further members; this standard defines none besides those listed.

@@ -161,7 +161,6 @@ OPERATION_ERROR_KEEP = {
     "operationOutcome": None,
 }
 OPERATION_ERROR_OVERRIDES = {
-    "/$defs/issue/properties/path": {"type": ["string", "null"]},
     # One operation only: a calculation. Phases of other operations and of the maintainers'
     # comparison runs are not part of this standard.
     "/$defs/operationOutcome/properties/operation": {"const": "calculate"},

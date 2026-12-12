@@ -68,10 +68,7 @@
           "description": "Explanation for a person."
         },
         "path": {
-          "type": [
-            "string",
-            "null"
-          ],
+          "type": "string",
           "description": "JSON path of the request value concerned, for example $.bays[0].deckRows; null when the issue concerns no single request value."
         }
       },
