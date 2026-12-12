@@ -39,7 +39,7 @@ With `AOnly` the on-deck longitudinal load cases (Condition B) are not evaluated
 
 **Containers.**
 
-- A container's bay: a 40 ft or longer container (`longarFlag` `3`) stands in `stack.bayNo`. A 20 ft container (`longarFlag` `1` or `2`) stands in the bay of its position's `bayStacks` entry, matched by `longarFlag`; a 20 ft container whose position has no `bayStacks` entry leaves the stack out (`ABS_CELL_BAY_NOT_DEFINED` on deck, `ABS_HOLD_INPUT_MISSING` in the hold). No bay is read from `cellPos`, which is only an identifier.
+- A container's bay: a 40 ft or longer container (`longarFlag` `3`) stands in `stack.bayNo`. A 20 ft container (`longarFlag` `1` or `2`) stands in the bay of its position's `bayStacks` entry, matched by `longarFlag`; a 20 ft container whose position has no `bayStacks` entry leaves the stack out (`ABS_CELL_BAY_NOT_DEFINED`, on deck and in the hold). No bay is read from `cellPos`, which is only an identifier.
 - Each container stands at its bay's `lcg.onDeck` (in the hold, `lcg.inHold`). A bay that is not in `bays`, or has no such `lcg`, leaves the stack out with the same codes: no other bay's position is taken.
 - A container whose `doorSide` is `unknown` or omitted is calculated with its door aft; the warning `DOOR_SIDE_ASSUMED_AFT` gives the number of such containers.
 - `weight: 0` is refused on deck (error `ABS_INPUT_INVALID` at the cell's `weight`); in the hold it is accepted and counts as no mass.
@@ -183,14 +183,14 @@ The codes ABS gives. Other codes may occur; treat a code you do not know by the 
 |---|---|
 | `ABS_ROD_VECTOR_REQUIRED` | A rod has no vector. |
 | `ABS_ROD_CORNER_DUPLICATE` | Two rods on one corner. |
-| `ABS_CELL_BAY_NOT_DEFINED` | On deck, a 20 ft container's position has no `bayStacks` entry, or a container's bay is not in `bays` or has no `lcg.onDeck`. |
+| `ABS_CELL_BAY_NOT_DEFINED` | A 20 ft container's position has no `bayStacks` entry (on deck or in the hold); or, on deck, a container's bay is not in `bays` or has no `lcg.onDeck`. |
 | `CELL_GUIDE_NOT_MODELLED`, `CELL_GUIDE_HEIGHT_UNKNOWN` | An on-deck stack declares `cellGuides`. |
 | `POSITION_SUPPORT_NOT_MODELLED` | A `bayStacks[].bottomZ` of the stack, on deck or in the hold, differs from `stack.bottomZ` by more than 0.5 mm: ABS calculates a stack on one support plane. The message names the `bayStacks` entry. |
 | `ABS_STACK_NOT_CALCULATED` | The calculation refused the stack, for example a column that stands on nothing, or a lashing bridge it cannot place (see [Securing points](#how-abs-reads-the-common-fields)). |
 | `ABS_HOLD_CELL_GUIDE_LASHING_NOT_SUPPORTED` | A hold cell is lashed. |
 | `ABS_HOLD_CONTAINER_LENGTH_UNSUPPORTED` | A hold container is neither 20 ft nor 40 ft (within 110 mm). |
 | `ABS_HOLD_20FT_OVER_40FT_UNSUPPORTED` | In the hold, a 20 ft container stands on a 40 ft one. |
-| `ABS_HOLD_INPUT_MISSING` | A hold stack has no `tcg` or `bottomZ`, or no containers; a 20 ft container's position has no `bayStacks` entry; or a container's bay is not in `bays` or has no `lcg.inHold`. |
+| `ABS_HOLD_INPUT_MISSING` | A hold stack has no `tcg` or `bottomZ`, or no containers; or a container's bay is not in `bays` or has no `lcg.inHold`. |
 
 **Warnings:**
 
