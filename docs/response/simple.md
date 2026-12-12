@@ -69,12 +69,12 @@ A stack that could not be calculated is not listed; the errors name it and `stat
 | `loadCaseId` | string | yes | Load case id; class-specific. |
 | `condition` | string | yes | Loading direction or condition, for example `transverse` or `longitudinal`. |
 | `face` | string | yes | `fore`, `aft`, `port`, `starboard` or `other`; equal to the enclosing key. |
-| `requiresReview` | boolean | yes | `true` when the load case contains a check with status `review` or `notEvaluated`. |
+| `requiresReview` | boolean | yes | `true` when the load case contains a check with status `review` or `notEvaluated`, or when the calculation's own result for the load case needs review. `statusDescription` then states every reason. The class pages say when a calculation's own result needs review. |
 | `checks` | array | yes | The checks. |
 | `lcId` | integer or null | no | The calculation's own number for the load case. |
 | `selector` | string or null | no | The calculation's own selector for the load case, for example `max` or `min`. |
 | `statusCode` | integer or null | no | The calculation's own status code for the load case. |
-| `statusDescription` | string or null | no | Text for `statusCode`. |
+| `statusDescription` | string or null | no | Text for `statusCode`. When `requiresReview` is `true`, it states every reason for the review; for checks that were not evaluated it names each distinct check item with its `equipmentId` (its `allowableReference` path when it has none), without corners or values, for example `"Not evaluated: no allowable declared for twistlockVertical (BL), lashingTension (R1)."`; checks with status `review` are named the same way after `For review:`. |
 | `column` | string or null | no | For a 20 ft pair calculated column by column: the column (`fore` or `aft`) this load case was run on. |
 | `sourceFace` | string | no | With `face: "other"`: the physical face the result belongs to. |
 | `runId` | string | no | Identifier of a separate calculation run. |
@@ -182,14 +182,14 @@ A `lashingTensionEndEnvelope` check always has `location` `fore` or `aft`, `posi
 
 With `outputMode: "compact"`, `simple` has the same paths, but each load case and check carries only its identity fields and numbers.
 
-- A load case keeps only: `loadCaseId`, `runId`, `inputDigest`, `sourceFace`, `lcId`, `condition`, `selector`, `column`, `face`, `statusCode`, `requiresReview`, `checks`.
+- A load case keeps only: `loadCaseId`, `runId`, `inputDigest`, `sourceFace`, `lcId`, `condition`, `selector`, `column`, `face`, `statusCode`, `requiresReview`, `checks`, and `statusDescription` when `requiresReview` is `true`, so that the reasons for the review stay with the load case.
 - A check keeps only: `item`, `location`, `position`, `corner`, `inputIndex`, `equipmentId`, `lashingEquipmentId`, `interfaceBelowTierIndex`, `rodIdentity`, `sourceChannel`, `transverseDirection`, `longitudinalDirection`, `value`, `unit`, `allowable`, `percent`, `status`, `forceEvidenceStatus`, `approvalEligible`, `approvalStatus`, `approvalReasonCode`, and `sense` (only on `lashingTensionEndEnvelope`).
 
 Nothing is computed differently: a compact check has the same values as the full check.
 
 ## Example
 
-One load case of the [ABS sample in compact form](../../samples/abs/response-compact.json): the fore end of the second-tier container, loaded towards starboard.
+One load case of the [ABS sample in compact form](../../samples/abs/response-compact.json): the fore end of the second-tier container in row 16 (`cellPos` `421684`), loaded towards starboard. Only the first of its eleven checks is shown.
 
 ```json
 {

@@ -21,6 +21,7 @@ Each item accepts only these fields.
 - `unavailable`: the calculation cannot evaluate this load case at all. `notEvaluated`: it could, but did not for this request. `notApplicable`: the load case does not apply to this request.
 - No substitute result is given for a load case that was not evaluated, and a result is never relabelled as another load case.
 - When items carry `face`, `runId`, `condition` or `direction`, an item is identified by `loadCaseId` together with those fields.
+- A class may list a load case that applies only to some stacks only when such a stack was calculated. For example, ABS lists its hold load cases only when a stack in the hold was calculated; see the [ABS page](../classes/abs.md#load-cases).
 
 ## Example
 
