@@ -54,7 +54,7 @@ detail
 | Field | Type | Required | Meaning |
 |---|---|---|---|
 | `basis` | string | yes | Acceleration model used. |
-| `units` | string | yes | `"m/s2"`, meaning m/s². |
+| `units` | string | yes | `"m/s2"`, meaning m/s². ABS gives its accelerations as multiples of g instead; see the [ABS page](../classes/abs.md#result). |
 | `angularUnits` | string or null | no | `"rad/s2"`, meaning rad/s², when angular accelerations are given. No calculation in this release gives them. |
 | `referenceX` | number | no | Longitudinal reference position, m forward of AP. |
 | `tiers` | array | yes | One entry per tier (below). |
@@ -116,7 +116,7 @@ Forces in kN. Which fields appear depends on the class and the load case; the mo
 |---|---|
 | `transverseRacking` | Racking force on the end frame. |
 | `longitudinalRacking` | Racking force on the side wall. |
-| `twistlockShear`, `twistlockVertical` | Fitting forces by corner, for example `{"FPB": 21.5, "FSB": 21.5}`. Vertical: **lifting positive, compression negative** in this map. This is the opposite of the `simple` check `twistlockVertical`, whose `value` and `axialForce` are compression positive. |
+| `twistlockShear`, `twistlockVertical` | Fitting forces by corner, for example `{"FPB": 21.5, "FSB": 21.5}`. Vertical: compression positive, lifting negative, with the same sign as the `simple` check `twistlockVertical` (its `value` and `axialForce`). |
 | `cornerPost` | By corner: `{ "compression", "tension" }`, both ≥ 0. |
 | `lashing` | Rod forces, by position. |
 | `displacement` | Displacements by corner, mm. |
@@ -135,11 +135,11 @@ The objects with a fixed set of fields (for example the directional results) acc
 
 ## holdStacks (ABS)
 
-ABS calculates an in-hold stack in cell guides in closed form. Each entry of `holdStacks` gives the full record; the governing corner post check is also in `simple`, in the container's `other` face. The record is described on the [ABS page](../classes/abs.md#hold-stacks). It accepts only its listed fields.
+ABS calculates an in-hold stack in cell guides in closed form. Each entry of `holdStacks` gives the full record, with the governing corner post check in `cornerPostCompression`. In `simple`, every container of the stack carries its own corner post check, in its `other` face. The record is described on the [ABS page](../classes/abs.md#hold-stacks). It accepts only its listed fields.
 
 ## Example
 
-Part of one load case of the [ABS sample](../../samples/abs/response.json): the fore end of the second-tier container in row 16, loaded towards starboard. Both bottom fittings are in compression, so their `twistlockVertical` is negative.
+Part of one load case of the [ABS sample](../../samples/abs/response.json): the fore end of the second-tier container in row 16, loaded towards starboard. Both bottom fittings are in compression, so their `twistlockVertical` is positive.
 
 ```json
 {
@@ -151,7 +151,7 @@ Part of one load case of the [ABS sample](../../samples/abs/response.json): the 
   "results": {
     "transverseRacking": 57.768987,
     "twistlockShear": { "FPB": 23.753591, "FSB": 23.753591 },
-    "twistlockVertical": { "FPB": -55.204115, "FSB": -195.123621 },
+    "twistlockVertical": { "FPB": 55.204115, "FSB": 195.123621 },
     "cornerPost": { "FPB": { "compression": 25.188029, "tension": 0.0 },
                     "FSB": { "compression": 68.523315, "tension": 0.0 } }
   }
