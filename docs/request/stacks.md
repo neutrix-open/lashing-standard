@@ -37,13 +37,13 @@ stack
 | `tcg` | number | m | yes | common | Transverse position of the stack centre, port positive. |
 | `bottomZ` | number | m | yes | common | Height of the support plane above the baseline: the deck, hatch cover or foundation directly under the base locks. |
 | `slots` | array | | yes | common | Tiers from bottom to top; at least one. |
-| `bayStacks` | array | | no | common | The stack's bay positions by `longarFlag`, each with optional mass and support plane (below). |
+| `bayStacks` | array | | no | common | The stack's bay positions by `longarFlag`: the bay of each 20 ft position, each with optional mass and support plane (below). |
 | `cellGuides` | object | | no | common | On-deck cell guides around the stack. See [On-deck cell guides](#on-deck-cell-guides). |
 | `windScreenBelow` | object | | no | common | Closed ship structure under a raised stack. See [Wind screen below a raised stack](#wind-screen-below-a-raised-stack). |
 
 ### bayStacks
 
-For a row whose fore and aft 20 ft positions stand on different support planes. Each entry accepts only these fields.
+`bayStacks` gives the bay of each 20 ft position (`longarFlag` `1` and `2`), and the support plane of a row whose fore and aft 20 ft positions stand on different planes. A container's bay is never read from its `cellPos`. Each entry accepts only these fields.
 
 | Field | Type | Unit | Required | Meaning |
 |---|---|---|---|---|
@@ -65,7 +65,7 @@ One container.
 
 | Field | Type | Unit | Required | Default | Scope | Meaning |
 |---|---|---|---|---|---|---|
-| `cellPos` | string | | yes | | common | Your stable identifier of the cell, for example `"421682"` (bay, row, tier). |
+| `cellPos` | string | | yes | | common | Your stable identifier of the cell, for example `"421682"` (bay, row, tier). An identifier only: no bay or position is read from it. |
 | `longarFlag` | integer | | yes | | common | `1` fore 20 ft position, `2` aft 20 ft position, `3` the whole slot. |
 | `weight` | number ≥ 0 | kg | yes | | common | Gross mass. `0` marks a container whose mass is not known; see [Concepts](../concepts.md#containers-whose-mass-is-not-known). |
 | `height` | number > 0 | mm | yes | | common | External height, for example 2591 or 2896. |

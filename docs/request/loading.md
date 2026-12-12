@@ -29,4 +29,4 @@ The loading condition: what changes from voyage to voyage. Common to every class
 ## See also
 
 - [vessel](vessel.md)
-- [ABS: roll centre](../classes/abs.md#how-abs-reads-the-common-fields)
+- [ABS: roll centre and block coefficient](../classes/abs.md#how-abs-reads-the-common-fields)
