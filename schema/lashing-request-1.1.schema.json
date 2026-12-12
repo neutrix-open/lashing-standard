@@ -56,7 +56,7 @@
     },
     "loading": {
       "$ref": "#/$defs/loading",
-      "description": "The loading condition: draught, GM and centre of gravity."
+      "description": "The loading condition: draught, GM, block coefficient and centre of gravity."
     },
     "hatchNumber": {
       "type": [
