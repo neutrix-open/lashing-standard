@@ -227,3 +227,5 @@ The codes ABS gives. Other codes may occur; treat a code you do not know by the 
 - In `detail`: `shipMotion`, the per-load-case forces of each container, and the hold stack record `detail.holdStacks`.
 - `loading.cb` 0.66 and `loading.draft` 13.0 give the pitch period `detail.shipMotion.pitchPeriodSec`: 3.5 × √(0.66 × 13) = 10.2521 s.
 - Warnings `ABS_LINEAR_RESULT` and `ABS_HOLD_CELL_GUIDE_CLOSED_FORM`.
+
+`request-hatch.json` and `response-hatch.json` are a request as a loading program builds it for one hatch, on deck only, in output mode `compact`: lashing bridge rods at two levels, a twistlock id for every container, wind exposure with fore and aft halves, and `bayStacks`. Its response shows the warnings such a request gets: `securingPoint.effectiveStiffness` not used, linear results, and load cases with status 1002 for review.
